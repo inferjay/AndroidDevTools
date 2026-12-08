@@ -1,11 +1,13 @@
 if (location.href.indexOf('?id=') > 0) {
     let url = new URL(location.href);
     let id = url.searchParams.get('id');
-    const dom = document.getElementById(`${id}`);
-    window.scrollTo({
-        top: dom.offsetTop,
-        behavior: "smooth"
-    })
+    const dom = id ? document.getElementById(`${id}`) : null;
+    if (dom) {
+        window.scrollTo({
+            top: dom.offsetTop,
+            behavior: "smooth"
+        });
+    }
 }
 
 $(function () {

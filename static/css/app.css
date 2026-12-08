@@ -71,6 +71,7 @@ header .navbar {
 
   header .navbar-brand img {
     height: 26px;
+    width: auto;
   }
 }
 
@@ -1505,4 +1506,25 @@ blockquote {
   .margin-top-16 {
     margin-top: 6px;
   }
+}
+
+/* Prevent layout shift (CLS) from async ad slots and responsive hero banners */
+.ads-container {
+  width: 100%;
+  min-height: 280px;
+  margin: 20px 0 28px;
+  overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+  .ads-container {
+    min-height: 250px;
+  }
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  display: block;
 }
