@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Studio Download Archive &amp; SHA-256 Verification Guide - AndroidDevTools</title>
+    <meta name="description"
+        content="Download official Android Studio Stable, Beta, and Canary installers for Windows, macOS (Apple Silicon &amp; Intel), and Linux with SHA-256 checksum verification instructions.">
+    <link rel="canonical" href="https://www.androiddevtools.cn/en/android-studio.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.androiddevtools.cn/android-studio.html">
+    <link rel="alternate" hreflang="en" href="https://www.androiddevtools.cn/en/android-studio.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.androiddevtools.cn/android-studio.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AndroidDevTools">
+    <meta property="og:title" content="Android Studio Download Archive &amp; SHA-256 Verification Guide - AndroidDevTools">
+    <meta property="og:description"
+        content="Download official Android Studio Stable, Beta, and Canary installers for Windows, macOS (Apple Silicon &amp; Intel), and Linux with SHA-256 checksum verification instructions.">
+    <meta property="og:url" content="https://www.androiddevtools.cn/en/android-studio.html">
+    <link rel="icon" type="image/x-icon" href="/static/image/favicon.ico">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "AndroidDevTools",
+                "item": "https://www.androiddevtools.cn/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Android Studio Download Archive (EN)",
+                "item": "https://www.androiddevtools.cn/en/android-studio.html"
+            }
+        ]
+    }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
+        crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f766e;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        header {
+            background: #0f172a;
+            color: #fff;
+            padding: 14px 20px;
+        }
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 14px;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+        }
+        main {
+            max-width: 960px;
+            margin: 24px auto 48px;
+            padding: 28px 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .breadcrumb {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+        .breadcrumb a { color: var(--accent); text-decoration: none; }
+        h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.3; }
+        h2 { margin: 28px 0 10px; font-size: 20px; }
+        p { margin: 0 0 14px; color: #1e293b; }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 18px 0 24px;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn-secondary {
+            display: inline-block;
+            background: #f1f5f9;
+            color: var(--text);
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+        }
+        .ads-container {
+            width: 100%;
+            min-height: 280px;
+            margin: 20px 0 28px;
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 20px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th { background: #f8fafc; }
+        pre {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .note {
+            border-left: 4px solid var(--accent);
+            background: #f0fdfa;
+            padding: 12px 16px;
+            margin: 16px 0;
+            color: #134e4a;
+        }
+        footer {
+            max-width: 960px;
+            margin: 0 auto 36px;
+            padding: 0 20px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+        }
+        @media (max-width: 767px) {
+            main { margin: 12px; padding: 20px 16px; }
+            .ads-container { min-height: 250px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-inner">
+            <a class="brand" href="/">AndroidDevTools</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a class="active" href="/en/android-studio.html">Android Studio</a>
+                <a href="/en/android-emulator.html">Android Emulator</a>
+                <a href="/android-studio.html">Full Version Archive</a>
+                <a href="/android-studio.html" hreflang="zh-CN">中文版本</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">AndroidDevTools</a> &rsaquo; <span>Android Studio Download Archive (English)</span>
+        </nav>
+
+        <h1>Android Studio Official Download Archive &amp; Verification Guide</h1>
+        <p>AndroidDevTools maintains a daily-updated index of official <strong>Android Studio</strong> direct downloads hosted on Google's official servers (<code>redirector.gvt1.com</code> / <code>dl.google.com</code>), covering Stable, Release Candidate, Beta, and Canary builds for Windows, macOS, and Linux.</p>
+
+        <div class="cta-row">
+            <a class="btn-primary" href="/android-studio.html">Browse Full Auto-Updated Version Archive &rarr;</a>
+            <a class="btn-secondary" href="/en/android-emulator.html">Android Emulator Offline Downloads</a>
+        </div>
+
+        <div class="ads-container">
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5517858206486320"
+                data-ad-slot="5790477697" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <h2>1. Choosing the Right Installer for Your Platform</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Operating System</th>
+                    <th>Recommended Package</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Windows (64-bit)</td>
+                    <td><code>-windows.exe</code> or <code>-windows.zip</code></td>
+                    <td>Use <code>.exe</code> for standard install, or <code>.zip</code> to run multiple versions side-by-side.</td>
+                </tr>
+                <tr>
+                    <td>macOS (Apple Silicon M1/M2/M3/M4)</td>
+                    <td><code>-mac_arm.dmg</code> / <code>-mac_arm.zip</code></td>
+                    <td>Native ARM64 build for best Gradle and Emulator performance on Apple Silicon.</td>
+                </tr>
+                <tr>
+                    <td>macOS (Intel)</td>
+                    <td><code>-mac.dmg</code> / <code>-mac.zip</code></td>
+                    <td>x86_64 package for Intel-based Macs.</td>
+                </tr>
+                <tr>
+                    <td>Linux (64-bit)</td>
+                    <td><code>-linux.tar.gz</code></td>
+                    <td>Extract and launch via <code>android-studio/bin/studio.sh</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2. Release Channels Explained</h2>
+        <ul>
+            <li><strong>Stable</strong>: Production-ready releases recommended for daily app development and CI builds.</li>
+            <li><strong>RC / Beta</strong>: Feature-complete builds useful for testing upcoming Android Gradle Plugin (AGP) migrations before upgrading your team.</li>
+            <li><strong>Canary</strong>: Early-access builds with the latest Compose previews, Gemini/AI tools, and SDK integrations. Can be installed alongside Stable.</li>
+        </ul>
+
+        <h2>3. How to Verify Your Download with SHA-256</h2>
+        <p>Every entry in our <a href="/android-studio.html">full Android Studio archive</a> includes Google's official SHA-256 checksum. Always download directly in your browser and verify the checksum before installing:</p>
+<pre><code># Windows (PowerShell / Command Prompt)
+certutil -hashfile android-studio-*.exe SHA256
+
+# macOS
+shasum -a 256 android-studio-*.dmg
+
+# Linux
+sha256sum android-studio-*.tar.gz</code></pre>
+
+        <div class="note">
+            <strong>Tip for older projects:</strong> If a legacy Android project requires an older Android Gradle Plugin (AGP) or JDK version, download the matching historical Android Studio release as a <code>.zip</code> / <code>.tar.gz</code> archive so it does not overwrite your primary Stable installation.
+        </div>
+
+        <h2>4. Related Resources</h2>
+        <ul>
+            <li><a href="/android-studio.html">Android Studio Full Historical Version Archive (Updated Daily)</a></li>
+            <li><a href="/en/android-emulator.html">Android Emulator Offline Packages &amp; Manual Downgrade Guide</a></li>
+            <li><a href="/android-mirror-guide.html">Gradle &amp; SDK Mirror Configuration Guide (中文)</a></li>
+        </ul>
+    </main>
+
+    <footer>
+        <p>AndroidDevTools &middot; Official direct links curated for Android developers &middot; <a href="/">Home</a></p>
+    </footer>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQH6H0E3Y6"></script>
+    <script src="/static/js/google-analytics.js"></script>
+</body>
+
+</html>

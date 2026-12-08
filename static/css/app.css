@@ -1566,3 +1566,14 @@ blockquote {
   color: #475569;
   margin: 8px 0 14px;
 }
+
+/* Skip offscreen layout/paint for huge version archives and long directory sections */
+.all-downloads devsite-expandable {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 56px;
+}
+
+#body .body-container > .row > div[id]:not(#android-studio):not(#android-emulator):not(#android-emulator-install-guide):not(#android-mirror-guide) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
