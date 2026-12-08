@@ -107,6 +107,7 @@ jobs:
             exit 0
           fi
 
+          changed_csv="$(git diff --name-only -- android-studio.html android-emulator.html index.html | paste -sd, -)"
           git config user.name "androiddevtools-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="automation/android-downloads"
@@ -134,9 +135,11 @@ jobs:
             echo "number=$pr_number"
             echo "head_sha=$(git rev-parse HEAD)"
             echo "base_sha=$base_sha"
+            echo "changed_files=$changed_csv"
           } >> "$GITHUB_OUTPUT"
 
       - name: Merge verified Android downloads PR
+        id: merge_pr
         if: github.ref == 'refs/heads/master' && steps.download_pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -149,3 +152,46 @@ jobs:
           --pr-number "$PR_NUMBER"
           --head-sha "$HEAD_SHA"
           --base-sha "$BASE_SHA"
+
+      - name: Notify IndexNow of updated pages
+        if: github.ref == 'refs/heads/master' && steps.merge_pr.outcome == 'success' && steps.download_pr.outputs.changed_files != ''
+        continue-on-error: true
+        env:
+          CHANGED_FILES: ${{ steps.download_pr.outputs.changed_files }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          host = "www.androiddevtools.cn"
+          key_file = "be5837b9ab4c3bec241adf29b3dfc260.txt"
+          key = Path("site", key_file).read_text(encoding="utf-8").strip()
+
+          url_map = {
+              "index.html": f"https://{host}/",
+              "android-studio.html": f"https://{host}/android-studio.html",
+              "android-emulator.html": f"https://{host}/android-emulator.html",
+          }
+          changed = [f.strip() for f in os.environ.get("CHANGED_FILES", "").split(",") if f.strip()]
+          url_list = [url_map[f] for f in changed if f in url_map]
+          if not url_list:
+              print("No indexable download pages changed; skipping IndexNow.")
+              raise SystemExit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key_file}",
+              "urlList": url_list,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print(f"IndexNow HTTP {resp.status}: {url_list}")
+          PY
