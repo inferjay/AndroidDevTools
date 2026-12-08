@@ -1528,3 +1528,41 @@ blockquote {
   aspect-ratio: 3 / 1;
   display: block;
 }
+
+.page-breadcrumb {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.page-breadcrumb a {
+  color: #0f766e;
+}
+
+.quick-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.quick-entry-links a {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+}
+
+.quick-entry-links a:hover {
+  background: #e2e8f0;
+}
+
+.bilingual-summary {
+  font-size: 14px;
+  color: #475569;
+  margin: 8px 0 14px;
+}

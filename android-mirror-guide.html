@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="icon" type="image/x-icon" href="static/image/favicon.ico">
+    <title>Android Studio / Gradle / SDK 国内镜像源与代理配置指南 - AndroidDevTools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="解决国内使用 Android Studio 下载 SDK、Gradle 依赖与 Wrapper 缓慢或超时问题，提供阿里云、腾讯云镜像源配置代码（Kotlin DSL 与 Groovy）、全局 init.gradle 与常见问题排查。">
+    <link rel="canonical" href="https://www.androiddevtools.cn/android-mirror-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AndroidDevTools">
+    <meta property="og:title" content="Android Studio / Gradle / SDK 国内镜像源与代理配置指南 - AndroidDevTools">
+    <meta property="og:description"
+        content="解决国内使用 Android Studio 下载 SDK、Gradle 依赖与 Wrapper 缓慢或超时问题，提供阿里云、腾讯云镜像源配置代码（Kotlin DSL 与 Groovy）、全局 init.gradle 与常见问题排查。">
+    <meta property="og:url" content="https://www.androiddevtools.cn/android-mirror-guide.html">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "AndroidDevTools 首页",
+                "item": "https://www.androiddevtools.cn/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "国内镜像源与 Gradle 加速配置指南",
+                "item": "https://www.androiddevtools.cn/android-mirror-guide.html"
+            }
+        ]
+    }
+    </script>
+    <meta name="referrer" content="no-referrer" />
+    <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
+    <link href="static/css/app.css?v=20261208" rel="stylesheet" type="text/css">
+    <link href="static/css/app-theme.css" rel="stylesheet" type="text/css">
+    <link href="static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
+    <link href="static/css/backtotop.css" rel="stylesheet" type="text/css">
+    <link rel="shortcut icon" href="static/image/favicon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="static/image/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="static/image/apple-touch-icon-114x114.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
+        crossorigin="anonymous"></script>
+    <style>
+        .guide-breadcrumb {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .guide-breadcrumb a {
+            color: #0f766e;
+        }
+        .guide-toc {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0 24px;
+        }
+        .guide-toc ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+        .guide-toc li {
+            margin: 6px 0;
+        }
+        .guide-section {
+            margin-top: 28px;
+        }
+        .guide-section pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .guide-section pre code {
+            color: inherit;
+        }
+        .guide-note {
+            border-left: 4px solid #0f766e;
+            background: #f0fdfa;
+            padding: 12px 16px;
+            margin: 16px 0;
+            color: #134e4a;
+        }
+        .guide-related {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0 24px;
+        }
+        .guide-related a {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-size: 14px;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+        }
+        .guide-related a:hover {
+            background: #e2e8f0;
+        }
+    </style>
+    <!--  Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "loubr3mr3c");
+    </script>
+</head>
+
+<body data-target=".content-nav">
+    <header class="row align-items-center">
+        <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
+            <a class="navbar-brand mr-lg-4" href="index.html" alt="首页"><img width="244" height="32" style="height: 32px"
+                    src="./static/image/androiddevtools.png" alt="AndroidDevTools Logo"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item mx-3"><a class="nav-link" href="index.html">🏠 首页导航</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="android-studio.html">💻 Android Studio 下载</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="android-emulator.html">📱 Android Emulator 下载</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="android-emulator-install-guide.html">📘 模拟器安装指南</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link active" href="android-mirror-guide.html">🚀 国内镜像加速</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="software-picks.html">✨ 精选软件</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section id="body">
+        <div class="container body-container">
+            <div class="row flex-column p-3">
+                <div class="max-w-100">
+                    <nav class="guide-breadcrumb" aria-label="面包屑导航">
+                        <a href="index.html">AndroidDevTools 首页</a> &rsaquo; <span>Android 国内镜像源与 Gradle 加速配置指南</span>
+                    </nav>
+
+                    <h1 id="android-mirror-guide" class="content-title">Android Studio / Gradle / SDK 国内镜像源配置指南</h1>
+                    <p>国内网络环境下首次安装 Android Studio 或同步 Android 项目时，最常遇到 <strong>Gradle Wrapper 卡死</strong>、<strong>Maven 依赖下载超时（Read timed out）</strong> 或 <strong>SDK 组件更新失败</strong>。本指南整理目前稳定可用的阿里云、腾讯云国内镜像配置方式，适用于 Android Gradle Plugin 7.x / 8.x 及最新 Kotlin DSL 项目。</p>
+
+                    <div class="guide-related">
+                        <a href="android-studio.html">Android Studio 历史版本与国内直连下载 &rarr;</a>
+                        <a href="android-emulator.html">Android Emulator 离线安装包下载 &rarr;</a>
+                        <a href="android-emulator-install-guide.html">Android Emulator 手动安装指南 &rarr;</a>
+                    </div>
+
+                    <div class="guide-toc">
+                        <strong>目录导航</strong>
+                        <ul>
+                            <li><a href="#gradle-settings">一、项目级 Gradle 依赖国内镜像（Kotlin DSL / Groovy）</a></li>
+                            <li><a href="#gradle-init">二、全局生效配置（~/.gradle/init.gradle，无需改项目代码）</a></li>
+                            <li><a href="#gradle-wrapper">三、Gradle Wrapper（gradle-wrapper.properties）国内镜像加速</a></li>
+                            <li><a href="#sdk-proxy">四、Android Studio SDK 下载与 HTTP 代理配置</a></li>
+                            <li><a href="#faq">五、常见报错与排查建议</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Google Ads -->
+                    <div class="ads-container">
+                        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5517858206486320"
+                            data-ad-slot="5790477697" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+
+                    <div id="gradle-settings" class="guide-section">
+                        <h2>一、项目级 Gradle 依赖国内镜像（推荐）</h2>
+                        <p>新版本 Android Studio 创建的项目默认使用 <code>settings.gradle.kts</code>（Kotlin DSL）集中管理仓库。将阿里云镜像放在 <code>google()</code> 和 <code>mavenCentral()</code> 之前，既能优先走国内高速节点，又能在极少数新库尚未同步时自动回退到官方仓库。</p>
+
+                        <h3>1. Kotlin DSL（<code>settings.gradle.kts</code>）</h3>
+<pre><code>pluginManagement {
+    repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        google()
+        mavenCentral()
+    }
+}</code></pre>
+
+                        <h3>2. Groovy DSL（<code>settings.gradle</code>）</h3>
+<pre><code>pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+    }
+}</code></pre>
+                    </div>
+
+                    <div id="gradle-init" class="guide-section">
+                        <h2>二、全局镜像配置（不污染团队 Git 代码）</h2>
+                        <p>如果你不想修改团队仓库里的 <code>settings.gradle</code>，可以在本机用户目录下新建全局初始化脚本 <code>~/.gradle/init.gradle</code>（Windows 路径为 <code>C:\Users\你的用户名\.gradle\init.gradle</code>），对本机所有 Gradle 项目自动生效：</p>
+<pre><code>allprojects {
+    repositories {
+        def ALIYUN_GOOGLE = "https://maven.aliyun.com/repository/google"
+        def ALIYUN_PUBLIC = "https://maven.aliyun.com/repository/public"
+        all { ArtifactRepository repo ->
+            if (repo instanceof MavenArtifactRepository) {
+                def url = repo.url.toString()
+                if (url.startsWith("https://dl.google.com/dl/android/maven2")) {
+                    project.logger.lifecycle "Repository ${repo.url} replaced by $ALIYUN_GOOGLE."
+                    remove repo
+                } else if (url.startsWith("https://repo1.maven.org/maven2")) {
+                    project.logger.lifecycle "Repository ${repo.url} replaced by $ALIYUN_PUBLIC."
+                    remove repo
+                }
+            }
+        }
+        maven { url ALIYUN_GOOGLE }
+        maven { url ALIYUN_PUBLIC }
+    }
+}</code></pre>
+                    </div>
+
+                    <div id="gradle-wrapper" class="guide-section">
+                        <h2>三、Gradle Wrapper 国内下载加速</h2>
+                        <p>拉取新项目后如果一直卡在 <code>Downloading https://services.gradle.org/distributions/gradle-8.x-bin.zip</code>，可将项目 <code>gradle/wrapper/gradle-wrapper.properties</code> 中的 <code>distributionUrl</code> 替换为腾讯云镜像：</p>
+<pre><code># 原始官方地址（国内较慢）
+# distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-bin.zip
+
+# 替换为腾讯云 Gradle 镜像（版本号按项目实际需求修改）
+distributionUrl=https\://mirrors.cloud.tencent.com/gradle/gradle-8.11.1-bin.zip</code></pre>
+                        <div class="guide-note">
+                            <strong>提示：</strong>修改后点击 Android Studio 右上角的 <strong>Sync Project with Gradle Files</strong> 即可生效。你也可以在首页 <a href="index.html#gradle">Gradle 离线包列表</a> 查看常见版本说明。
+                        </div>
+                    </div>
+
+                    <div id="sdk-proxy" class="guide-section">
+                        <h2>四、Android Studio 与 SDK 下载国内说明</h2>
+                        <ol>
+                            <li><strong>Android Studio 安装包直连下载</strong>：本站 <a href="android-studio.html">Android Studio 下载页</a> 整理的链接均指向 Google 官方 <code>redirector.gvt1.com</code> / <code>dl.google.com</code>，国内多数网络可直接高速下载，建议用浏览器直接下载并核对页面提供的 SHA-256 校验值。</li>
+                            <li><strong>SDK Manager 更新</strong>：国内通常可直接连接官方 SDK 源；如遇公司内网受限或超时，可在 Android Studio 中依次打开 <code>Settings / Preferences &rarr; Appearance &amp; Behavior &rarr; System Settings &rarr; HTTP Proxy</code>，选择 <strong>Manual proxy configuration</strong> 填入可用代理并点击 <strong>Check connection</strong> 测试。</li>
+                            <li><strong>指定版本模拟器离线安装</strong>：如需固定或回滚 Android Emulator 版本，请访问 <a href="android-emulator.html">Android Emulator 历史版本下载页</a> 并按 <a href="android-emulator-install-guide.html">手动安装指南</a> 操作。</li>
+                        </ol>
+                    </div>
+
+                    <div id="faq" class="guide-section">
+                        <h2>五、常见问题排查（FAQ）</h2>
+                        <ul>
+                            <li><strong>报错 <code>Could not resolve com.android.tools.build:gradle</code></strong>：检查 <code>pluginManagement.repositories</code> 是否包含 <code>maven.aliyun.com/repository/google</code> 与 <code>google()</code>，并确认本机 JDK 版本满足当前 AGP 要求（AGP 8.x 要求 JDK 17+）。</li>
+                            <li><strong>镜像缺少刚刚发布的最新版依赖</strong>：镜像站同步通常有数分钟至数小时延迟，务必在镜像配置下方保留官方 <code>google()</code> 与 <code>mavenCentral()</code> 作为回退。</li>
+                            <li><strong>同步仍提示 Read timed out</strong>：排查是否同时开启了冲突的系统代理与 <code>~/.gradle/gradle.properties</code> 中的旧代理配置（检查并清理多余的 <code>systemProp.http.proxyHost</code> 行）。</li>
+                        </ul>
+                    </div>
+
+                    <hr class="my-4">
+                    <p class="text-muted">返回 <a href="index.html">AndroidDevTools 首页</a> 查看更多 Android 开发工具、SDK 与历史版本归档。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="back-to-top">
+        <a class="to-top" title="回到顶部"><img class="arrow" width="24" height="24" loading="lazy" alt="回到顶部图标"
+                src="static/image/backtotop_arrow.png"></a>
+    </div>
+
+    <script src="https://cdn.staticfile.net/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.staticfile.net/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/jquery.toTop.min.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQH6H0E3Y6"></script>
+    <script src="./static/js/google-analytics.js"></script>
+</body>
+
+</html>

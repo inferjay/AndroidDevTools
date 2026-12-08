@@ -15,8 +15,30 @@
   <meta property="og:description"
     content="提供 Android Studio 各稳定版与预览版下载，支持 Windows、macOS 和 Linux 平台，包含版本号、发布日期、发布渠道与 SHA-256 校验信息。">
   <meta property="og:url" content="https://www.androiddevtools.cn/android-studio.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "AndroidDevTools 首页",
+        "item": "https://www.androiddevtools.cn/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Android Studio 下载与历史版本",
+        "item": "https://www.androiddevtools.cn/android-studio.html"
+      }
+    ]
+  }
+  </script>
   <meta name="ujianVerification" content="ee5a6c5854f1826b3123039d726496c9" />
   <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
+  <link rel="preload" as="image" href="/static/image/banner/aihunt.webp" fetchpriority="high">
   <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
   <link href="static/css/app.css?v=20261208" rel="stylesheet">
   <link href="static/css/app-theme.css" rel="stylesheet">
@@ -28,7 +50,8 @@
   <link rel="apple-touch-icon" sizes="114x114" href="static/image/apple-touch-icon-114x114.png">
   <script src="static/js/swiper.min.js"></script>
   <link rel="stylesheet" href="static/css/swiper.min.css">
-  <link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" /></noscript>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
     crossorigin="anonymous"></script>
   <!--  Clarity -->
@@ -311,7 +334,11 @@
     <div class="container body-container pb-4">
       <div class="row flex-column p-3">
         <div id="android-studio" class="max-w-100">
-          <h1 class="content-title" algin="center">Android Studio</h1>
+          <nav class="page-breadcrumb" aria-label="面包屑导航">
+            <a href="index.html">AndroidDevTools 首页</a> &rsaquo; <span>Android Studio 下载与历史版本</span>
+          </nav>
+          <h1 class="content-title" algin="center">Android Studio 下载与历史版本</h1>
+          <p class="bilingual-summary">Official Android Studio download archive for Windows, macOS (Intel &amp; Apple Silicon), and Linux — includes Stable, Beta, and Canary releases with release dates and SHA-256 checksums. 国内同步 Gradle 依赖缓慢？查看 <a href="android-mirror-guide.html">国内镜像源与 Gradle 加速配置指南</a>。</p>
           <blockquote style="color: gray">
             <strong style="color: red">注意:</strong>以下 Android Studio 下载链接全是 <code>redirector.gvt1.com</code>
             开头的官方下载，无需tizi，<strong style="color: red">建议用浏览器直接从官方原始链接下载，不要用迅雷下载、不要用迅雷下载、不要用迅雷下载</strong>，重要的事情说三遍，避免类似
@@ -19629,7 +19656,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/adustdu2015?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/17478136?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -19661,7 +19688,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -19696,7 +19723,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/codedart2018?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/12706830?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -19728,7 +19755,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -19759,7 +19786,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/pdog18?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/17060376?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -19796,7 +19823,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/codedart2018?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/12706830?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -19833,7 +19860,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -19868,7 +19895,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -19903,7 +19930,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/pdog18?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/17060376?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -19939,7 +19966,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/lisjiang?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/11865715?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -19972,7 +19999,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -20008,7 +20035,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/Warchaser?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/11864922?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -20040,7 +20067,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -20071,7 +20098,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/Warchaser?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/11864922?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -20108,7 +20135,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -20140,7 +20167,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/Vixb1122?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/17810492?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -20172,7 +20199,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -20207,7 +20234,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/sylar-kamill?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/18477671?v=4">
                     </a>
                     <div class="gitment-comment-main">
@@ -20241,7 +20268,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/inferjay?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img" src="https://avatars.githubusercontent.com/u/1520409?v=4">
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44" src="https://avatars.githubusercontent.com/u/1520409?v=4">
                     </a>
                     <div class="gitment-comment-main">
                       <div class="gitment-comment-header">
@@ -20276,7 +20303,7 @@
                     <a class="gitment-comment-avatar"
                       href="https://github.com/leiothrixs?utm_source=androiddevtools&amp;utm_medium=website"
                       target="_blank">
-                      <img class="gitment-comment-avatar-img"
+                      <img class="gitment-comment-avatar-img" loading="lazy" decoding="async" width="44" height="44"
                         src="https://avatars.githubusercontent.com/u/19671854?v=4">
                     </a>
                     <div class="gitment-comment-main">
