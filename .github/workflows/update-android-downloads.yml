@@ -171,8 +171,8 @@ jobs:
 
           url_map = {
               "index.html": f"https://{host}/",
-              "android-studio.html": f"https://{host}/android-studio.html",
-              "android-emulator.html": f"https://{host}/android-emulator.html",
+              "android-studio.html": f"https://{host}/android-studio",
+              "android-emulator.html": f"https://{host}/android-emulator",
           }
           changed = [f.strip() for f in os.environ.get("CHANGED_FILES", "").split(",") if f.strip()]
           url_list = [url_map[f] for f in changed if f in url_map]
