@@ -2,46 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.androiddevtools.cn/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/android-studio.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/android-studio</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/android-emulator.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/android-emulator</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/android-emulator-install-guide.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/android-emulator-install-guide</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/android-mirror-guide.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/android-mirror-guide</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/en/android-studio.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.androiddevtools.cn/en/android-studio</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/en/android-emulator.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.androiddevtools.cn/en/android-emulator</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/software-picks.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/software-picks</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/friends.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/friends</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://www.androiddevtools.cn/donate.html</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
-  <url>
-    <loc>https://www.androiddevtools.cn/welfare-pi.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.androiddevtools.cn/donate</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>

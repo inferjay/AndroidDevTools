@@ -24,7 +24,7 @@
     }
     </script>
     <meta name="ujianVerification" content="ee5a6c5854f1826b3123039d726496c9" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
     <link rel="preload" as="image" href="./static/image/banner/aihunt.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
@@ -32,7 +32,6 @@
     <link href="static/css/app-theme.css" rel="stylesheet">
     <link href="static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
     <link href="static/css/backtotop.css" rel="stylesheet" type="text/css">
-    <!--[if lt IE 9]><script src="static/html5shiv.min.js"></script><![endif]-->
     <link rel="shortcut icon" href="static/image/favicon.png">
     <link rel="apple-touch-icon" sizes="72x72" href="static/image/apple-touch-icon-72x72.png">
     <link rel="apple-touch-icon" sizes="114x114" href="static/image/apple-touch-icon-114x114.png">
@@ -49,9 +48,33 @@
             position: sticky;
         }
 
+        .adsterra-leaderboard {
+            margin: 36px auto;
+            min-height: 118px;
+            text-align: center;
+        }
+
+        .adsterra-leaderboard .ad-slot-label {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #8c8c8c;
+            margin-bottom: 8px;
+            letter-spacing: 0.04em;
+        }
+
+        .adsterra-leaderboard .ad-slot-frame {
+            width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
         .adsterra-leaderboard iframe {
             display: block;
-            margin: 24px auto;
+            width: 728px;
+            height: 90px;
+            border: 0;
+            margin: 0 auto;
         }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
@@ -69,7 +92,7 @@
 <body data-target=".content-nav">
     <header id="page-top" class="row align-items-center">
         <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
-            <a class="navbar-brand mr-lg-4" href="index.html" alt="首页">
+            <a class="navbar-brand mr-lg-4" href="/" alt="首页">
                 <img width="244" height="32" src="./static/image/androiddevtools.png" alt="AndroidDevTools Logo">
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
@@ -186,7 +209,7 @@
                             <a class="dropdown-item" href="#free-design-resources">Design Resources</a>
                         </div>
                     </li>
-                    <li class="nav-item mx-4"><a class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="software-picks" href="software-picks.html">✨ 精选软件</a></li>
+                    <li class="nav-item mx-4"><a class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="software-picks" href="/software-picks">✨ 精选软件</a></li>
                     <li class="nav-item mx-4"><a class="nav-link" id="aihunt" href="https://aihunt.one">🤖 AI 工具</a>
                     </li>
                     <li class="nav-item mx-4"><a
@@ -196,9 +219,9 @@
                         <a id="drop-more" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
                             aria-expanded="false">🔽 更多</a>
                         <div id="menu5" class="dropdown-menu" role="menu" aria-labelledby="drop-more">
-                            <a class="dropdown-item" id="donate" href="donate.html">🍗 捐赠</a>
-                            <a class="dropdown-item" href="welfare-pi.html" id="welfare">🎁 福利𝝅</a>
-                            <a class="dropdown-item" href="friends.html" id="friends">🧑‍🤝‍🧑 好朋友们</a>
+                            <a class="dropdown-item" id="donate" href="/donate">🍗 捐赠</a>
+                            <a class="dropdown-item" href="/welfare-pi" id="welfare">🎁 福利𝝅</a>
+                            <a class="dropdown-item" href="/friends" id="friends">🧑‍🤝‍🧑 好朋友们</a>
                             <a class="dropdown-item"
                                 href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&utm_medium=website"
                                 id="feedback">🙋 问题反馈</a>
@@ -328,13 +351,13 @@
                     <p>收集整理Android开发所需的Android
                         SDK、开发中用到的工具、Android开发教程、Android设计规范，免费的设计素材等。欢迎大家推荐自己在Android开发过程中用的好用的工具、学习开发教程、用到设计素材。如果你觉得本站对你有用，你可以点击底部的分享按钮，把本站分享到社交网络让你的小伙伴和更多的人知道。
                     </p>
-                    <p>或者可以考虑对本站<a href="./donate.html"><strong> 捐赠 </strong></a>支持下，支持我把本站做的更好，帮助更多的人。目前支持支付宝和微信，金额随意。
+                    <p>或者可以考虑对本站<a href="/donate"><strong> 捐赠 </strong></a>支持下，支持我把本站做的更好，帮助更多的人。目前支持支付宝和微信，金额随意。
                     </p>
                     <nav class="quick-entry-links" aria-label="热门专题快捷入口">
-                        <a href="android-studio.html">💻 Android Studio 全部历史版本下载</a>
-                        <a href="android-emulator.html">📱 Android Emulator 离线包下载</a>
-                        <a href="android-mirror-guide.html">🚀 国内镜像源与 Gradle 加速配置指南</a>
-                        <a href="android-emulator-install-guide.html">📘 Emulator 手动安装指南</a>
+                        <a href="/android-studio">💻 Android Studio 全部历史版本下载</a>
+                        <a href="/android-emulator">📱 Android Emulator 离线包下载</a>
+                        <a href="/android-mirror-guide">🚀 国内镜像源与 Gradle 加速配置指南</a>
+                        <a href="/android-emulator-install-guide">📘 Emulator 手动安装指南</a>
                     </nav>
                 </div>
                 <!-- 首页 -->
@@ -414,14 +437,14 @@
             </devsite-expandable>
                     <!-- android-downloads:auto:studio-summary:end -->
                     <br>
-                    <center><a class="btn btn-large btn-action" href="android-studio.html">👉去下载其他版本👈</a></center>
+                    <center><a class="btn btn-large btn-action" href="/android-studio">👉去下载其他版本👈</a></center>
                     <br>
                 </div>
                 <div id="android-emulator" class="max-w-100">
                     <h2>Android Emulator</h2>
                     <blockquote style="color: gray">
                         <strong style="color: red">注意:</strong>如何手动安装指定版本的模拟器，请 <a
-                            href="android-emulator-install-guide.html">点击这里</a> 查看安装指南！
+                            href="/android-emulator-install-guide">点击这里</a> 查看安装指南！
                     </blockquote>
 
                     <!-- android-downloads:auto:emulator-summary:start -->
@@ -466,29 +489,9 @@
             </devsite-expandable>
                     <!-- android-downloads:auto:emulator-summary:end -->
                     <br>
-                    <center><a class="btn btn-large btn-action" href="android-emulator.html">👉去下载其他版本👈</a></center>
+                    <center><a class="btn btn-large btn-action" href="/android-emulator">👉去下载其他版本👈</a></center>
                     <br>
                 </div>
-                <aside class="adsterra-leaderboard d-none d-lg-block" aria-label="广告">
-                    <template id="adsterra-leaderboard-code">
-                        <script data-cfasync="false">
-                            window.atOptions = {
-                                'key': '65933cde32910d63fada938266cccf51',
-                                'format': 'iframe',
-                                'height': 90,
-                                'width': 728,
-                                'params': {}
-                            };
-                        </script>
-                        <script data-cfasync="false" src="https://bauval.org/22/65933cde32910d63fada938266cccf51"></script>
-                    </template>
-                    <script data-cfasync="false">
-                        if (window.matchMedia('(min-width: 992px)').matches) {
-                            // Run the ad snippet during parsing so it can write its iframe into this slot.
-                            document.write(document.getElementById('adsterra-leaderboard-code').innerHTML);
-                        }
-                    </script>
-                </aside>
                 <div id="sdk-tools">
                     <h2>SDK Tools</h2>
                     <table>
@@ -584,6 +587,56 @@
                         </tbody>
                     </table>
                 </div>
+                <aside class="adsterra-leaderboard d-none d-lg-block" id="adsterra-slot" aria-label="赞助广告">
+                    <div class="ad-slot-label">赞助广告 · Advertisement</div>
+                    <div class="ad-slot-frame" data-ad-src="/ads/adsterra-728x90"></div>
+                </aside>
+                <script>
+                    (function () {
+                        var host = window.location.hostname;
+                        var isAllowedHost = host === 'www.androiddevtools.cn' || host === 'androiddevtools.cn' || host === 'localhost' || host === '127.0.0.1';
+                        if (!isAllowedHost || !window.matchMedia('(min-width: 992px)').matches) return;
+                        var container = document.querySelector('#adsterra-slot .ad-slot-frame');
+                        if (!container) return;
+                        var mounted = false;
+                        var mountFrame = function () {
+                            if (mounted) return;
+                            mounted = true;
+                            var iframe = document.createElement('iframe');
+                            iframe.src = container.getAttribute('data-ad-src');
+                            iframe.width = '728';
+                            iframe.height = '90';
+                            iframe.loading = 'lazy';
+                            iframe.title = '赞助广告';
+                            iframe.setAttribute('frameborder', '0');
+                            iframe.setAttribute('scrolling', 'no');
+                            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                            iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+                            container.appendChild(iframe);
+                        };
+                        var init = function () {
+                            if ('IntersectionObserver' in window) {
+                                var observer = new IntersectionObserver(function (entries) {
+                                    for (var i = 0; i < entries.length; i++) {
+                                        if (entries[i].isIntersecting) {
+                                            observer.disconnect();
+                                            mountFrame();
+                                            break;
+                                        }
+                                    }
+                                }, { rootMargin: '250px 0px' });
+                                observer.observe(container);
+                            } else {
+                                window.addEventListener('load', mountFrame, { once: true });
+                            }
+                        };
+                        if (document.readyState === 'loading') {
+                            document.addEventListener('DOMContentLoaded', init, { once: true });
+                        } else {
+                            init();
+                        }
+                    })();
+                </script>
                 <div id="sdk-platform-tools">
                     <h2>SDK Platform-Tools</h2>
                     <p>这是 adb, fastboot 等工具包。把解压出来的 <code>platform-tools</code> 文件夹放在 android sdk 根目录下，并把
@@ -4692,7 +4745,7 @@
     </section>
 
     <div class="zh-backtotop">
-        <a data-tip="捐赠" alt="捐赠" class="btn-action btn-donate" href="donate.html">
+        <a data-tip="捐赠" alt="捐赠" class="btn-action btn-donate" href="/donate">
             <img class="icon-donate" width="32" height="32" loading="lazy" decoding="async" alt="捐赠图标" src="static/image/jitui.webp">
         </a>
         <a data-action="backtotop" data-tip="回到顶部" alt="回到顶部" class="btn-backtotop btn-action" href="#page-top">

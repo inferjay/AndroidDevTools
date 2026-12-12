@@ -10,13 +10,12 @@
         content="您访问的页面不存在或已移动，请返回 AndroidDevTools 首页查找 Android 开发工具与 SDK 下载资源。">
     <meta name="robots" content="noindex, follow">
     <meta name="ujianVerification" content="ee5a6c5854f1826b3123039d726496c9" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
     <link href="static/css/app.css?v=20261011" rel="stylesheet">
     <link href="static/css/app-theme.css" rel="stylesheet">
     <link href="static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
     <link href="static/css/backtotop.css" rel="stylesheet" type="text/css">
-    <!--[if lt IE 9]><script src="static/html5shiv.min.js"></script><![endif]-->
     <link rel="shortcut icon" href="static/image/favicon.png">
     <link rel="apple-touch-icon" sizes="72x72" href="static/image/apple-touch-icon-72x72.png">
     <link rel="apple-touch-icon" sizes="114x114" href="static/image/apple-touch-icon-114x114.png">
@@ -36,7 +35,7 @@
 <body data-target=".content-nav" style="background-color: #101218;">
     <header class="row align-items-center">
         <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
-            <a class="navbar-brand mr-lg-4" href="index.html" alt="首页">
+            <a class="navbar-brand mr-lg-4" href="/" alt="首页">
                 <img height="32px" src="./static/image/androiddevtools.png" alt="Logo">
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
@@ -153,15 +152,15 @@
                             <a class="dropdown-item" href="#free-design-resources">Design Resources</a>
                         </div>
                     </li>
-                    <li class="nav-item mx-4"><a class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="software-picks" href="software-picks.html">✨ 精选软件</a></li>
+                    <li class="nav-item mx-4"><a class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="software-picks" href="/software-picks">✨ 精选软件</a></li>
                     <li class="nav-item mx-4"><a class="nav-link" id="aihunt" href="https://aihunt.one">🤖 AI 工具</a></li>
                     <li class="nav-item mx-4"><a class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="dshhunt" href="https://dshhunt.com/" title="DshHunt">DshHunt</a></li>
                     <li class="nav-item dropdown mx-4">
                         <a id="drop-more" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false">🔽 更多</a>
                         <div id="menu5" class="dropdown-menu" role="menu" aria-labelledby="drop-more">
-                            <a class="dropdown-item" id="donate" href="donate.html">🍗 捐赠</a>
-                            <a class="dropdown-item" href="welfare-pi.html" id="welfare">🎁 福利𝝅</a>
-                            <a class="dropdown-item" href="friends.html" id="friends">🧑‍🤝‍🧑 好朋友们</a>
+                            <a class="dropdown-item" id="donate" href="/donate">🍗 捐赠</a>
+                            <a class="dropdown-item" href="/welfare-pi" id="welfare">🎁 福利𝝅</a>
+                            <a class="dropdown-item" href="/friends" id="friends">🧑‍🤝‍🧑 好朋友们</a>
                             <a class="dropdown-item"
                               href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&utm_medium=website"
                               id="feedback">🙋 问题反馈</a>
@@ -187,7 +186,7 @@
                     <h1 class="text-warning">Oops!</h1>
                     <h2 class="text-white">404 Not Found</h2>
                     <div class="error-actions mt-4">
-                        <a href="index.html" class="btn btn-large btn-action"><span class="glyphicon glyphicon-home"></span>
+                        <a href="/" class="btn btn-large btn-action"><span class="glyphicon glyphicon-home"></span>
                             返回首页</a>
                     </div>
                 </div>
@@ -196,7 +195,7 @@
     </div>
 
     <div class="zh-backtotop">
-        <a data-tip="捐赠" alt="捐赠" class="btn-action btn-donate" href="donate.html">
+        <a data-tip="捐赠" alt="捐赠" class="btn-action btn-donate" href="/donate">
             <img class="icon-donate" alt="捐赠图标" src="static/image/jitui.webp">
         </a>
         <a data-action="backtotop" data-tip="回到顶部" alt="回到顶部" class="btn-backtotop btn-action" href="#banner-slider">

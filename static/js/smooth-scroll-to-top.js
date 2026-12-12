@@ -7,6 +7,10 @@ if (location.href.indexOf('?id=') > 0) {
             top: dom.offsetTop,
             behavior: "smooth"
         });
+        // Normalise legacy ?id= backlinks to the canonical hash form.
+        if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '/#' + encodeURIComponent(id));
+        }
     }
 }
 

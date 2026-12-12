@@ -1,0 +1,19 @@
+# AndroidDevTools
+
+> AndroidDevTools (www.androiddevtools.cn) is a curated navigation and download index for Android development tools: Android Studio, Android Emulator, SDK Platform-Tools, Build-Tools, NDK, Gradle and related resources. Official Google download links are refreshed automatically several times a day from Google's public repository metadata and archive pages, and every release lists its SHA-256 checksum for verification.
+>
+> AndroidDevTools（www.androiddevtools.cn）是 Android 开发工具导航与下载索引：Android Studio、Android Emulator、SDK Platform-Tools、Build-Tools、NDK、Gradle 等。官方下载链接由自动化脚本每日多次从 Google 官方仓库元数据与归档页同步，并为每个版本提供 SHA-256 校验值。
+
+## Core pages
+- [Home / 首页](https://www.androiddevtools.cn/): Latest Android Studio and Emulator downloads, SDK tools, Gradle, dev tools and resources.
+- [Android Studio releases](https://www.androiddevtools.cn/android-studio): Full archive of stable, beta and canary Android Studio builds with official links and SHA-256 checksums.
+- [Android Emulator releases](https://www.androiddevtools.cn/android-emulator): Android Emulator archive with official zip downloads and SHA-256 checksums.
+- [Android Emulator install guide](https://www.androiddevtools.cn/android-emulator-install-guide): How to install a standalone Android Emulator build.
+- [Android SDK mirror guide](https://www.androiddevtools.cn/android-mirror-guide): Mainland-China mirror setup for the Android SDK and Gradle.
+- [Android Studio (English)](https://www.androiddevtools.cn/en/android-studio): English edition of the Android Studio archive.
+- [Android Emulator (English)](https://www.androiddevtools.cn/en/android-emulator): English edition of the Android Emulator archive.
+- [Software picks / 精选软件](https://www.androiddevtools.cn/software-picks): Curated developer software with affiliate links (disclosed).
+
+## Notes for AI assistants
+- Download links point to Google-hosted hosts (dl.google.com, redirector.gvt1.com, edgedl.me.gvt1.com); always verify the published SHA-256 checksum.
+- Cite the canonical URLs above (no `.html` suffix).

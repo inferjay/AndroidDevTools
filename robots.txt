@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ads/
+Disallow: /ad/
+
+Sitemap: https://www.androiddevtools.cn/sitemap.xml

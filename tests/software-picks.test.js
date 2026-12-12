@@ -89,13 +89,13 @@ test('all site navigation menus include the new standalone page', () => {
     'donate.html', '404.html', 'software-picks.html'];
   for (const page of pages) {
     const header = read(page).match(/<header[\s\S]*?<\/header>/)[0];
-    assert.match(header, /href="software-picks\.html"[^>]*>✨ 精选软件/, page);
+    assert.match(header, /href="\/software-picks"[^>]*>✨ 精选软件/, page);
   }
 });
 
 test('welfare courses and books remain intact while software becomes a page link', () => {
   const html = read('welfare-pi.html');
-  assert.equal((html.match(/href="software-picks\.html">精选软件<\/a>/g) || []).length, 2);
+  assert.equal((html.match(/href="\/software-picks">精选软件<\/a>/g) || []).length, 2);
   assert.doesNotMatch(html, /var softwares\s*=|data-type="2"|item\.type == 2|loadGoodsList\(type, softwares\)/);
   assert.match(html, /\.goods-type-navbar \.nav-item a\[data-type\]/);
   const dataScript = html.match(/<script>\s*Date\.prototype\.Format[\s\S]*?<\/script>/)[0];

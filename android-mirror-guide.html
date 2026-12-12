@@ -8,13 +8,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="解决国内使用 Android Studio 下载 SDK、Gradle 依赖与 Wrapper 缓慢或超时问题，提供阿里云、腾讯云镜像源配置代码（Kotlin DSL 与 Groovy）、全局 init.gradle 与常见问题排查。">
-    <link rel="canonical" href="https://www.androiddevtools.cn/android-mirror-guide.html">
+    <link rel="canonical" href="https://www.androiddevtools.cn/android-mirror-guide">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AndroidDevTools">
     <meta property="og:title" content="Android Studio / Gradle / SDK 国内镜像源与代理配置指南 - AndroidDevTools">
     <meta property="og:description"
         content="解决国内使用 Android Studio 下载 SDK、Gradle 依赖与 Wrapper 缓慢或超时问题，提供阿里云、腾讯云镜像源配置代码（Kotlin DSL 与 Groovy）、全局 init.gradle 与常见问题排查。">
-    <meta property="og:url" content="https://www.androiddevtools.cn/android-mirror-guide.html">
+    <meta property="og:url" content="https://www.androiddevtools.cn/android-mirror-guide">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -30,12 +30,12 @@
                 "@type": "ListItem",
                 "position": 2,
                 "name": "国内镜像源与 Gradle 加速配置指南",
-                "item": "https://www.androiddevtools.cn/android-mirror-guide.html"
+                "item": "https://www.androiddevtools.cn/android-mirror-guide"
             }
         ]
     }
     </script>
-    <meta name="referrer" content="no-referrer" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
     <link href="static/css/app.css?v=20261208" rel="stylesheet" type="text/css">
@@ -125,7 +125,7 @@
 <body data-target=".content-nav">
     <header class="row align-items-center">
         <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
-            <a class="navbar-brand mr-lg-4" href="index.html" alt="首页"><img width="244" height="32" style="height: 32px"
+            <a class="navbar-brand mr-lg-4" href="/" alt="首页"><img width="244" height="32" style="height: 32px"
                     src="./static/image/androiddevtools.png" alt="AndroidDevTools Logo"></a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -134,12 +134,12 @@
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav align-items-center">
-                    <li class="nav-item mx-3"><a class="nav-link" href="index.html">🏠 首页导航</a></li>
-                    <li class="nav-item mx-3"><a class="nav-link" href="android-studio.html">💻 Android Studio 下载</a></li>
-                    <li class="nav-item mx-3"><a class="nav-link" href="android-emulator.html">📱 Android Emulator 下载</a></li>
-                    <li class="nav-item mx-3"><a class="nav-link" href="android-emulator-install-guide.html">📘 模拟器安装指南</a></li>
-                    <li class="nav-item mx-3"><a class="nav-link active" href="android-mirror-guide.html">🚀 国内镜像加速</a></li>
-                    <li class="nav-item mx-3"><a class="nav-link" href="software-picks.html">✨ 精选软件</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="/">🏠 首页导航</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="/android-studio">💻 Android Studio 下载</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="/android-emulator">📱 Android Emulator 下载</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="/android-emulator-install-guide">📘 模拟器安装指南</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link active" href="/android-mirror-guide">🚀 国内镜像加速</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="/software-picks">✨ 精选软件</a></li>
                 </ul>
             </div>
         </nav>
@@ -150,16 +150,16 @@
             <div class="row flex-column p-3">
                 <div class="max-w-100">
                     <nav class="guide-breadcrumb" aria-label="面包屑导航">
-                        <a href="index.html">AndroidDevTools 首页</a> &rsaquo; <span>Android 国内镜像源与 Gradle 加速配置指南</span>
+                        <a href="/">AndroidDevTools 首页</a> &rsaquo; <span>Android 国内镜像源与 Gradle 加速配置指南</span>
                     </nav>
 
                     <h1 id="android-mirror-guide" class="content-title">Android Studio / Gradle / SDK 国内镜像源配置指南</h1>
                     <p>国内网络环境下首次安装 Android Studio 或同步 Android 项目时，最常遇到 <strong>Gradle Wrapper 卡死</strong>、<strong>Maven 依赖下载超时（Read timed out）</strong> 或 <strong>SDK 组件更新失败</strong>。本指南整理目前稳定可用的阿里云、腾讯云国内镜像配置方式，适用于 Android Gradle Plugin 7.x / 8.x 及最新 Kotlin DSL 项目。</p>
 
                     <div class="guide-related">
-                        <a href="android-studio.html">Android Studio 历史版本与国内直连下载 &rarr;</a>
-                        <a href="android-emulator.html">Android Emulator 离线安装包下载 &rarr;</a>
-                        <a href="android-emulator-install-guide.html">Android Emulator 手动安装指南 &rarr;</a>
+                        <a href="/android-studio">Android Studio 历史版本与国内直连下载 &rarr;</a>
+                        <a href="/android-emulator">Android Emulator 离线安装包下载 &rarr;</a>
+                        <a href="/android-emulator-install-guide">Android Emulator 手动安装指南 &rarr;</a>
                     </div>
 
                     <div class="guide-toc">
@@ -265,16 +265,16 @@ dependencyResolutionManagement {
 # 替换为腾讯云 Gradle 镜像（版本号按项目实际需求修改）
 distributionUrl=https\://mirrors.cloud.tencent.com/gradle/gradle-8.11.1-bin.zip</code></pre>
                         <div class="guide-note">
-                            <strong>提示：</strong>修改后点击 Android Studio 右上角的 <strong>Sync Project with Gradle Files</strong> 即可生效。你也可以在首页 <a href="index.html#gradle">Gradle 离线包列表</a> 查看常见版本说明。
+                            <strong>提示：</strong>修改后点击 Android Studio 右上角的 <strong>Sync Project with Gradle Files</strong> 即可生效。你也可以在首页 <a href="/#gradle">Gradle 离线包列表</a> 查看常见版本说明。
                         </div>
                     </div>
 
                     <div id="sdk-proxy" class="guide-section">
                         <h2>四、Android Studio 与 SDK 下载国内说明</h2>
                         <ol>
-                            <li><strong>Android Studio 安装包直连下载</strong>：本站 <a href="android-studio.html">Android Studio 下载页</a> 整理的链接均指向 Google 官方 <code>redirector.gvt1.com</code> / <code>dl.google.com</code>，国内多数网络可直接高速下载，建议用浏览器直接下载并核对页面提供的 SHA-256 校验值。</li>
+                            <li><strong>Android Studio 安装包直连下载</strong>：本站 <a href="/android-studio">Android Studio 下载页</a> 整理的链接均指向 Google 官方 <code>redirector.gvt1.com</code> / <code>dl.google.com</code>，国内多数网络可直接高速下载，建议用浏览器直接下载并核对页面提供的 SHA-256 校验值。</li>
                             <li><strong>SDK Manager 更新</strong>：国内通常可直接连接官方 SDK 源；如遇公司内网受限或超时，可在 Android Studio 中依次打开 <code>Settings / Preferences &rarr; Appearance &amp; Behavior &rarr; System Settings &rarr; HTTP Proxy</code>，选择 <strong>Manual proxy configuration</strong> 填入可用代理并点击 <strong>Check connection</strong> 测试。</li>
-                            <li><strong>指定版本模拟器离线安装</strong>：如需固定或回滚 Android Emulator 版本，请访问 <a href="android-emulator.html">Android Emulator 历史版本下载页</a> 并按 <a href="android-emulator-install-guide.html">手动安装指南</a> 操作。</li>
+                            <li><strong>指定版本模拟器离线安装</strong>：如需固定或回滚 Android Emulator 版本，请访问 <a href="/android-emulator">Android Emulator 历史版本下载页</a> 并按 <a href="/android-emulator-install-guide">手动安装指南</a> 操作。</li>
                         </ol>
                     </div>
 
@@ -288,7 +288,7 @@ distributionUrl=https\://mirrors.cloud.tencent.com/gradle/gradle-8.11.1-bin.zip<
                     </div>
 
                     <hr class="my-4">
-                    <p class="text-muted">返回 <a href="index.html">AndroidDevTools 首页</a> 查看更多 Android 开发工具、SDK 与历史版本归档。</p>
+                    <p class="text-muted">返回 <a href="/">AndroidDevTools 首页</a> 查看更多 Android 开发工具、SDK 与历史版本归档。</p>
                 </div>
             </div>
         </div>
