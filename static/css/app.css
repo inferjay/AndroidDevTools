@@ -7,6 +7,8 @@
 html,
 body {
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -23,6 +25,11 @@ header {
   left: 0;
   width: 100%;
   z-index: 99;
+}
+
+header.row {
+  margin-left: 0;
+  margin-right: 0;
 }
 
 header h1 {
@@ -474,7 +481,7 @@ strong {
 }
 
 blockquote {
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
   /* border-left: 4px solid #4caf50; */
   padding: 10px;
   border-radius: 8px;
@@ -551,6 +558,7 @@ blockquote {
 }
 
 .body-container {
+  overflow-x: clip;
   background-color: white;
   margin-top: 20px;
   border-radius: 6px;
@@ -1539,6 +1547,63 @@ blockquote {
   .ads-container {
     min-height: 250px;
   }
+}
+
+.ads-container {
+  max-width: 100%;
+}
+
+.ads-container ins.adsbygoogle,
+.google-auto-placed,
+.google-auto-placed ins.adsbygoogle {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  box-sizing: border-box;
+}
+
+.google-auto-placed {
+  width: 100% !important;
+  clear: both;
+}
+
+.partner-strip {
+  margin: 16px auto 0;
+  padding: 14px 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+}
+
+.partner-strip__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.partner-badge {
+  background: var(--site-primary-color, #34a853);
+  color: #fff;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.partner-strip a.partner-cta {
+  font-weight: 600;
+}
+
+.partner-strip__right a {
+  margin-left: 14px;
+  font-size: 14px;
 }
 
 .swiper-slide img {
