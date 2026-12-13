@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android NDK 官方下载（Side by side 稳定版）- AndroidDevTools</title>
+<meta name="description" content="Android NDK r30 及各大版本最新稳定版官方下载直链、大小与校验值，附 Gradle ndkVersion、CMake 配置与常见问题。">
+<link rel="canonical" href="https://www.androiddevtools.cn/ndk">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AndroidDevTools">
+<meta property="og:title" content="Android NDK 官方下载（Side by side 稳定版）- AndroidDevTools">
+<meta property="og:description" content="Android NDK r30 及各大版本最新稳定版官方下载直链、大小与校验值，附 Gradle ndkVersion、CMake 配置与常见问题。">
+<meta property="og:url" content="https://www.androiddevtools.cn/ndk">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/css/dev-companions.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AndroidDevTools 首页", "item": "https://www.androiddevtools.cn/"}, {"@type": "ListItem", "position": 2, "name": "Android NDK", "item": "https://www.androiddevtools.cn/ndk"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NDK 应该选哪个版本？", "acceptedAnswer": {"@type": "Answer", "text": "优先使用你项目的 Android Gradle Plugin 默认推荐的版本；新项目可以直接用最新稳定版。在 <code>build.gradle.kts</code> 里写明 <code>ndkVersion</code> 可以让团队成员使用同一版本。"}}, {"@type": "Question", "name": "可以用 SDK Manager 安装吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。在 Android Studio 的 SDK Manager → SDK Tools 中勾选 “NDK (Side by side)”，或者执行 <code>sdkmanager \"ndk;30.0.16248370\"</code>。"}}, {"@type": "Question", "name": "找不到 CMake？", "acceptedAnswer": {"@type": "Answer", "text": "在 SDK Manager 的 SDK Tools 中勾选 “CMake”，或执行 <code>sdkmanager \"cmake;3.22.1\"</code>。"}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
+    crossorigin="anonymous"></script>
+<script async src="https://fundingchoicesmessages.google.com/i/pub-5517858206486320?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; color: #1f2937; line-height: 1.75; background: #fff; }
+header.site { border-bottom: 1px solid #e5e7eb; background: #fff; }
+header.site .bar { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+header.site img { height: 32px; width: auto; display: block; }
+header.site nav a { color: #374151; text-decoration: none; font-size: 14px; margin-right: 14px; white-space: nowrap; }
+header.site nav a:hover, header.site nav a[aria-current="page"] { color: #0f766e; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 28px; margin: 0 0 8px; line-height: 1.3; }
+h2 { font-size: 21px; margin: 32px 0 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+h3 { font-size: 16px; }
+p, li { font-size: 15px; }
+a { color: #0f766e; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; word-break: break-all; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+.crumbs { font-size: 14px; color: #6b7280; margin-bottom: 10px; }
+.lead { color: #475569; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0 16px; }
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; }
+td.hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+.btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; }
+.btn:hover { background: #115e59; color: #fff; }
+footer.site { border-top: 1px solid #e5e7eb; padding: 20px; text-align: center; color: #6b7280; font-size: 14px; }
+footer.site a { margin: 0 8px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="bar"><a href="/"><img src="/static/image/androiddevtools.png" width="244" height="32" alt="AndroidDevTools"></a><nav><a href="/">首页</a><a href="/android-studio">Android Studio</a><a href="/android-emulator">Emulator</a><a href="/sdk-platform-tools">Platform-Tools</a><a href="/android-sdk">SDK</a><a href="/ndk" aria-current="page">NDK</a><a href="/android-mirror-guide">镜像指南</a><a href="/software-picks">精选软件</a><a href="/sponsor">赞助合作</a></nav></div></header>
+<main>
+<div class="crumbs"><a href="/">首页</a> › Android NDK</div>
+<h1>Android NDK 官方下载（Side by side 稳定版）</h1>
+<p class="lead">NDK 用于编译 Android 上的 C / C++ 代码。本页列出每个大版本中最新的稳定版 NDK 官方直链、文件大小和校验值（取自 Google 官方 SDK 仓库清单），更新日期：2026-12-13。</p>
+
+<h2>稳定版下载</h2>
+<h3>Android NDK r30（30.0.16248370）</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/android-ndk-r30-windows.zip" rel="noopener" data-dl>android-ndk-r30-windows.zip</a></td><td>694.3 MB</td><td class="hash">9bf167a1985fa7d4a036186b78f702eab9179408</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/android-ndk-r30-linux.zip" rel="noopener" data-dl>android-ndk-r30-linux.zip</a></td><td>704.4 MB</td><td class="hash">5107f898313790e449e87eee2183d9a20602dee9</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/android-ndk-r30-darwin.zip" rel="noopener" data-dl>android-ndk-r30-darwin.zip</a></td><td>929.8 MB</td><td class="hash">c060be96767eefbb8e0a27796d6f43115fc1a0c4</td></tr>
+</tbody></table></div>
+<h3>Android NDK r29（29.0.14206865）</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/android-ndk-r29-windows.zip" rel="noopener" data-dl>android-ndk-r29-windows.zip</a></td><td>795.2 MB</td><td class="hash">ab3bb30fbb9e6903666d60c55d11e78b04e07472</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/android-ndk-r29-linux.zip" rel="noopener" data-dl>android-ndk-r29-linux.zip</a></td><td>747.3 MB</td><td class="hash">87e2bb7e9be5d6a1c6cdf5ec40dd4e0c6d07c30b</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/android-ndk-r29-darwin.zip" rel="noopener" data-dl>android-ndk-r29-darwin.zip</a></td><td>1000.9 MB</td><td class="hash">03d29fbb57e3c05a7d53597dd011d856c1456a4f</td></tr>
+</tbody></table></div>
+<h3>Android NDK r28c（28.2.13676358）</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/android-ndk-r28c-windows.zip" rel="noopener" data-dl>android-ndk-r28c-windows.zip</a></td><td>713.5 MB</td><td class="hash">086bba43ff2f5eb0e387b15c8278bb4e0d89ba1d</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/android-ndk-r28c-linux.zip" rel="noopener" data-dl>android-ndk-r28c-linux.zip</a></td><td>688.8 MB</td><td class="hash">a7b54a5de87fecd125a17d54f73c446199e72a64</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/android-ndk-r28c-darwin.zip" rel="noopener" data-dl>android-ndk-r28c-darwin.zip</a></td><td>908.4 MB</td><td class="hash">fc20a6bf15a30fb3428c9b60a7308793a362dc6d</td></tr>
+</tbody></table></div>
+<h3>Android NDK r27d（27.3.13750724）</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/android-ndk-r27d-windows.zip" rel="noopener" data-dl>android-ndk-r27d-windows.zip</a></td><td>745.3 MB</td><td class="hash">56607cbccd3642d4a1991f6bb3114a00f884f426</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/android-ndk-r27d-linux.zip" rel="noopener" data-dl>android-ndk-r27d-linux.zip</a></td><td>633.2 MB</td><td class="hash">22105e410cf29afcf163760cc95522b9fb981121</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/android-ndk-r27d-darwin.zip" rel="noopener" data-dl>android-ndk-r27d-darwin.zip</a></td><td>800.1 MB</td><td class="hash">2970926d705988f79baa9b04c51b4f7914dd8c56</td></tr>
+</tbody></table></div>
+<h3>Android NDK r26d（26.3.11579264）</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/android-ndk-r26d-windows.zip" rel="noopener" data-dl>android-ndk-r26d-windows.zip</a></td><td>634.2 MB</td><td class="hash">c7ea35ffe916082876611da1a6d5618d15430c29</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/android-ndk-r26d-linux.zip" rel="noopener" data-dl>android-ndk-r26d-linux.zip</a></td><td>637.6 MB</td><td class="hash">fcdad75a765a46a9cf6560353f480db251d14765</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/android-ndk-r26d-darwin.zip" rel="noopener" data-dl>android-ndk-r26d-darwin.zip</a></td><td>944.9 MB</td><td class="hash">cebe7af9bdadc67b8f919d549e9ab269831fd2c9</td></tr>
+</tbody></table></div>
+<h3>Android NDK r25c（25.2.9519653）</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/android-ndk-r25c-windows.zip" rel="noopener" data-dl>android-ndk-r25c-windows.zip</a></td><td>445.9 MB</td><td class="hash">18c4a3cd108916f553b1bedad2672f2c6cd85a10</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/android-ndk-r25c-linux.zip" rel="noopener" data-dl>android-ndk-r25c-linux.zip</a></td><td>506.5 MB</td><td class="hash">53af80a1cce9144025b81c78c8cd556bff42bd0e</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/android-ndk-r25c-darwin.zip" rel="noopener" data-dl>android-ndk-r25c-darwin.zip</a></td><td>684.0 MB</td><td class="hash">75717f3473973c3630e772ec916de380157a593a</td></tr>
+</tbody></table></div>
+
+<h2>在 Gradle 中使用</h2>
+<pre><code>// app/build.gradle.kts
+android {
+    ndkVersion = "30.0.16248370"
+    defaultConfig {
+        ndk {
+            abiFilters += listOf("arm64-v8a", "x86_64")
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
+}</code></pre>
+<p>通过命令行安装：<code>sdkmanager "ndk;30.0.16248370"</code>（需要先安装 <a href="/android-sdk">Command-line Tools</a>）。</p>
+
+<h2>常见问题</h2>
+<h3>NDK 应该选哪个版本？</h3>
+<p>优先使用你项目的 Android Gradle Plugin 默认推荐的版本；新项目可以直接用最新稳定版。在 <code>build.gradle.kts</code> 里写明 <code>ndkVersion</code> 可以让团队成员使用同一版本。</p>
+<h3>可以用 SDK Manager 安装吗？</h3>
+<p>可以。在 Android Studio 的 SDK Manager → SDK Tools 中勾选 “NDK (Side by side)”，或者执行 <code>sdkmanager "ndk;30.0.16248370"</code>。</p>
+<h3>找不到 CMake？</h3>
+<p>在 SDK Manager 的 SDK Tools 中勾选 “CMake”，或执行 <code>sdkmanager "cmake;3.22.1"</code>。</p>
+
+<section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
+  <div class="adt-companions__header"><h2 class="adt-companions__title">Android 开发者常用的效率工具</h2><span class="adt-companions__disclosure">含联盟推广链接，购买不会增加你的费用</span></div>
+  <div class="adt-companions__tabs"><button type="button" class="adt-companions__tab" data-os="windows" aria-pressed="true">Windows / 跨平台</button><button type="button" class="adt-companions__tab" data-os="macos" aria-pressed="false">macOS</button></div>
+  <ul class="adt-companions__grid">
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Reqable</h3><p class="adt-companion-card__desc">HTTP / HTTPS 抓包与 API 调试，替代 Charles 的轻量选择。（Windows / macOS / Android / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥14 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/reqable?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="reqable">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Charles</h3><p class="adt-companion-card__desc">Android 开发经典的网络抓包与代理调试工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥199 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/charles?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="charles">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">TablePlus</h3><p class="adt-companion-card__desc">轻量高速的 SQLite / MySQL / PostgreSQL 客户端，调试 Room 数据库很顺手。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥289 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/tableplus?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="tableplus">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Beyond Compare</h3><p class="adt-companion-card__desc">专业的代码、目录与文件差异对比工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥115 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/beyond-compare?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="beyond-compare">去看看</a></div></li>
+  </ul>
+  <a class="adt-companions__more" href="/software-picks">浏览全部 365 款正版开发软件 →</a>
+</section>
+
+<p>相关页面：<a href="/sdk-platform-tools">Platform-Tools</a> · <a href="/android-sdk">Android SDK</a> · <a href="/android-mirror-guide">国内镜像源与 Gradle 加速</a> · <a href="/android-studio">Android Studio 全部版本</a></p>
+</main>
+<footer class="site">
+<span>Made by <a href="https://weibo.com/234959219" target="_blank" rel="noopener">脉脉不得语</a> · Hosted by <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></span><br>
+<a href="/privacy">隐私政策 / Privacy Policy</a><a href="/sponsor">赞助合作</a><a href="/donate">捐赠</a>
+</footer>
+<script defer src="/static/js/dev-companions.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NQH6H0E3Y6"></script>
+<script src="/static/js/google-analytics.js"></script>
+</body>
+
+</html>

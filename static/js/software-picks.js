@@ -88,6 +88,7 @@
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener sponsored';
+        link.setAttribute('data-affiliate', product.id);
         return link;
     }
 
@@ -308,21 +309,23 @@
         }
 
         async function loadCatalog() {
+            // Cards may be pre-rendered in the HTML for fast first paint; keep them visible while loading.
+            const hasPrerendered = grid.children.length > 0;
             ready = false;
             closeCategoryPicker();
             root.setAttribute('aria-busy', 'true');
             search.disabled = true;
             filters.disabled = true;
             categoryFilter.disabled = true;
-            loading.hidden = false;
+            loading.hidden = hasPrerendered;
             error.hidden = true;
             empty.hidden = true;
-            grid.hidden = true;
+            grid.hidden = !hasPrerendered;
             more.hidden = true;
-            count.textContent = '正在加载软件目录…';
+            if (!hasPrerendered) count.textContent = '正在加载软件目录…';
             pagination.textContent = '';
             try {
-                const response = await fetch('static/data/software-picks.json', { cache: 'no-cache', credentials: 'omit' });
+                const response = await fetch('static/data/software-picks.json', { cache: hasPrerendered ? 'default' : 'no-cache', credentials: 'omit' });
                 if (!response.ok) throw new Error('Software catalog could not be loaded');
                 const data = await response.json();
                 validateCatalog(data);
@@ -360,8 +363,10 @@
                 ready = true;
                 renderBatch(true);
             } catch (failure) {
-                count.textContent = '软件目录暂不可用';
-                error.hidden = false;
+                if (!hasPrerendered) {
+                    count.textContent = '软件目录暂不可用';
+                    error.hidden = false;
+                }
             } finally {
                 root.setAttribute('aria-busy', 'false');
                 loading.hidden = true;

@@ -1,0 +1,111 @@
+.adt-companions {
+    margin: 28px 0;
+    padding: 18px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #1f2937;
+}
+.adt-companions__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 12px;
+}
+.adt-companions__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+.adt-companions__disclosure {
+    font-size: 12px;
+    color: #6b7280;
+}
+.adt-companions__tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.adt-companions__tab {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+.adt-companions__tab[aria-pressed="true"] {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+}
+.adt-companions__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-height: 150px;
+}
+.adt-companion-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.adt-companion-card__name {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+.adt-companion-card__desc {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0 0 10px;
+}
+.adt-companion-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.adt-companion-card__price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f766e;
+}
+.adt-companion-card__cta {
+    font-size: 13px;
+    color: #0f766e;
+    border: 1px solid #0f766e;
+    border-radius: 6px;
+    padding: 2px 10px;
+    text-decoration: none;
+}
+.adt-companion-card__cta:hover {
+    background: #0f766e;
+    color: #fff;
+    text-decoration: none;
+}
+.adt-companions__more {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #0f766e;
+}
+@media (max-width: 991px) {
+    .adt-companions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    .adt-companions__grid { grid-template-columns: 1fr; }
+}

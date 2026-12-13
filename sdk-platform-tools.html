@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android SDK Platform-Tools 官方下载（ADB / Fastboot 最新版）- AndroidDevTools</title>
+<meta name="description" content="Android SDK Platform-Tools r37.0.4 官方下载直链、文件大小与校验值，附 Windows / macOS / Linux 配置 PATH 教程、常用 adb 命令与常见问题。">
+<link rel="canonical" href="https://www.androiddevtools.cn/sdk-platform-tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AndroidDevTools">
+<meta property="og:title" content="Android SDK Platform-Tools 官方下载（ADB / Fastboot 最新版）- AndroidDevTools">
+<meta property="og:description" content="Android SDK Platform-Tools r37.0.4 官方下载直链、文件大小与校验值，附 Windows / macOS / Linux 配置 PATH 教程、常用 adb 命令与常见问题。">
+<meta property="og:url" content="https://www.androiddevtools.cn/sdk-platform-tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/css/dev-companions.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AndroidDevTools 首页", "item": "https://www.androiddevtools.cn/"}, {"@type": "ListItem", "position": 2, "name": "Platform-Tools", "item": "https://www.androiddevtools.cn/sdk-platform-tools"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "adb devices 显示 unauthorized 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "在手机上重新插拔 USB，并在弹出的“允许 USB 调试”对话框里点允许；仍不行可在开发者选项中点“撤销 USB 调试授权”后重试，并执行 <code>adb kill-server</code> 再 <code>adb start-server</code>。"}}, {"@type": "Question", "name": "提示 5037 端口被占用？", "acceptedAnswer": {"@type": "Answer", "text": "已有 adb 进程在运行。先执行 <code>adb kill-server</code>；在 Windows 上也可以用 <code>netstat -ano | findstr 5037</code> 找到占用进程并结束它。"}}, {"@type": "Question", "name": "Windows 上 adb 找不到设备？", "acceptedAnswer": {"@type": "Answer", "text": "先在设备管理器确认手机被识别；多数品牌需要安装厂商 USB 驱动，或在手机里把 USB 模式切到“文件传输”。"}}, {"@type": "Question", "name": "platform-tools 需要和 Android Studio 里的版本一致吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要，但建议使用较新版本。你可以用本页的官方直链单独安装，也可以在 SDK Manager 的 SDK Tools 中更新。"}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
+    crossorigin="anonymous"></script>
+<script async src="https://fundingchoicesmessages.google.com/i/pub-5517858206486320?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; color: #1f2937; line-height: 1.75; background: #fff; }
+header.site { border-bottom: 1px solid #e5e7eb; background: #fff; }
+header.site .bar { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+header.site img { height: 32px; width: auto; display: block; }
+header.site nav a { color: #374151; text-decoration: none; font-size: 14px; margin-right: 14px; white-space: nowrap; }
+header.site nav a:hover, header.site nav a[aria-current="page"] { color: #0f766e; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 28px; margin: 0 0 8px; line-height: 1.3; }
+h2 { font-size: 21px; margin: 32px 0 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+h3 { font-size: 16px; }
+p, li { font-size: 15px; }
+a { color: #0f766e; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; word-break: break-all; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+.crumbs { font-size: 14px; color: #6b7280; margin-bottom: 10px; }
+.lead { color: #475569; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0 16px; }
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; }
+td.hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+.btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; }
+.btn:hover { background: #115e59; color: #fff; }
+footer.site { border-top: 1px solid #e5e7eb; padding: 20px; text-align: center; color: #6b7280; font-size: 14px; }
+footer.site a { margin: 0 8px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="bar"><a href="/"><img src="/static/image/androiddevtools.png" width="244" height="32" alt="AndroidDevTools"></a><nav><a href="/">首页</a><a href="/android-studio">Android Studio</a><a href="/android-emulator">Emulator</a><a href="/sdk-platform-tools" aria-current="page">Platform-Tools</a><a href="/android-sdk">SDK</a><a href="/ndk">NDK</a><a href="/android-mirror-guide">镜像指南</a><a href="/software-picks">精选软件</a><a href="/sponsor">赞助合作</a></nav></div></header>
+<main>
+<div class="crumbs"><a href="/">首页</a> › Platform-Tools</div>
+<h1>Android SDK Platform-Tools 官方下载（ADB / Fastboot 最新版）</h1>
+<p class="lead">Platform-Tools 包含 <code>adb</code>、<code>fastboot</code> 等命令行工具。本页列出 Google 官方最新版 <strong>r37.0.4</strong> 的下载链接、文件大小和校验值，并给出 Windows / macOS / Linux 的 PATH 配置方法。更新日期：2026-12-13。</p>
+
+<h2>最新版 r37.0.4 官方下载</h2>
+<p>以下链接均指向 <code>dl.google.com</code>（Google 官方服务器）。校验值取自 Google 官方 SDK 仓库清单（SHA-1）。</p>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip" rel="noopener" data-dl>platform-tools_r37.0.4-win.zip</a></td><td>7.8 MB</td><td class="hash">1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/platform-tools_r37.0.4-darwin.zip" rel="noopener" data-dl>platform-tools_r37.0.4-darwin.zip</a></td><td>15.8 MB</td><td class="hash">d3a7b6bec229a1f6d4a820ca5b22eefbafdeb08f</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/platform-tools_r37.0.4-linux.zip" rel="noopener" data-dl>platform-tools_r37.0.4-linux.zip</a></td><td>9.1 MB</td><td class="hash">ea47cb02c83c6194957d618fe62c3d68bccd7f38</td></tr>
+</tbody></table></div>
+<div class="note">想一直下载最新版？可以直接使用官方固定地址：
+<a href="https://dl.google.com/android/repository/platform-tools-latest-windows.zip" rel="noopener" data-dl>Windows</a> ·
+<a href="https://dl.google.com/android/repository/platform-tools-latest-darwin.zip" rel="noopener" data-dl>macOS</a> ·
+<a href="https://dl.google.com/android/repository/platform-tools-latest-linux.zip" rel="noopener" data-dl>Linux</a>。</div>
+
+<h2>Windows 10 / 11 配置 PATH</h2>
+<ol>
+<li>解压 zip，把 <code>platform-tools</code> 文件夹放到固定位置，例如 <code>C:\Android\platform-tools</code>。</li>
+<li>图形界面：搜索“编辑系统环境变量” → 环境变量 → 用户变量里选中 <code>Path</code> → 新建，填入 <code>C:\Android\platform-tools</code> → 一路确定。</li>
+<li>或者用 PowerShell（仅对当前用户生效，重新打开终端后生效）：</li>
+</ol>
+<pre><code>[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Android\platform-tools", "User")</code></pre>
+<p>验证：新开一个终端执行 <code>adb version</code>，能看到版本号即成功。</p>
+
+<h2>macOS / Linux 配置 PATH</h2>
+<pre><code># 以 ~/Android/platform-tools 为例，写入 ~/.zshrc 或 ~/.bashrc
+export PATH="$HOME/Android/platform-tools:$PATH"
+source ~/.zshrc
+adb version</code></pre>
+
+<h2>最常用的 10 条 adb / fastboot 命令</h2>
+<pre><code>adb devices                      # 列出已连接设备
+adb install -r app.apk           # 安装（覆盖）APK
+adb uninstall com.example.app    # 卸载应用
+adb logcat                       # 查看日志
+adb shell                        # 进入设备 shell
+adb push local.txt /sdcard/      # 推送文件到设备
+adb pull /sdcard/log.txt .       # 从设备拉取文件
+adb reboot                       # 重启设备
+adb kill-server &amp;&amp; adb start-server   # 重启 adb 服务
+fastboot devices                 # 在 bootloader 下列出设备</code></pre>
+
+<h2>常见问题</h2>
+<h3>adb devices 显示 unauthorized 怎么办？</h3>
+<p>在手机上重新插拔 USB，并在弹出的“允许 USB 调试”对话框里点允许；仍不行可在开发者选项中点“撤销 USB 调试授权”后重试，并执行 <code>adb kill-server</code> 再 <code>adb start-server</code>。</p>
+<h3>提示 5037 端口被占用？</h3>
+<p>已有 adb 进程在运行。先执行 <code>adb kill-server</code>；在 Windows 上也可以用 <code>netstat -ano | findstr 5037</code> 找到占用进程并结束它。</p>
+<h3>Windows 上 adb 找不到设备？</h3>
+<p>先在设备管理器确认手机被识别；多数品牌需要安装厂商 USB 驱动，或在手机里把 USB 模式切到“文件传输”。</p>
+<h3>platform-tools 需要和 Android Studio 里的版本一致吗？</h3>
+<p>不需要，但建议使用较新版本。你可以用本页的官方直链单独安装，也可以在 SDK Manager 的 SDK Tools 中更新。</p>
+
+<section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
+  <div class="adt-companions__header"><h2 class="adt-companions__title">Android 开发者常用的效率工具</h2><span class="adt-companions__disclosure">含联盟推广链接，购买不会增加你的费用</span></div>
+  <div class="adt-companions__tabs"><button type="button" class="adt-companions__tab" data-os="windows" aria-pressed="true">Windows / 跨平台</button><button type="button" class="adt-companions__tab" data-os="macos" aria-pressed="false">macOS</button></div>
+  <ul class="adt-companions__grid">
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Reqable</h3><p class="adt-companion-card__desc">HTTP / HTTPS 抓包与 API 调试，替代 Charles 的轻量选择。（Windows / macOS / Android / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥14 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/reqable?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="reqable">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Charles</h3><p class="adt-companion-card__desc">Android 开发经典的网络抓包与代理调试工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥199 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/charles?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="charles">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">TablePlus</h3><p class="adt-companion-card__desc">轻量高速的 SQLite / MySQL / PostgreSQL 客户端，调试 Room 数据库很顺手。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥289 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/tableplus?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="tableplus">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Beyond Compare</h3><p class="adt-companion-card__desc">专业的代码、目录与文件差异对比工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥115 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/beyond-compare?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="beyond-compare">去看看</a></div></li>
+  </ul>
+  <a class="adt-companions__more" href="/software-picks">浏览全部 365 款正版开发软件 →</a>
+</section>
+
+<p>相关页面：<a href="/android-sdk">Command-line Tools 与 Build-Tools</a> · <a href="/ndk">Android NDK</a> · <a href="/android-mirror-guide">国内镜像源与 Gradle 加速</a> · <a href="/android-studio">Android Studio 全部版本</a></p>
+</main>
+<footer class="site">
+<span>Made by <a href="https://weibo.com/234959219" target="_blank" rel="noopener">脉脉不得语</a> · Hosted by <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></span><br>
+<a href="/privacy">隐私政策 / Privacy Policy</a><a href="/sponsor">赞助合作</a><a href="/donate">捐赠</a>
+</footer>
+<script defer src="/static/js/dev-companions.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NQH6H0E3Y6"></script>
+<script src="/static/js/google-analytics.js"></script>
+</body>
+
+</html>

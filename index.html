@@ -26,7 +26,6 @@
     <meta name="ujianVerification" content="ee5a6c5854f1826b3123039d726496c9" />
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
-    <link rel="preload" as="image" href="./static/image/banner/aihunt.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
     <link href="static/css/app.css?v=20261209" rel="stylesheet">
     <link href="static/css/app-theme.css" rel="stylesheet">
@@ -35,8 +34,8 @@
     <link rel="shortcut icon" href="static/image/favicon.png">
     <link rel="apple-touch-icon" sizes="72x72" href="static/image/apple-touch-icon-72x72.png">
     <link rel="apple-touch-icon" sizes="114x114" href="static/image/apple-touch-icon-114x114.png">
-    <script src="static/js/swiper.min.js"></script>
-    <link rel="stylesheet" href="static/css/swiper.min.css">
+    <link rel="stylesheet" href="/static/css/dev-companions.css">
+    <script defer src="/static/js/dev-companions.js"></script>
     <link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" /></noscript>
     <style>
@@ -75,6 +74,54 @@
             height: 90px;
             border: 0;
             margin: 0 auto;
+        }
+
+        .partner-strip {
+            margin: 16px auto 0;
+            padding: 14px 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 72px;
+        }
+
+        .partner-strip__left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .partner-badge {
+            background: #0f766e;
+            color: #fff;
+            font-size: 12px;
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+
+        .partner-strip a.partner-cta {
+            font-weight: 600;
+        }
+
+        .partner-strip__right a {
+            margin-left: 14px;
+            font-size: 14px;
+        }
+
+        .tool-page-callout {
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 14px;
         }
     </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
@@ -254,95 +301,19 @@
                 </svg></span>
         </div>
     </div>
-    <section id="banner-slider">
-        <!-- Slider main container -->
-        <div class="swiper-container container mx-auto">
-            <!-- Additional required wrapper -->
-            <div class="swiper-wrapper">
-                <!-- Slides -->
-                <div class="swiper-slide">
-                    <a href='https://aihunt.one?utm_source=androiddevtools.cn&amp;utm_medium=index-banner'
-                        target="_blank" rel="noopener" onclick="trackOutboundLink('https://aihunt.one', 'AIHunt', 'click');"
-                        title="收录了国内外的众多 AI工具，包括AI写作工具、AI图像生成和处理、AI视频制作、AI音频转录、AI辅助编程、AI音乐生成、AI绘画设计、AI对话聊天等AI工具，以及AI学习开发的常用网站、教程、开源框架、开源模型和数据集等。">
-                        <img width="1140" height="381" fetchpriority="high" decoding="async" src="./static/image/banner/aihunt.webp" alt="AIHunt AI 工具导航">
-                    </a>
-                </div>
-                <div class="swiper-slide">
-                    <a href="https://androidweekly.io?utm_source=androiddevtools.cn&amp;utm_medium=banner"
-                        target="_blank" rel="noopener"
-                        onclick="trackOutboundLink('https://androidweekly.io', 'AndroidWeekly', 'click');"
-                        title="汇集互联网上每周Android开发的技术文章、开源项目、开发工具、视频教程、Android设计教程、设计资源等。">
-                        <img width="1140" height="381" loading="lazy" decoding="async" src="./static/image/banner/androidweekly.webp" alt="Android 开发技术周报">
-                    </a>
-                </div>
-                <div class="swiper-slide">
-                    <a href="https://dshhunt.com?utm_source=androiddevtools.cn&amp;utm_medium=index-banner"
-                        target="_blank" rel="noopener"
-                        onclick="trackOutboundLink('https://dshhunt.com', 'DSH Hunt', 'click');"
-                        title="DSH Hunt">
-                        <img width="2172" height="724" loading="lazy" decoding="async" src="./static/image/banner/dshhunt.png" alt="DSH Hunt 插件发现平台">
-                    </a>
-                </div>
+    <section id="partner-strip" class="container mx-auto">
+        <div class="partner-strip">
+            <div class="partner-strip__left">
+                <span class="partner-badge">赞助合作</span>
+                <span>触达 94% 桌面端 Android 开发者的原生展示位，不依赖第三方广告网络</span>
+                <a class="partner-cta" href="/sponsor" data-sponsor="homepage-top-cta">了解首页赞助与合作 →</a>
             </div>
-            <!-- If we need navigation buttons -->
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-            <!-- If we need pagination -->
-            <div class="swiper-pagination"></div>
+            <div class="partner-strip__right">
+                <a href="https://androidweekly.io?utm_source=androiddevtools.cn&amp;utm_medium=top-strip" target="_blank" rel="noopener" onclick="trackOutboundLink('https://androidweekly.io', 'AndroidWeekly', 'click');">AndroidWeekly</a>
+                <a href="https://aihunt.one?utm_source=androiddevtools.cn&amp;utm_medium=top-strip" target="_blank" rel="noopener" onclick="trackOutboundLink('https://aihunt.one', 'AIHunt', 'click');">AIHunt</a>
+                <a href="/software-picks">精选开发软件</a>
+            </div>
         </div>
-        <style>
-            :root {
-                --swiper-theme-color: var(--site-primary-color);
-                --swiper-navigation-size: 28px;
-            }
-
-            .swiper-container {
-                margin-top: 20px;
-                border-radius: 6px;
-                background-color: white;
-            }
-
-            .swiper-slide img {
-                width: 100%;
-            }
-
-            .swiper-pagination {
-                margin-bottom: 20px;
-
-            }
-
-            .swiper-pagination-bullet {
-                width: 12px;
-                height: 12px;
-                background: gray;
-                opacity: 0.6;
-            }
-
-            .swiper-pagination-bullet-active {
-                background: var(--swiper-theme-color);
-            }
-        </style>
-        <script>
-            var mySwiper = new Swiper('.swiper-container', {
-                // Optional parameters
-                direction: 'horizontal',
-                loop: true,
-                autoplay: {
-                    delay: 4500,
-                    disableOnInteraction: true,
-                },
-                // Navigation arrows
-                navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
-                },
-                // If we need pagination
-                pagination: {
-                    el: '.swiper-pagination',
-                    clickable: true,
-                }
-            });
-        </script>
     </section>
     <section id="body">
         <div class="container body-container">
@@ -355,10 +326,14 @@
                     <p>或者可以考虑对本站<a href="/donate"><strong> 捐赠 </strong></a>支持下，支持我把本站做的更好，帮助更多的人。目前支持支付宝和微信，金额随意。
                     </p>
                     <nav class="quick-entry-links" aria-label="热门专题快捷入口">
-                        <a href="/android-studio">💻 Android Studio 全部历史版本下载</a>
-                        <a href="/android-emulator">📱 Android Emulator 离线包下载</a>
-                        <a href="/android-mirror-guide">🚀 国内镜像源与 Gradle 加速配置指南</a>
-                        <a href="/android-emulator-install-guide">📘 Emulator 手动安装指南</a>
+                        <a href="/android-studio">💻 Android Studio 全部版本</a>
+                        <a href="/android-emulator">📱 Android Emulator 离线包</a>
+                        <a href="/sdk-platform-tools">🔌 Platform-Tools（ADB）官方直链</a>
+                        <a href="/android-sdk">🧰 Command-line Tools 与 Build-Tools</a>
+                        <a href="/ndk">⚙️ Android NDK 官方版本</a>
+                        <a href="/android-mirror-guide">🚀 国内镜像源与 Gradle 加速</a>
+                        <a href="/software-picks">✨ 开发者正版软件精选</a>
+                        <a href="/sponsor">🤝 赞助与商务合作</a>
                     </nav>
                 </div>
                 <!-- 首页 -->
@@ -493,6 +468,17 @@
                     <center><a class="btn btn-large btn-action" href="/android-emulator">👉去下载其他版本👈</a></center>
                     <br>
                 </div>
+                <section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
+                  <div class="adt-companions__header"><h2 class="adt-companions__title">Android 开发者常用的效率工具</h2><span class="adt-companions__disclosure">含联盟推广链接，购买不会增加你的费用</span></div>
+                  <div class="adt-companions__tabs"><button type="button" class="adt-companions__tab" data-os="windows" aria-pressed="true">Windows / 跨平台</button><button type="button" class="adt-companions__tab" data-os="macos" aria-pressed="false">macOS</button></div>
+                  <ul class="adt-companions__grid">
+                    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Reqable</h3><p class="adt-companion-card__desc">HTTP / HTTPS 抓包与 API 调试，替代 Charles 的轻量选择。（Windows / macOS / Android / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥14 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/reqable?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="reqable">去看看</a></div></li>
+                    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Charles</h3><p class="adt-companion-card__desc">Android 开发经典的网络抓包与代理调试工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥199 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/charles?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="charles">去看看</a></div></li>
+                    <li class="adt-companion-card"><h3 class="adt-companion-card__name">TablePlus</h3><p class="adt-companion-card__desc">轻量高速的 SQLite / MySQL / PostgreSQL 客户端，调试 Room 数据库很顺手。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥289 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/tableplus?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="tableplus">去看看</a></div></li>
+                    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Beyond Compare</h3><p class="adt-companion-card__desc">专业的代码、目录与文件差异对比工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥115 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/beyond-compare?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="beyond-compare">去看看</a></div></li>
+                  </ul>
+                  <a class="adt-companions__more" href="/software-picks">浏览全部 365 款正版开发软件 →</a>
+                </section>
                 <div id="sdk-tools">
                     <h2>SDK Tools</h2>
                     <table>
@@ -643,6 +629,7 @@
                     <p>这是 adb, fastboot 等工具包。把解压出来的 <code>platform-tools</code> 文件夹放在 android sdk 根目录下，并把
                         <code>adb</code>所在的目录添加到系统 <code>PATH</code> 路径里，即可在命令行里直接访问了 adb, fastboot 等工具。
                     </p>
+                    <p class="tool-page-callout">最新版 r37.0.4 的官方直链、校验值与 Windows PATH 配置教程： <a href="/sdk-platform-tools">前往 Platform-Tools 专题页 →</a></p>
                     <table>
                         <thead>
                             <tr>
@@ -687,6 +674,7 @@
                     <h2>Build-Tools</h2>
                     <p>这是Android开发所需的Build-Tools，下载并解压后，将解压出的整个文件夹复制或者移动到 <code>your sdk 路径/build-tools</code> 文件夹即可。
                     </p>
+                    <p class="tool-page-callout">最新版 Command-line Tools 与 Build-Tools 的官方直链与 sdkmanager 用法： <a href="/android-sdk">前往 Android SDK 专题页 →</a></p>
                     <table>
                         <thead>
                             <tr>
@@ -1417,6 +1405,7 @@
                     <p>C/C++开发Android应用工具包,<code>Linux/Mac OS X 下NDK</code>的安装方法请戳<a
                             href="https://github.com/inferjay/AndroidDevTools/wiki/Installing-the-NDK-On-Linux-and-Mac-OS-X-(Darwin)">这里</a>
                     </p>
+                    <p class="tool-page-callout">Android NDK 稳定版官方直链、校验值与 CMake 配置： <a href="/ndk">前往 Android NDK 专题页 →</a></p>
                     <table>
                         <thead>
                             <tr>
@@ -4757,8 +4746,8 @@
     <div id="footer_wrap" class="outer">
         <footer class="inner">
             <p class="copyright">Made by <a href="https://weibo.com/234959219" target="_blank">脉脉不得语</a></p>
-            <p class="published">Hosted by <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
-            <p class="privacy"><a href="/privacy">隐私政策 / Privacy Policy</a></p>
+            <p class="published">Hosted by <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></p>
+            <p class="privacy"><a href="/privacy">隐私政策 / Privacy Policy</a> · <a href="/sponsor">赞助合作</a></p>
         </footer>
     </div>
     <script src="https://cdn.staticfile.net/jquery/3.7.1/jquery.min.js"></script>

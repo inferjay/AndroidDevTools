@@ -12,6 +12,10 @@
 - [Android SDK mirror guide](https://www.androiddevtools.cn/android-mirror-guide): Mainland-China mirror setup for the Android SDK and Gradle.
 - [Android Studio (English)](https://www.androiddevtools.cn/en/android-studio): English edition of the Android Studio archive.
 - [Android Emulator (English)](https://www.androiddevtools.cn/en/android-emulator): English edition of the Android Emulator archive.
+- [SDK Platform-Tools](https://www.androiddevtools.cn/sdk-platform-tools): Latest official ADB / Fastboot download links with checksums and PATH setup.
+- [Android SDK](https://www.androiddevtools.cn/android-sdk): Command-line Tools and recent stable Build-Tools official links, plus sdkmanager usage.
+- [Android NDK](https://www.androiddevtools.cn/ndk): Latest stable NDK releases per major version with official links and checksums.
+- [Sponsor / 赞助合作](https://www.androiddevtools.cn/sponsor): Media kit for developer-tool sponsors.
 - [Software picks / 精选软件](https://www.androiddevtools.cn/software-picks): Curated developer software with affiliate links (disclosed).
 
 ## Notes for AI assistants

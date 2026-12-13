@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android SDK 官方下载（Command-line Tools 与 Build-Tools 最新版）- AndroidDevTools</title>
+<meta name="description" content="Android SDK Command-line Tools 24.0 与最近稳定版 Build-Tools 官方下载直链、大小与校验值，附 sdkmanager 安装 SDK 的命令行教程。">
+<link rel="canonical" href="https://www.androiddevtools.cn/android-sdk">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AndroidDevTools">
+<meta property="og:title" content="Android SDK 官方下载（Command-line Tools 与 Build-Tools 最新版）- AndroidDevTools">
+<meta property="og:description" content="Android SDK Command-line Tools 24.0 与最近稳定版 Build-Tools 官方下载直链、大小与校验值，附 sdkmanager 安装 SDK 的命令行教程。">
+<meta property="og:url" content="https://www.androiddevtools.cn/android-sdk">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/css/dev-companions.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AndroidDevTools 首页", "item": "https://www.androiddevtools.cn/"}, {"@type": "ListItem", "position": 2, "name": "Android SDK", "item": "https://www.androiddevtools.cn/android-sdk"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "cmdline-tools 解压后目录应该放在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "Google 的 zip 解压后是一个 <code>cmdline-tools</code> 文件夹。请把其中内容放到 <code>&lt;SDK 根目录&gt;/cmdline-tools/latest/</code>，这样 <code>sdkmanager</code> 才能被 Android Studio 和 Gradle 正确识别。"}}, {"@type": "Question", "name": "sdkmanager 提示 JDK 版本不对？", "acceptedAnswer": {"@type": "Answer", "text": "新版 cmdline-tools 需要较新的 JDK（建议 JDK 17 或以上）。请检查 <code>JAVA_HOME</code> 与 <code>java -version</code>。"}}, {"@type": "Question", "name": "下载很慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "可以先看看 <a href=\"/android-mirror-guide\">国内镜像源与 Gradle 加速配置指南</a>，或在 Android Studio 的 SDK Manager 中配置 HTTP 代理。"}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
+    crossorigin="anonymous"></script>
+<script async src="https://fundingchoicesmessages.google.com/i/pub-5517858206486320?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; color: #1f2937; line-height: 1.75; background: #fff; }
+header.site { border-bottom: 1px solid #e5e7eb; background: #fff; }
+header.site .bar { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+header.site img { height: 32px; width: auto; display: block; }
+header.site nav a { color: #374151; text-decoration: none; font-size: 14px; margin-right: 14px; white-space: nowrap; }
+header.site nav a:hover, header.site nav a[aria-current="page"] { color: #0f766e; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 28px; margin: 0 0 8px; line-height: 1.3; }
+h2 { font-size: 21px; margin: 32px 0 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+h3 { font-size: 16px; }
+p, li { font-size: 15px; }
+a { color: #0f766e; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; word-break: break-all; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+.crumbs { font-size: 14px; color: #6b7280; margin-bottom: 10px; }
+.lead { color: #475569; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0 16px; }
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; }
+td.hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+.btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; }
+.btn:hover { background: #115e59; color: #fff; }
+footer.site { border-top: 1px solid #e5e7eb; padding: 20px; text-align: center; color: #6b7280; font-size: 14px; }
+footer.site a { margin: 0 8px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="bar"><a href="/"><img src="/static/image/androiddevtools.png" width="244" height="32" alt="AndroidDevTools"></a><nav><a href="/">首页</a><a href="/android-studio">Android Studio</a><a href="/android-emulator">Emulator</a><a href="/sdk-platform-tools">Platform-Tools</a><a href="/android-sdk" aria-current="page">SDK</a><a href="/ndk">NDK</a><a href="/android-mirror-guide">镜像指南</a><a href="/software-picks">精选软件</a><a href="/sponsor">赞助合作</a></nav></div></header>
+<main>
+<div class="crumbs"><a href="/">首页</a> › Android SDK</div>
+<h1>Android SDK 官方下载（Command-line Tools 与 Build-Tools 最新版）</h1>
+<p class="lead">不安装 Android Studio 也可以用命令行搭建 SDK：下载 Command-line Tools，再用 <code>sdkmanager</code> 安装 Platform-Tools、平台和 Build-Tools。本页数据取自 Google 官方 SDK 仓库清单，更新日期：2026-12-13。</p>
+
+<h2>Command-line Tools（最新版 24.0）</h2>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip" rel="noopener" data-dl>commandlinetools-win-17093898_latest.zip</a></td><td>141.5 MB</td><td class="hash">967ec3b35648fec8bb5720e2745b04073767a1ce</td></tr>
+<tr><td>macOS (Apple Silicon)</td><td><a href="https://dl.google.com/android/repository/commandlinetools-mac_arm64-17093898_latest.zip" rel="noopener" data-dl>commandlinetools-mac_arm64-17093898_latest.zip</a></td><td>141.9 MB</td><td class="hash">5b48dd166df0f8c1fd468a2420f1b763df069a9c</td></tr>
+<tr><td>macOS (Intel)</td><td><a href="https://dl.google.com/android/repository/commandlinetools-mac_x86_64-17093898_latest.zip" rel="noopener" data-dl>commandlinetools-mac_x86_64-17093898_latest.zip</a></td><td>142.1 MB</td><td class="hash">cb496b3939f2e07eb999cf766d5201641c485d2f</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip" rel="noopener" data-dl>commandlinetools-linux-17093898_latest.zip</a></td><td>164.1 MB</td><td class="hash">004febf4fc1c08a429c3a8bb9811ce5b48c69652</td></tr>
+</tbody></table></div>
+
+<h2>用 sdkmanager 安装 SDK 组件</h2>
+<pre><code># 目录结构：&lt;SDK&gt;/cmdline-tools/latest/bin/sdkmanager
+sdkmanager --licenses
+sdkmanager "platform-tools" "platforms;android-35" "build-tools;37.0.0"
+sdkmanager --list_installed</code></pre>
+<p>Platform-Tools 也可以单独下载，见 <a href="/sdk-platform-tools">Platform-Tools 专题页</a>；C/C++ 开发需要的 NDK 见 <a href="/ndk">Android NDK 专题页</a>。</p>
+
+<h2>最近的稳定版 Build-Tools</h2>
+<p>以下为每个主要版本中最新的稳定版（不含 rc 预览版）。</p>
+<h3>Build-Tools 37.0.0</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/build-tools_r37_windows.zip" rel="noopener" data-dl>build-tools_r37_windows.zip</a></td><td>58.2 MB</td><td class="hash">e9c97e26b5b5678002e9d3fed632c841ae62d99f</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/build-tools_r37_macosx.zip" rel="noopener" data-dl>build-tools_r37_macosx.zip</a></td><td>78.1 MB</td><td class="hash">eb080751b2b2028eb3604f571027d6f7b3c46321</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/build-tools_r37_linux.zip" rel="noopener" data-dl>build-tools_r37_linux.zip</a></td><td>63.1 MB</td><td class="hash">70954e99f4c3d9d46ee70fa32624672fe7cd6ebe</td></tr>
+</tbody></table></div>
+<h3>Build-Tools 36.1.0</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/build-tools_r36.1_windows.zip" rel="noopener" data-dl>build-tools_r36.1_windows.zip</a></td><td>56.6 MB</td><td class="hash">95f048ae758dad90617975fe3f787f038b03338c</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/build-tools_r36.1_macosx.zip" rel="noopener" data-dl>build-tools_r36.1_macosx.zip</a></td><td>76.8 MB</td><td class="hash">d365b05ca1810ca92b428b92717865ad4188b5e1</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/build-tools_r36.1_linux.zip" rel="noopener" data-dl>build-tools_r36.1_linux.zip</a></td><td>61.2 MB</td><td class="hash">936a0d6bd5ae3e2118a7567dddbc95ff67ed46e9</td></tr>
+</tbody></table></div>
+<h3>Build-Tools 36.0.0</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/build-tools_r36_windows.zip" rel="noopener" data-dl>build-tools_r36_windows.zip</a></td><td>56.0 MB</td><td class="hash">f16ccffd34de8790dede813a6c7d8e2c11a27b50</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/build-tools_r36_macosx.zip" rel="noopener" data-dl>build-tools_r36_macosx.zip</a></td><td>75.5 MB</td><td class="hash">199ae0047ee61e842f8ee0c6d3918e44fb9a1f83</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/build-tools_r36_linux.zip" rel="noopener" data-dl>build-tools_r36_linux.zip</a></td><td>60.8 MB</td><td class="hash">b0b6376977657e8ad9b969bacf4093601da2c6fb</td></tr>
+</tbody></table></div>
+<h3>Build-Tools 35.0.1</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/build-tools_r35.0.1_windows.zip" rel="noopener" data-dl>build-tools_r35.0.1_windows.zip</a></td><td>57.1 MB</td><td class="hash">1cbfa5564b62504a1111352edda35914cf723a20</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/build-tools_r35.0.1_macosx.zip" rel="noopener" data-dl>build-tools_r35.0.1_macosx.zip</a></td><td>73.3 MB</td><td class="hash">f4dda6855ddf1ea1a51ee3ab6587104bd0c1d727</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip" rel="noopener" data-dl>build-tools_r35.0.1_linux.zip</a></td><td>59.1 MB</td><td class="hash">e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861</td></tr>
+</tbody></table></div>
+<h3>Build-Tools 34.0.0</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/build-tools_r34-windows.zip" rel="noopener" data-dl>build-tools_r34-windows.zip</a></td><td>55.6 MB</td><td class="hash">62cfde1b6fcc3ad12a4d2ba1b537e752768bfd47</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/build-tools_r34-macosx.zip" rel="noopener" data-dl>build-tools_r34-macosx.zip</a></td><td>73.0 MB</td><td class="hash">00e1301387028f33753e38274401694e1a27c62f</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/build-tools_r34-linux.zip" rel="noopener" data-dl>build-tools_r34-linux.zip</a></td><td>58.4 MB</td><td class="hash">d6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9</td></tr>
+</tbody></table></div>
+<h3>Build-Tools 33.0.3</h3>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>文件</th><th>大小</th><th>SHA-1 校验值</th></tr></thead><tbody>
+<tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/build-tools_r33.0.3-windows.zip" rel="noopener" data-dl>build-tools_r33.0.3-windows.zip</a></td><td>53.1 MB</td><td class="hash">9d93a3b5ff0497fca16739160327ec7ef44b3eff</td></tr>
+<tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/build-tools_r33.0.3-macosx.zip" rel="noopener" data-dl>build-tools_r33.0.3-macosx.zip</a></td><td>57.2 MB</td><td class="hash">daaeee4fb70ae54fe03bb64e414ea88a16e66ba8</td></tr>
+<tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/build-tools_r33.0.3-linux.zip" rel="noopener" data-dl>build-tools_r33.0.3-linux.zip</a></td><td>53.4 MB</td><td class="hash">83d08ea1cdad9733cae08e33c84758835987a508</td></tr>
+</tbody></table></div>
+
+<h2>常见问题</h2>
+<h3>cmdline-tools 解压后目录应该放在哪里？</h3>
+<p>Google 的 zip 解压后是一个 <code>cmdline-tools</code> 文件夹。请把其中内容放到 <code>&lt;SDK 根目录&gt;/cmdline-tools/latest/</code>，这样 <code>sdkmanager</code> 才能被 Android Studio 和 Gradle 正确识别。</p>
+<h3>sdkmanager 提示 JDK 版本不对？</h3>
+<p>新版 cmdline-tools 需要较新的 JDK（建议 JDK 17 或以上）。请检查 <code>JAVA_HOME</code> 与 <code>java -version</code>。</p>
+<h3>下载很慢怎么办？</h3>
+<p>可以先看看 <a href="/android-mirror-guide">国内镜像源与 Gradle 加速配置指南</a>，或在 Android Studio 的 SDK Manager 中配置 HTTP 代理。</p>
+
+<section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
+  <div class="adt-companions__header"><h2 class="adt-companions__title">Android 开发者常用的效率工具</h2><span class="adt-companions__disclosure">含联盟推广链接，购买不会增加你的费用</span></div>
+  <div class="adt-companions__tabs"><button type="button" class="adt-companions__tab" data-os="windows" aria-pressed="true">Windows / 跨平台</button><button type="button" class="adt-companions__tab" data-os="macos" aria-pressed="false">macOS</button></div>
+  <ul class="adt-companions__grid">
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Reqable</h3><p class="adt-companion-card__desc">HTTP / HTTPS 抓包与 API 调试，替代 Charles 的轻量选择。（Windows / macOS / Android / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥14 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/reqable?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="reqable">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Charles</h3><p class="adt-companion-card__desc">Android 开发经典的网络抓包与代理调试工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥199 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/charles?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="charles">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">TablePlus</h3><p class="adt-companion-card__desc">轻量高速的 SQLite / MySQL / PostgreSQL 客户端，调试 Room 数据库很顺手。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥289 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/tableplus?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="tableplus">去看看</a></div></li>
+    <li class="adt-companion-card"><h3 class="adt-companion-card__name">Beyond Compare</h3><p class="adt-companion-card__desc">专业的代码、目录与文件差异对比工具。（Windows / macOS / Linux）</p><div class="adt-companion-card__meta"><span class="adt-companion-card__price">¥115 起</span><a class="adt-companion-card__cta" href="https://lizhi.shop/products/beyond-compare?cid=rmzbxelm" target="_blank" rel="noopener sponsored" data-affiliate="beyond-compare">去看看</a></div></li>
+  </ul>
+  <a class="adt-companions__more" href="/software-picks">浏览全部 365 款正版开发软件 →</a>
+</section>
+
+<p>相关页面：<a href="/sdk-platform-tools">Platform-Tools</a> · <a href="/ndk">Android NDK</a> · <a href="/android-mirror-guide">国内镜像源与 Gradle 加速</a> · <a href="/android-studio">Android Studio 全部版本</a></p>
+</main>
+<footer class="site">
+<span>Made by <a href="https://weibo.com/234959219" target="_blank" rel="noopener">脉脉不得语</a> · Hosted by <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></span><br>
+<a href="/privacy">隐私政策 / Privacy Policy</a><a href="/sponsor">赞助合作</a><a href="/donate">捐赠</a>
+</footer>
+<script defer src="/static/js/dev-companions.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NQH6H0E3Y6"></script>
+<script src="/static/js/google-analytics.js"></script>
+</body>
+
+</html>

@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.androiddevtools.cn/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/android-studio</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/android-emulator</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/android-emulator-install-guide</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/android-mirror-guide</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/en/android-studio</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/software-picks</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://www.androiddevtools.cn/friends</loc>
@@ -43,5 +43,21 @@
   <url>
     <loc>https://www.androiddevtools.cn/privacy</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.androiddevtools.cn/sdk-platform-tools</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.androiddevtools.cn/android-sdk</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.androiddevtools.cn/ndk</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.androiddevtools.cn/sponsor</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>
