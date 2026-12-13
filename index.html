@@ -27,7 +27,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
-    <link href="static/css/app.css?v=20261209" rel="stylesheet">
+    <link href="static/css/app.css?v=20261213" rel="stylesheet">
     <link href="static/css/app-theme.css" rel="stylesheet">
     <link href="static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
     <link href="static/css/backtotop.css" rel="stylesheet" type="text/css">
@@ -140,9 +140,7 @@
 <body data-target=".content-nav">
     <header id="page-top" class="row align-items-center">
         <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
-            <a class="navbar-brand mr-lg-4" href="/" alt="首页">
-                <img width="244" height="32" src="./static/image/androiddevtools.png" alt="AndroidDevTools Logo">
-            </a>
+            <a class="navbar-brand mr-lg-4" href="/" alt="首页"><img width="244" height="32" style="height:32px;width:auto;" src="/static/image/androiddevtools.png" alt="AndroidDevTools Logo"></a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -155,13 +153,13 @@
                         <a id="drop-sdk-tools" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
                             aria-expanded="false"><span>🧰 Android SDK 工具</span></a>
                         <div id="menu-sdl-tools" class="dropdown-menu" role="menu" aria-labelledby="drop-sdk-tools">
-                            <a class="dropdown-item" href="#android-studio">Android Studio</a>
-                            <a class="dropdown-item" href="#android-emulator">Android Emulator</a>
+                            <a class="dropdown-item" href="/android-studio">Android Studio</a>
+                            <a class="dropdown-item" href="/android-emulator">Android Emulator</a>
+                            <a class="dropdown-item" href="/sdk-platform-tools">SDK Platform-Tools (ADB)</a>
+                            <a class="dropdown-item" href="/android-sdk">Android SDK &amp; Build-Tools</a>
+                            <a class="dropdown-item" href="/ndk">Android NDK</a>
+                            <div class="dropdown-divider" role="separator"></div>
                             <a class="dropdown-item" href="#sdk-tools">SDK Tools</a>
-                            <a class="dropdown-item" href="#sdk-platform-tools">Platform-tools</a>
-                            <a class="dropdown-item" href="#build-tools">Build Tools</a>
-                            <a class="dropdown-item" href="#sdk-list">SDK</a>
-                            <a class="dropdown-item" href="#ndk">NDK</a>
                             <a class="dropdown-item" href="#jdk">JDK</a>
                             <a class="dropdown-item" href="#adt-bundle">ADT Bundle</a>
                             <a class="dropdown-item" href="#adt-plugin">ADT Plugin</a>
@@ -172,8 +170,7 @@
                             <a class="dropdown-item" href="#android-sdk-extras">Android SDK Extras</a>
                             <a class="dropdown-item" href="#support-library">Support Library</a>
                             <a class="dropdown-item" href="#sdk-samples">SDK Samples</a>
-                            <a class="dropdown-item" href="#android-framework-source-code">Android Framework Source
-                                Code</a>
+                            <a class="dropdown-item" href="#android-framework-source-code">Android Framework Source Code</a>
                             <a class="dropdown-item" href="#android-system-image">Android System Image</a>
                         </div>
                     </li>
@@ -194,15 +191,18 @@
                             <a class="dropdown-item"
                                 href="#android-res-themes-style-generator-tools">Themes/Style生成工具</a>
                             <a class="dropdown-item" href="#android-res-analysis-tools">资源分析工具</a>
-                            <a class="dropdown-item" href="#android-layout-parser-tools">Layout Parser工具</a>
-                            <a class="dropdown-item" href="#android-content-provider-generator-tools">Content
-                                Provider代码生成工具</a>
+                            <a class="dropdown-item" href="#android-layout-parser-tools">Layout
+                                Parser工具</a>
+                            <a class="dropdown-item"
+                                href="#android-content-provider-generator-tools">Content Provider代码生成工具</a>
                             <a class="dropdown-item" href="#android-code-generator-tools">代码生成工具</a>
                             <a class="dropdown-item" href="#android-native-dev-tools">Native开发工具</a>
                             <a class="dropdown-item" href="#android-test-tools">测试工具</a>
-                            <a class="dropdown-item" href="#multi-channel-apk-genterator-tools">Apk多渠道打包工具</a>
+                            <a class="dropdown-item"
+                                href="#multi-channel-apk-genterator-tools">Apk多渠道打包工具</a>
                             <a class="dropdown-item" href="#android-log-collection-tools">日志收集工具</a>
-                            <a class="dropdown-item" href="#android-other-language-dev-tools">其他语言开发Android应用工具</a>
+                            <a class="dropdown-item"
+                                href="#android-other-language-dev-tools">其他语言开发Android应用工具</a>
                             <a class="dropdown-item" href="#adroid-sensors-simulate-tools">传感器模拟工具</a>
                             <a class="dropdown-item" href="#android-serial-dev-tools">串口开发工具</a>
                             <a class="dropdown-item" href="#img-size-handle-tools">图片尺寸处理工具</a>
@@ -210,8 +210,10 @@
                             <a class="dropdown-item" href="#android-res-clean-tools">资源清理工具</a>
                             <a class="dropdown-item" href="#px-to-dp-convert-tools">px和dp转换/计算工具</a>
                             <a class="dropdown-item" href="#java-to-ios">Java To iOS</a>
-                            <a class="dropdown-item" href="#json-xml-to-pojo-class-tools">JSON/XML转换为POJO Class工具</a>
-                            <a class="dropdown-item" href="#java-dao-generate-tools">Java DAO Generate工具</a>
+                            <a class="dropdown-item" href="#json-xml-to-pojo-class-tools">JSON/XML转换为POJO
+                                Class工具</a>
+                            <a class="dropdown-item" href="#java-dao-generate-tools">Java DAO
+                                Generate工具</a>
                         </div>
                     </li>
                     <!--  Android Dev Guides & Tutorials -->
@@ -219,17 +221,22 @@
                         <a id="drop-dev-guides" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
                             aria-expanded="false">🧭 指南与教程</a>
                         <div id="menu-dev-guides" class="dropdown-menu" role="menu" aria-labelledby="drop-dev-guides">
+                            <a class="dropdown-item" href="/android-mirror-guide">🚀 国内镜像源与 Gradle 加速指南</a>
+                            <a class="dropdown-item" href="/android-emulator-install-guide">📘 Android Emulator 手动安装指南</a>
+                            <div class="dropdown-divider" role="separator"></div>
                             <a class="dropdown-item" href="#android-dev-docs">Android 开发文档</a>
-                            <a class="dropdown-item" href="#google-java-program-guide-cn">Google Java编程风格指南中文版</a>
+                            <a class="dropdown-item" href="#google-java-program-guide-cn">Google
+                                Java编程风格指南中文版</a>
                             <a class="dropdown-item" href="#android-api-doc-cn">Android Api中文版</a>
                             <a class="dropdown-item" href="#android-api-guide-cn">Android API指南中文版</a>
                             <a class="dropdown-item" href="#proguard-config-guide">Proguard混淆配置指南</a>
                             <a class="dropdown-item" href="#gradle-plugin-guide-cn">Gradle插件使用指南中文版</a>
                             <a class="dropdown-item" href="#gradle-user-guide">Gradle User Guide</a>
                             <div class="dropdown-divider" role="separator"></div>
-                            <a class="dropdown-item" href="#developing-android-apps">Developing Android Apps</a>
-                            <a class="dropdown-item" href="#java-design-patterns-samples-in-java">Java Design Patterns
-                                Samples</a>
+                            <a class="dropdown-item" href="#developing-android-apps">Developing Android
+                                Apps</a>
+                            <a class="dropdown-item" href="#java-design-patterns-samples-in-java">Java
+                                Design Patterns Samples</a>
                         </div>
                     </li>
                     <!--  Design Tools  -->
@@ -264,22 +271,16 @@
                             class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="dshhunt"
                             href="https://dshhunt.com/" title="DshHunt">DshHunt</a></li>
                     <li class="nav-item dropdown mx-4">
-                        <a id="drop-more" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
-                            aria-expanded="false">🔽 更多</a>
+                        <a id="drop-more" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false">🔽 更多</a>
                         <div id="menu5" class="dropdown-menu" role="menu" aria-labelledby="drop-more">
                             <a class="dropdown-item" id="donate" href="/donate">🍗 捐赠</a>
                             <a class="dropdown-item" id="sponsor" href="/sponsor">🤝 赞助合作</a>
+                            <a class="dropdown-item" id="welfare" href="/welfare-pi">🎁 福利𝝅</a>
+                            <a class="dropdown-item" id="friends" href="/friends">🧑‍🤝‍🧑 好朋友们</a>
                             <a class="dropdown-item" id="privacy" href="/privacy">🔒 隐私政策</a>
-                            <a class="dropdown-item" href="/welfare-pi" id="welfare">🎁 福利𝝅</a>
-                            <a class="dropdown-item" href="/friends" id="friends">🧑‍🤝‍🧑 好朋友们</a>
-                            <a class="dropdown-item"
-                                href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&utm_medium=website"
-                                id="feedback">🙋 问题反馈</a>
-                            <a class="dropdown-item" href="https://github.com/inferjay/AndroidDevTools"
-                                data-title="View GitHub Project"><img width="18px"
-                                    src="https://github.githubassets.com/favicons/favicon.svg"
-                                    alt="GitHub" />&nbsp;&nbsp;GitHub</a>
-                        </div>
+                            <a class="dropdown-item" id="feedback" href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&amp;utm_medium=website">🙋 问题反馈</a>
+                            <a class="dropdown-item" href="https://github.com/inferjay/AndroidDevTools" data-title="View GitHub Project"><img width="18px" src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub" />&nbsp;&nbsp;GitHub</a>
+                          </div>
                     </li>
                     <!-- <li id="ts-search-input-li"><form><input type="search" id="ts-search-input" placeholder="搜索: Android Studio"></form></li> -->
                 </ul>

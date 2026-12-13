@@ -15,7 +15,8 @@
     <meta property="og:url" content="https://www.androiddevtools.cn/android-sdk">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="stylesheet" href="/static/vendor/bootstrap-4.6.2.min.css">
-    <link href="/static/css/app.css?v=20261209" rel="stylesheet">
+    <link rel="stylesheet" href="/static/vendor/animate-4.1.1.min.css" media="print" onload="this.media='all'">
+    <link href="/static/css/app.css?v=20261213" rel="stylesheet">
     <link href="/static/css/app-theme.css" rel="stylesheet">
     <link href="/static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
     <link href="/static/css/backtotop.css" rel="stylesheet" type="text/css">
@@ -47,7 +48,7 @@
 <body data-target=".content-nav" id="body-top">
     <header class="row align-items-center">
         <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
-            <a class="navbar-brand mr-lg-4" href="/" alt="首页"><img height="32px" src="./static/image/androiddevtools.png" alt="Logo"></a>
+            <a class="navbar-brand mr-lg-4" href="/" alt="首页"><img width="244" height="32" style="height:32px;width:auto;" src="/static/image/androiddevtools.png" alt="AndroidDevTools Logo"></a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -60,13 +61,13 @@
                         <a id="drop-sdk-tools" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
                             aria-expanded="false"><span>🧰 Android SDK 工具</span></a>
                         <div id="menu-sdl-tools" class="dropdown-menu" role="menu" aria-labelledby="drop-sdk-tools">
-                            <a class="dropdown-item" href="/#android-studio">Android Studio</a>
-                            <a class="dropdown-item" href="/#android-emulator">Android Emulator</a>
+                            <a class="dropdown-item" href="/android-studio">Android Studio</a>
+                            <a class="dropdown-item" href="/android-emulator">Android Emulator</a>
+                            <a class="dropdown-item" href="/sdk-platform-tools">SDK Platform-Tools (ADB)</a>
+                            <a class="dropdown-item" href="/android-sdk">Android SDK &amp; Build-Tools</a>
+                            <a class="dropdown-item" href="/ndk">Android NDK</a>
+                            <div class="dropdown-divider" role="separator"></div>
                             <a class="dropdown-item" href="/#sdk-tools">SDK Tools</a>
-                            <a class="dropdown-item" href="/#sdk-platform-tools">Platform-tools</a>
-                            <a class="dropdown-item" href="/#build-tools">Build Tools</a>
-                            <a class="dropdown-item" href="/#sdk-list">SDK</a>
-                            <a class="dropdown-item" href="/#ndk">NDK</a>
                             <a class="dropdown-item" href="/#jdk">JDK</a>
                             <a class="dropdown-item" href="/#adt-bundle">ADT Bundle</a>
                             <a class="dropdown-item" href="/#adt-plugin">ADT Plugin</a>
@@ -77,8 +78,7 @@
                             <a class="dropdown-item" href="/#android-sdk-extras">Android SDK Extras</a>
                             <a class="dropdown-item" href="/#support-library">Support Library</a>
                             <a class="dropdown-item" href="/#sdk-samples">SDK Samples</a>
-                            <a class="dropdown-item" href="/#android-framework-source-code">Android
-                                Framework Source Code</a>
+                            <a class="dropdown-item" href="/#android-framework-source-code">Android Framework Source Code</a>
                             <a class="dropdown-item" href="/#android-system-image">Android System Image</a>
                         </div>
                     </li>
@@ -129,6 +129,9 @@
                         <a id="drop-dev-guides" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
                             aria-expanded="false">🧭 指南与教程</a>
                         <div id="menu-dev-guides" class="dropdown-menu" role="menu" aria-labelledby="drop-dev-guides">
+                            <a class="dropdown-item" href="/android-mirror-guide">🚀 国内镜像源与 Gradle 加速指南</a>
+                            <a class="dropdown-item" href="/android-emulator-install-guide">📘 Android Emulator 手动安装指南</a>
+                            <div class="dropdown-divider" role="separator"></div>
                             <a class="dropdown-item" href="/#android-dev-docs">Android 开发文档</a>
                             <a class="dropdown-item" href="/#google-java-program-guide-cn">Google
                                 Java编程风格指南中文版</a>
@@ -180,15 +183,11 @@
                         <div id="menu5" class="dropdown-menu" role="menu" aria-labelledby="drop-more">
                             <a class="dropdown-item" id="donate" href="/donate">🍗 捐赠</a>
                             <a class="dropdown-item" id="sponsor" href="/sponsor">🤝 赞助合作</a>
+                            <a class="dropdown-item" id="welfare" href="/welfare-pi">🎁 福利𝝅</a>
+                            <a class="dropdown-item" id="friends" href="/friends">🧑‍🤝‍🧑 好朋友们</a>
                             <a class="dropdown-item" id="privacy" href="/privacy">🔒 隐私政策</a>
-                            <a class="dropdown-item" href="/welfare-pi" id="welfare">🎁 福利𝝅</a>
-                            <a class="dropdown-item" href="/friends" id="friends">🧑‍🤝‍🧑 好朋友们</a>
-                            <a class="dropdown-item"
-                              href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&utm_medium=website"
-                              id="feedback">🙋 问题反馈</a>
-                            <a class="dropdown-item" href="https://github.com/inferjay/AndroidDevTools"
-                              data-title="View GitHub Project"><img width="18px"
-                                src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub" />&nbsp;&nbsp;GitHub</a>
+                            <a class="dropdown-item" id="feedback" href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&amp;utm_medium=website">🙋 问题反馈</a>
+                            <a class="dropdown-item" href="https://github.com/inferjay/AndroidDevTools" data-title="View GitHub Project"><img width="18px" src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub" />&nbsp;&nbsp;GitHub</a>
                           </div>
                     </li>
                     <!-- <li id="ts-search-input-li"><form><input type="search" id="ts-search-input" placeholder="搜索: Android Studio"></form></li> -->
@@ -214,10 +213,10 @@
 </tbody></table></div>
 
 <h2>用 sdkmanager 安装 SDK 组件</h2>
-<pre><code># 目录结构：&lt;SDK&gt;/cmdline-tools/latest/bin/sdkmanager
-sdkmanager --licenses
-sdkmanager "platform-tools" "platforms;android-35" "build-tools;37.0.0"
-sdkmanager --list_installed</code></pre>
+<pre><code><span class="hl-cm"># 目录结构：&lt;SDK&gt;/cmdline-tools/latest/bin/sdkmanager</span>
+<span class="hl-fn">sdkmanager</span> --licenses
+<span class="hl-fn">sdkmanager</span> <span class="hl-str">"platform-tools"</span> <span class="hl-str">"platforms;android-35"</span> <span class="hl-str">"build-tools;37.0.0"</span>
+<span class="hl-fn">sdkmanager</span> --list_installed</code></pre>
 <p>Platform-Tools 也可以单独下载，见 <a href="/sdk-platform-tools">Platform-Tools 专题页</a>；C/C++ 开发需要的 NDK 见 <a href="/ndk">Android NDK 专题页</a>。</p>
 
 <h2>最近的稳定版 Build-Tools</h2>

@@ -298,6 +298,25 @@ blockquote code {
   background-color: #ffffff;
 }
 
+pre code {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: normal;
+}
+
+/* Static dark-theme syntax highlighting tokens */
+pre code .hl-kw { color: #93c5fd; font-weight: 500; }
+pre code .hl-str { color: #86efac; }
+pre code .hl-cm { color: #94a3b8; font-style: italic; }
+pre code .hl-fn { color: #fcd34d; }
+pre code .hl-num { color: #fda4af; }
+pre code .hl-prop { color: #c4b5fd; }
+
 .screenshot {
   text-align: center;
 }
@@ -1536,7 +1555,7 @@ blockquote {
 }
 
 .page-breadcrumb a {
-  color: #0f766e;
+  color: var(--site-primary-color, #34a853);
 }
 
 .quick-entry-links {

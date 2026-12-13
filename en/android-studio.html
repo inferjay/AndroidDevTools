@@ -40,167 +40,189 @@
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5517858206486320"
         crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="/static/vendor/bootstrap-4.6.2.min.css">
+    <link rel="stylesheet" href="/static/vendor/animate-4.1.1.min.css" media="print" onload="this.media='all'">
+    <link href="/static/css/app.css?v=20261213" rel="stylesheet">
+    <link href="/static/css/app-theme.css" rel="stylesheet">
+    <link href="/static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/backtotop.css" rel="stylesheet" type="text/css">
+    <link rel="shortcut icon" href="/static/image/favicon.png">
     <style>
-        :root {
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #475569;
-            --accent: #0f766e;
-            --border: #e2e8f0;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
-        }
-        header {
-            background: #0f172a;
-            color: #fff;
-            padding: 14px 20px;
-        }
-        .nav-inner {
-            max-width: 960px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-        .brand {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 18px;
-        }
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            font-size: 14px;
-        }
-        .nav-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-        }
-        .nav-links a:hover, .nav-links a.active {
-            color: #fff;
-        }
-        main {
-            max-width: 960px;
-            margin: 24px auto 48px;
-            padding: 28px 24px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-        .breadcrumb {
-            font-size: 14px;
-            color: var(--muted);
-            margin-bottom: 12px;
-        }
-        .breadcrumb a { color: var(--accent); text-decoration: none; }
-        h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.3; }
-        h2 { margin: 28px 0 10px; font-size: 20px; }
-        p { margin: 0 0 14px; color: #1e293b; }
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 18px 0 24px;
-        }
-        .btn-primary {
-            display: inline-block;
-            background: var(--accent);
-            color: #fff;
-            padding: 10px 18px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .btn-secondary {
-            display: inline-block;
-            background: #f1f5f9;
-            color: var(--text);
-            padding: 10px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            border: 1px solid #cbd5e1;
-        }
-        .ads-container {
-            width: 100%;
-            min-height: 280px;
-            margin: 20px 0 28px;
-            overflow: hidden;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 14px 0 20px;
-            font-size: 14px;
-        }
-        th, td {
-            border: 1px solid var(--border);
-            padding: 10px 12px;
-            text-align: left;
-        }
-        th { background: #f8fafc; }
-        pre {
-            background: #0f172a;
-            color: #f8fafc;
-            padding: 14px 16px;
-            border-radius: 6px;
-            overflow-x: auto;
-            font-size: 13px;
-        }
-        code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        }
-        .note {
-            border-left: 4px solid var(--accent);
-            background: #f0fdfa;
-            padding: 12px 16px;
-            margin: 16px 0;
-            color: #134e4a;
-        }
-        footer {
-            max-width: 960px;
-            margin: 0 auto 36px;
-            padding: 0 20px;
-            font-size: 13px;
-            color: var(--muted);
-            text-align: center;
-        }
-        @media (max-width: 767px) {
-            main { margin: 12px; padding: 20px 16px; }
-            .ads-container { min-height: 250px; }
-        }
+        .info-page .page-breadcrumb { font-size: 14px; color: #666; margin-bottom: 12px; }
+        .info-page .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 24px; }
+        .info-page .btn-primary { display: inline-block; background: var(--site-primary-color, #34a853); color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 0; }
+        .info-page .btn-primary:hover { background: var(--site-hover-status-color, #208738); color: #fff; }
+        .info-page .btn-secondary { display: inline-block; background: #f1f5f9; color: #1f2937; padding: 10px 16px; border-radius: 8px; text-decoration: none; border: 1px solid #cbd5e1; }
+        .info-page .btn-secondary:hover { background: #e2e8f0; color: #1f2937; }
+        .info-page .ads-container { width: 100%; min-height: 280px; margin: 20px 0 28px; overflow: hidden; }
+        .info-page h2 { border-top: 1px solid #f1f5f9; margin-top: 18px; }
+        .info-page table { text-align: left; width: 100%; }
+        .info-page th, .info-page td { padding: 10px 12px; }
+        .info-page pre { background: #1e293b; color: #f8fafc; padding: 14px 16px; border-radius: 6px; overflow-x: auto; }
+        .info-page .note { background: #f0fdf4; border-left: 4px solid var(--site-primary-color, #34a853); padding: 12px 16px; margin: 16px 0; color: #14532d; border-radius: 0 6px 6px 0; }
+        .info-page .table-wrap { overflow-x: auto; }
     </style>
 </head>
 
-<body>
-    <header>
-        <div class="nav-inner">
-            <a class="brand" href="/">AndroidDevTools</a>
-            <nav class="nav-links" aria-label="Main navigation">
-                <a class="active" href="/en/android-studio">Android Studio</a>
-                <a href="/en/android-emulator">Android Emulator</a>
-                <a href="/android-studio">Full Version Archive</a>
-                <a href="/android-studio" hreflang="zh-CN">中文版本</a>
-            </nav>
-        </div>
-    </header>
+<body data-target=".content-nav" id="body-top">
+    <header class="row align-items-center">
+        <nav class="navbar navbar-expand-xl navbar-light mx-lg-auto">
+            <a class="navbar-brand mr-lg-4" href="/" alt="首页"><img width="244" height="32" style="height:32px;width:auto;" src="/static/image/androiddevtools.png" alt="AndroidDevTools Logo"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-    <main>
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">AndroidDevTools</a> &rsaquo; <span>Android Studio Download Archive (English)</span>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav align-items-center">
+                    <!--  Android SDK Tools -->
+                    <li class="nav-item dropdown mx-4">
+                        <a id="drop-sdk-tools" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
+                            aria-expanded="false"><span>🧰 Android SDK 工具</span></a>
+                        <div id="menu-sdl-tools" class="dropdown-menu" role="menu" aria-labelledby="drop-sdk-tools">
+                            <a class="dropdown-item" href="/android-studio">Android Studio</a>
+                            <a class="dropdown-item" href="/android-emulator">Android Emulator</a>
+                            <a class="dropdown-item" href="/sdk-platform-tools">SDK Platform-Tools (ADB)</a>
+                            <a class="dropdown-item" href="/android-sdk">Android SDK &amp; Build-Tools</a>
+                            <a class="dropdown-item" href="/ndk">Android NDK</a>
+                            <div class="dropdown-divider" role="separator"></div>
+                            <a class="dropdown-item" href="/#sdk-tools">SDK Tools</a>
+                            <a class="dropdown-item" href="/#jdk">JDK</a>
+                            <a class="dropdown-item" href="/#adt-bundle">ADT Bundle</a>
+                            <a class="dropdown-item" href="/#adt-plugin">ADT Plugin</a>
+                            <a class="dropdown-item" href="/#sdk-system-images">SDK System images</a>
+                            <a class="dropdown-item" href="/#googlemap-apis-sdk">GoogleMap APIs SDK</a>
+                            <a class="dropdown-item" href="/#google-glass-sdk">Google Glass SDK</a>
+                            <a class="dropdown-item" href="/#google-tv-addon">Google TV Addon</a>
+                            <a class="dropdown-item" href="/#android-sdk-extras">Android SDK Extras</a>
+                            <a class="dropdown-item" href="/#support-library">Support Library</a>
+                            <a class="dropdown-item" href="/#sdk-samples">SDK Samples</a>
+                            <a class="dropdown-item" href="/#android-framework-source-code">Android Framework Source Code</a>
+                            <a class="dropdown-item" href="/#android-system-image">Android System Image</a>
+                        </div>
+                    </li>
+                    <!--  Android Dev Tools -->
+                    <li class="nav-item dropdown mx-4">
+                        <a id="drop-dev-tools" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
+                            aria-expanded="false">🛠️ Android 开发工具</a>
+                        <div id="menu-dev-tool" class="dropdown-menu" role="menu" aria-labelledby="drop-dev-tools">
+                            <a class="dropdown-item" href="/#gradle">Gradle</a>
+                            <a class="dropdown-item" href="/#version-control-tools">版本控制工具</a>
+                            <a class="dropdown-item" href="/#apk-decompile-tools">Apk反编译工具</a>
+                            <a class="dropdown-item" href="/#security-tools">安全工具</a>
+                            <a class="dropdown-item" href="/#static-code-analysis-tools">静态代码分析工具</a>
+                            <a class="dropdown-item" href="/#search-tools">搜索工具</a>
+                            <a class="dropdown-item" href="/#debug-tools">Debug调试工具</a>
+                            <a class="dropdown-item" href="/#api-test-tools">Api测试工具</a>
+                            <a class="dropdown-item" href="/#eclipse-android-studio-idea-plugin">IDE插件</a>
+                            <a class="dropdown-item"
+                                href="/#android-res-themes-style-generator-tools">Themes/Style生成工具</a>
+                            <a class="dropdown-item" href="/#android-res-analysis-tools">资源分析工具</a>
+                            <a class="dropdown-item" href="/#android-layout-parser-tools">Layout
+                                Parser工具</a>
+                            <a class="dropdown-item"
+                                href="/#android-content-provider-generator-tools">Content Provider代码生成工具</a>
+                            <a class="dropdown-item" href="/#android-code-generator-tools">代码生成工具</a>
+                            <a class="dropdown-item" href="/#android-native-dev-tools">Native开发工具</a>
+                            <a class="dropdown-item" href="/#android-test-tools">测试工具</a>
+                            <a class="dropdown-item"
+                                href="/#multi-channel-apk-genterator-tools">Apk多渠道打包工具</a>
+                            <a class="dropdown-item" href="/#android-log-collection-tools">日志收集工具</a>
+                            <a class="dropdown-item"
+                                href="/#android-other-language-dev-tools">其他语言开发Android应用工具</a>
+                            <a class="dropdown-item" href="/#adroid-sensors-simulate-tools">传感器模拟工具</a>
+                            <a class="dropdown-item" href="/#android-serial-dev-tools">串口开发工具</a>
+                            <a class="dropdown-item" href="/#img-size-handle-tools">图片尺寸处理工具</a>
+                            <a class="dropdown-item" href="/#img-compress-tools">图片压缩工具</a>
+                            <a class="dropdown-item" href="/#android-res-clean-tools">资源清理工具</a>
+                            <a class="dropdown-item" href="/#px-to-dp-convert-tools">px和dp转换/计算工具</a>
+                            <a class="dropdown-item" href="/#java-to-ios">Java To iOS</a>
+                            <a class="dropdown-item" href="/#json-xml-to-pojo-class-tools">JSON/XML转换为POJO
+                                Class工具</a>
+                            <a class="dropdown-item" href="/#java-dao-generate-tools">Java DAO
+                                Generate工具</a>
+                        </div>
+                    </li>
+                    <!--  Android Dev Guides & Tutorials -->
+                    <li class="nav-item dropdown mx-4">
+                        <a id="drop-dev-guides" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
+                            aria-expanded="false">🧭 指南与教程</a>
+                        <div id="menu-dev-guides" class="dropdown-menu" role="menu" aria-labelledby="drop-dev-guides">
+                            <a class="dropdown-item" href="/android-mirror-guide">🚀 国内镜像源与 Gradle 加速指南</a>
+                            <a class="dropdown-item" href="/android-emulator-install-guide">📘 Android Emulator 手动安装指南</a>
+                            <div class="dropdown-divider" role="separator"></div>
+                            <a class="dropdown-item" href="/#android-dev-docs">Android 开发文档</a>
+                            <a class="dropdown-item" href="/#google-java-program-guide-cn">Google
+                                Java编程风格指南中文版</a>
+                            <a class="dropdown-item" href="/#android-api-doc-cn">Android Api中文版</a>
+                            <a class="dropdown-item" href="/#android-api-guide-cn">Android API指南中文版</a>
+                            <a class="dropdown-item" href="/#proguard-config-guide">Proguard混淆配置指南</a>
+                            <a class="dropdown-item" href="/#gradle-plugin-guide-cn">Gradle插件使用指南中文版</a>
+                            <a class="dropdown-item" href="/#gradle-user-guide">Gradle User Guide</a>
+                            <div class="dropdown-divider" role="separator"></div>
+                            <a class="dropdown-item" href="/#developing-android-apps">Developing Android
+                                Apps</a>
+                            <a class="dropdown-item" href="/#java-design-patterns-samples-in-java">Java
+                                Design Patterns Samples</a>
+                        </div>
+                    </li>
+                    <!--  Design Tools  -->
+                    <li class="nav-item dropdown mx-4">
+                        <a id="drop-design-tools" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"
+                            aria-expanded="false">🖌️ 设计工具</a>
+                        <div id="menu4" class="dropdown-menu" role="menu" aria-labelledby="drop-design-tools">
+                            <a class="dropdown-item" href="/#photoshop-plugin">Photoshop插件</a>
+                            <a class="dropdown-item" href="/#vector-img-design-tools">矢量图设计工具</a>
+                            <a class="dropdown-item" href="/#ui-icon-export-ools">切图工具</a>
+                            <a class="dropdown-item" href="/#desgin-size-mark-tools">设计稿尺寸标注工具</a>
+                            <a class="dropdown-item" href="/#prototype-design-tools">原型设计工具</a>
+                            <a class="dropdown-item" href="/#interaction-desgin-tools">交互设计工具</a>
+                            <a class="dropdown-item" href="/#ui-effect-preview-tools">UI效果预览工具</a>
+                            <a class="dropdown-item" href="/#harmonize-colors-tools">配色工具</a>
+                            <a class="dropdown-item" href="/#design-cvs-tools">设计稿版本控制工具</a>
+                            <a class="dropdown-item" href="/#icon-handle-tools">图标处理工具</a>
+                            <a class="dropdown-item" href="/#online-icon-library">在线Icon库</a>
+                            <a class="dropdown-item" href="/#take-color-tools">取色工具</a>
+                            <a class="dropdown-item" href="/#hex-opacity-list">不透明度16进制值</a>
+                            <a class="dropdown-item" href="/#phone-to-computer-preview-tools">同步预览工具</a>
+                            <a class="dropdown-item" href="/#gif-record-tools">Gif图片录制工具</a>
+                            <a class="dropdown-item" href="/#design-tutorials">Design Tutorials</a>
+                            <a class="dropdown-item" href="/#design-guides">Design Guides</a>
+                            <a class="dropdown-item" href="/#free-design-resources">Design Resources</a>
+                        </div>
+                    </li>
+                    <li class="nav-item mx-4"><a class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="software-picks" href="/software-picks">✨ 精选软件</a></li>
+                    <li class="nav-item mx-4"><a class="nav-link" id="aihunt" href="https://aihunt.one">🤖 AI 工具</a>
+                    </li>
+                    <li class="nav-item mx-4"><a
+                            class="nav-link new-tag animate__animated animate__pulse animate__infinite" id="dshhunt"
+                            href="https://dshhunt.com/" title="DshHunt">DshHunt</a></li>
+                    <li class="nav-item dropdown mx-4">
+                        <a id="drop-more" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false">🔽 更多</a>
+                        <div id="menu5" class="dropdown-menu" role="menu" aria-labelledby="drop-more">
+                            <a class="dropdown-item" id="donate" href="/donate">🍗 捐赠</a>
+                            <a class="dropdown-item" id="sponsor" href="/sponsor">🤝 赞助合作</a>
+                            <a class="dropdown-item" id="welfare" href="/welfare-pi">🎁 福利𝝅</a>
+                            <a class="dropdown-item" id="friends" href="/friends">🧑‍🤝‍🧑 好朋友们</a>
+                            <a class="dropdown-item" id="privacy" href="/privacy">🔒 隐私政策</a>
+                            <a class="dropdown-item" id="feedback" href="https://github.com/inferjay/AndroidDevTools/issues/54?utm_source=androiddevtools&amp;utm_medium=website">🙋 问题反馈</a>
+                            <a class="dropdown-item" href="https://github.com/inferjay/AndroidDevTools" data-title="View GitHub Project"><img width="18px" src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub" />&nbsp;&nbsp;GitHub</a>
+                          </div>
+                    </li>
+                    <!-- <li id="ts-search-input-li"><form><input type="search" id="ts-search-input" placeholder="搜索: Android Studio"></form></li> -->
+                </ul>
+            </div>
         </nav>
+    </header>
+    <section id="body">
+        <div class="container body-container">
+            <div class="row flex-column p-3">
+                <div class="max-w-100 info-page">
+        <div class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">AndroidDevTools</a> &rsaquo; <span>Android Studio Download Archive (English)</span>
+        </div>
 
-        <h1>Android Studio Official Download Archive &amp; Verification Guide</h1>
+        <h1 class="content-title">Android Studio Official Download Archive &amp; Verification Guide</h1>
         <p>AndroidDevTools maintains a daily-updated index of official <strong>Android Studio</strong> direct downloads hosted on Google's official servers (<code>redirector.gvt1.com</code> / <code>dl.google.com</code>), covering Stable, Release Candidate, Beta, and Canary builds for Windows, macOS, and Linux.</p>
 
         <div class="cta-row">
@@ -258,14 +280,14 @@
 
         <h2>3. How to Verify Your Download with SHA-256</h2>
         <p>Every entry in our <a href="/android-studio">full Android Studio archive</a> includes Google's official SHA-256 checksum. Always download directly in your browser and verify the checksum before installing:</p>
-<pre><code># Windows (PowerShell / Command Prompt)
-certutil -hashfile android-studio-*.exe SHA256
+<pre><code><span class="hl-cm"># Windows (PowerShell / Command Prompt)</span>
+<span class="hl-fn">certutil</span> -hashfile <span class="hl-kw">android</span>-studio-*.exe SHA256
 
-# macOS
-shasum -a 256 android-studio-*.dmg
+<span class="hl-cm"># macOS</span>
+<span class="hl-fn">shasum</span> -a <span class="hl-num">256</span> <span class="hl-kw">android</span>-studio-*.dmg
 
-# Linux
-sha256sum android-studio-*.tar.gz</code></pre>
+<span class="hl-cm"># Linux</span>
+<span class="hl-fn">sha256sum</span> <span class="hl-kw">android</span>-studio-*.tar.gz</code></pre>
 
         <div class="note">
             <strong>Tip for older projects:</strong> If a legacy Android project requires an older Android Gradle Plugin (AGP) or JDK version, download the matching historical Android Studio release as a <code>.zip</code> / <code>.tar.gz</code> archive so it does not overwrite your primary Stable installation.
@@ -277,12 +299,30 @@ sha256sum android-studio-*.tar.gz</code></pre>
             <li><a href="/en/android-emulator">Android Emulator Offline Packages &amp; Manual Downgrade Guide</a></li>
             <li><a href="/android-mirror-guide">Gradle &amp; SDK Mirror Configuration Guide (中文)</a></li>
         </ul>
-    </main>
+                    </div>
+            </div>
+        </div>
+    </section>
 
-    <footer>
-        <p>AndroidDevTools &middot; Official direct links curated for Android developers &middot; <a href="/">Home</a> &middot; <a href="/privacy">Privacy Policy</a></p>
-    </footer>
-
+    <div class="zh-backtotop">
+        <a data-tip="Donate" alt="Donate" class="btn-action btn-donate" href="/donate">
+            <img class="icon-donate" alt="Donate" src="/static/image/jitui.webp">
+        </a>
+        <a data-action="backtotop" data-tip="Back to top" alt="Back to top" class="btn-backtotop btn-action" href="#body-top">
+            <img class="arrow" alt="Back to top" src="/static/image/backtotop_arrow.png">
+        </a>
+    </div>
+    <br />
+    <!-- FOOTER  -->
+    <div id="footer_wrap" class="outer">
+        <footer class="inner">
+            <p class="copyright">Made by <a href="https://weibo.com/234959219" target="_blank" rel="noopener">脉脉不得语</a></p>
+            <p class="published">Hosted by <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></p>
+            <p class="privacy"><a href="/privacy">Privacy Policy</a> · <a href="/sponsor">Sponsor</a> · <a href="/">Home</a></p>
+        </footer>
+    </div>
+    <script src="/static/vendor/jquery-3.7.1.min.js"></script>
+    <script src="/static/vendor/bootstrap-4.6.2.bundle.min.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQH6H0E3Y6"></script>
     <script src="/static/js/google-analytics.js"></script>
 </body>
