@@ -3,8 +3,20 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 
-/static/*
+/static/vendor/*
   Cache-Control: public, max-age=31536000, immutable
+
+/static/font/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/static/image/*
+  Cache-Control: public, max-age=2592000
+
+/static/css/*
+  Cache-Control: public, max-age=3600
+
+/static/js/*
+  Cache-Control: public, max-age=3600
 
 /favicon.ico
   Cache-Control: public, max-age=604800
