@@ -25,8 +25,7 @@
     </script>
     <meta name="ujianVerification" content="ee5a6c5854f1826b3123039d726496c9" />
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin>
-    <link rel="stylesheet" href="https://cdn.staticfile.net/bootstrap/4.6.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/vendor/bootstrap-4.6.2.min.css">
     <link href="static/css/app.css?v=20261213b" rel="stylesheet">
     <link href="static/css/app-theme.css" rel="stylesheet">
     <link href="static/css/google-roboto-font-face.css" rel="stylesheet" type="text/css">
@@ -36,8 +35,8 @@
     <link rel="apple-touch-icon" sizes="114x114" href="static/image/apple-touch-icon-114x114.png">
     <link rel="stylesheet" href="/static/css/dev-companions.css?v=20261213b">
     <script defer src="/static/js/dev-companions.js"></script>
-    <link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://cdn.staticfile.net/animate.css/4.1.1/animate.min.css" /></noscript>
+    <link rel="stylesheet" href="/static/vendor/animate-4.1.1.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/static/vendor/animate-4.1.1.min.css" /></noscript>
     <style>
         body {
             padding-top: 0;
@@ -471,6 +470,32 @@
                     <center><a class="btn btn-large btn-action" href="/android-emulator">👉去下载其他版本👈</a></center>
                     <br>
                 </div>
+                <aside class="adsterra-leaderboard d-none d-lg-block" id="adsterra-slot" aria-label="赞助广告">
+                    <div class="ad-slot-label">赞助广告 · Advertisement</div>
+                    <div class="ad-slot-frame"></div>
+                </aside>
+                <script data-cfasync="false">
+                    (function () {
+                        var host = window.location.hostname;
+                        var isAllowedHost = host === 'www.androiddevtools.cn' || host === 'androiddevtools.cn' || host === 'localhost' || host === '127.0.0.1';
+                        if (!isAllowedHost || !window.matchMedia('(min-width: 992px)').matches) return;
+                        var container = document.querySelector('#adsterra-slot .ad-slot-frame');
+                        if (!container || container.dataset.adLoaded === '1') return;
+                        container.dataset.adLoaded = '1';
+                        window.atOptions = {
+                            'key': '65933cde32910d63fada938266cccf51',
+                            'format': 'iframe',
+                            'height': 90,
+                            'width': 728,
+                            'params': {}
+                        };
+                        var script = document.createElement('script');
+                        script.setAttribute('data-cfasync', 'false');
+                        script.async = true;
+                        script.src = 'https://bauval.org/22/65933cde32910d63fada938266cccf51';
+                        container.appendChild(script);
+                    })();
+                </script>
                 <section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
                   <div class="adt-companions__header"><h2 class="adt-companions__title">Android 开发者常用的效率工具</h2><span class="adt-companions__disclosure">含联盟推广链接，购买不会增加你的费用</span></div>
                   <div class="adt-companions__tabs"><button type="button" class="adt-companions__tab" data-os="windows" aria-pressed="true">Windows / 跨平台</button><button type="button" class="adt-companions__tab" data-os="macos" aria-pressed="false">macOS</button></div>
@@ -577,56 +602,6 @@
                         </tbody>
                     </table>
                 </div>
-                <aside class="adsterra-leaderboard d-none d-lg-block" id="adsterra-slot" aria-label="赞助广告">
-                    <div class="ad-slot-label">赞助广告 · Advertisement</div>
-                    <div class="ad-slot-frame" data-ad-src="/ads/adsterra-728x90"></div>
-                </aside>
-                <script>
-                    (function () {
-                        var host = window.location.hostname;
-                        var isAllowedHost = host === 'www.androiddevtools.cn' || host === 'androiddevtools.cn' || host === 'localhost' || host === '127.0.0.1';
-                        if (!isAllowedHost || !window.matchMedia('(min-width: 992px)').matches) return;
-                        var container = document.querySelector('#adsterra-slot .ad-slot-frame');
-                        if (!container) return;
-                        var mounted = false;
-                        var mountFrame = function () {
-                            if (mounted) return;
-                            mounted = true;
-                            var iframe = document.createElement('iframe');
-                            iframe.src = container.getAttribute('data-ad-src');
-                            iframe.width = '728';
-                            iframe.height = '90';
-                            iframe.loading = 'lazy';
-                            iframe.title = '赞助广告';
-                            iframe.setAttribute('frameborder', '0');
-                            iframe.setAttribute('scrolling', 'no');
-                            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                            iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
-                            container.appendChild(iframe);
-                        };
-                        var init = function () {
-                            if ('IntersectionObserver' in window) {
-                                var observer = new IntersectionObserver(function (entries) {
-                                    for (var i = 0; i < entries.length; i++) {
-                                        if (entries[i].isIntersecting) {
-                                            observer.disconnect();
-                                            mountFrame();
-                                            break;
-                                        }
-                                    }
-                                }, { rootMargin: '250px 0px' });
-                                observer.observe(container);
-                            } else {
-                                window.addEventListener('load', mountFrame, { once: true });
-                            }
-                        };
-                        if (document.readyState === 'loading') {
-                            document.addEventListener('DOMContentLoaded', init, { once: true });
-                        } else {
-                            init();
-                        }
-                    })();
-                </script>
                 <div id="sdk-platform-tools">
                     <h2>SDK Platform-Tools</h2>
                     <p>这是 adb, fastboot 等工具包。把解压出来的 <code>platform-tools</code> 文件夹放在 android sdk 根目录下，并把
@@ -4753,9 +4728,8 @@
             <p class="privacy"><a href="/privacy">隐私政策 / Privacy Policy</a> · <a href="/sponsor">赞助合作</a></p>
         </footer>
     </div>
-    <script src="https://cdn.staticfile.net/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.staticfile.net/bootstrap/4.6.2/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous"></script>
+    <script src="/static/vendor/jquery-3.7.1.min.js"></script>
+    <script src="/static/vendor/bootstrap-4.6.2.bundle.min.js"></script>
     <script src="static/js/jquery.smooth-scroll.min.js"></script>
     <script async src="static/js/jquery-maven-artifact.min.js"></script>
     <script async src="static/js/jquery.toTop.min.js"></script>
