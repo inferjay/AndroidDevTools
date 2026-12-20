@@ -691,6 +691,7 @@ ADT Bundle包含了Eclipse、ADT插件和SDK Tools，是已经集成好的IDE，
 | [1.10.5](http://pan.baidu.com/s/1mg2x4Xq) |
 | [1.8.22](http://pan.baidu.com/s/1hqswoGs) |
 | [1.6.18](http://pan.baidu.com/s/1o60r6UA) |
+| [ReMynd](https://remyndai.com) | 为你的 Mac 和 AI Agent 打造的本地照相记忆桌面应用。 | macOS | - |
 
 #### 反编译工具
 
