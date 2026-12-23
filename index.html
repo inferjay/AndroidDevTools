@@ -472,28 +472,32 @@
                 </div>
                 <aside class="adsterra-leaderboard d-none d-lg-block" id="adsterra-slot" aria-label="赞助广告">
                     <div class="ad-slot-label">赞助广告 · Advertisement</div>
-                    <div class="ad-slot-frame"></div>
+                    <div class="ad-slot-frame">
+                        <div id="atContainer-65933cde32910d63fada938266cccf51"></div>
+                    </div>
                 </aside>
                 <script data-cfasync="false">
                     (function () {
                         var host = window.location.hostname;
                         var isAllowedHost = host === 'www.androiddevtools.cn' || host === 'androiddevtools.cn' || host === 'localhost' || host === '127.0.0.1';
                         if (!isAllowedHost || !window.matchMedia('(min-width: 992px)').matches) return;
-                        var container = document.querySelector('#adsterra-slot .ad-slot-frame');
+                        var container = document.getElementById('atContainer-65933cde32910d63fada938266cccf51');
                         if (!container || container.dataset.adLoaded === '1') return;
                         container.dataset.adLoaded = '1';
-                        window.atOptions = {
+                        if (typeof window.atAsyncOptions !== 'object') window.atAsyncOptions = [];
+                        window.atAsyncOptions.push({
                             'key': '65933cde32910d63fada938266cccf51',
-                            'format': 'iframe',
-                            'height': 90,
-                            'width': 728,
+                            'format': 'js',
+                            'async': true,
+                            'container': 'atContainer-65933cde32910d63fada938266cccf51',
                             'params': {}
-                        };
+                        });
                         var script = document.createElement('script');
-                        script.setAttribute('data-cfasync', 'false');
+                        script.type = 'text/javascript';
                         script.async = true;
                         script.src = 'https://bauval.org/22/65933cde32910d63fada938266cccf51';
-                        container.appendChild(script);
+                        script.setAttribute('data-cfasync', 'false');
+                        (document.head || document.getElementsByTagName('head')[0]).appendChild(script);
                     })();
                 </script>
                 <section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
