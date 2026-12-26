@@ -1,0 +1,114 @@
+<p>Native code is often the largest part of an APK, and it is the part developers understand least. A single app can carry four copies of every <code>.so</code> file, one per CPU architecture, plus a copy of the C++ runtime for each. This guide explains the ABIs, three ways to ship fewer of them, the 16 KB page size requirement, and how to keep each library lean. The compiler downloads themselves are on the <a href="/ndk">NDK download page</a>.</p>
+
+<h2>The ABIs you will meet</h2>
+<table>
+<thead><tr><th>ABI</th><th>CPU</th><th>Where it matters</th></tr></thead>
+<tbody>
+<tr><td><code>arm64-v8a</code></td><td>64-bit ARM</td><td>Nearly all current phones and tablets; Apple Silicon emulators</td></tr>
+<tr><td><code>armeabi-v7a</code></td><td>32-bit ARM</td><td>Older devices and some low-end hardware</td></tr>
+<tr><td><code>x86_64</code></td><td>64-bit Intel/AMD</td><td>Emulators on Intel/AMD hosts, some Chromebooks</td></tr>
+<tr><td><code>x86</code></td><td>32-bit Intel/AMD</td><td>Legacy emulators; rarely needed now</td></tr>
+</tbody>
+</table>
+<p>Which ABIs your app must include depends on your audience and on current Google Play policy, which has required 64-bit support for a long time. Check the current requirements on developer.android.com before dropping <code>armeabi-v7a</code>, and look at your own install statistics. Do not guess.</p>
+
+<h2>Option 1: abiFilters</h2>
+<p><code>abiFilters</code> tells the build which native ABIs to package at all, for every variant you build:</p>
+<pre><code class="lang-groovy">android {
+    defaultConfig {
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+}</code></pre>
+<p>The Kotlin DSL equivalent is <code>abiFilters += listOf("arm64-v8a", "x86_64")</code> inside <code>ndk { }</code>. It also filters prebuilt <code>.so</code> files that come from dependencies, which is how people shrink an app that pulls in a heavy native library. The downside is that it is a blunt switch: devices whose ABI is not listed cannot run the app's native code. A frequent debugging mistake is a filter that leaves out <code>x86_64</code>, after which the app crashes with an <code>UnsatisfiedLinkError</code> on the emulator but works on a phone.</p>
+
+<h2>Option 2: App Bundle ABI split delivery</h2>
+<p>If you publish an Android App Bundle (<code>.aab</code>), you usually do not need to filter at all. Google Play generates device-specific APKs from the bundle and serves only the native libraries that match the device. Splitting by ABI is enabled by default for bundles, and you can control it explicitly:</p>
+<pre><code class="lang-groovy">android {
+    bundle {
+        abi {
+            enableSplit = true
+        }
+    }
+}</code></pre>
+<p>This is the lowest-effort route: the bundle contains every ABI, users download one. Keep the filters for the debug builds you install directly, where there is no Play delivery, and you want faster builds and installs.</p>
+
+<h2>Option 3: splits for APKs</h2>
+<p>When you distribute APKs yourself (an enterprise channel or a store that does not accept bundles), use <code>splits</code> to produce one APK per ABI:</p>
+<pre><code class="lang-groovy">android {
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+            universalApk false
+        }
+    }
+}</code></pre>
+<p><code>reset()</code> clears the default list so that <code>include</code> defines exactly what you want. With <code>universalApk true</code> you also get one APK containing everything. Trade-offs: separate APKs are smaller, but you must manage several files and version codes (each split needs a distinct <code>versionCode</code>, otherwise stores reject them). A universal APK is simple to hand to testers and works on any device, at the cost of size. Do not combine <code>splits</code> and <code>abiFilters</code> carelessly; they interact, and a conflict surfaces as a sync error. Pick one mechanism for APK output.</p>
+
+<h2>The 16 KB page size requirement</h2>
+<p>Android devices are moving from 4 KB memory pages to 16 KB pages. Native libraries must be built so their ELF load segments are aligned to 16 KB; otherwise they may fail to load on 16 KB devices. Pure Kotlin or Java apps are unaffected, but any app that ships a <code>.so</code>, including ones that arrive through third-party SDKs, is.</p>
+<ul>
+<li>With a recent NDK (r28 or newer), libraries you compile are aligned by default. Older toolchains may need extra linker options, and the NDK documentation describes the supported flags for those versions.</li>
+<li>Prebuilt libraries from dependencies keep whatever alignment their authors built them with. You may need to update the dependency.</li>
+<li>Google Play enforces this for apps targeting recent Android versions, and the deadlines have been specific. Read the current rules on the official page rather than trusting a summary: <a href="https://developer.android.com/guide/practices/page-sizes">developer.android.com/guide/practices/page-sizes</a>.</li>
+<li>Your APK also has to be zip-aligned for 16 KB: use AGP 8.5.1 or newer (otherwise set <code>packaging { jniLibs { useLegacyPackaging = true } }</code>), and you can check an APK with <code>zipalign -c -P 16 -v 4 app.apk</code>.</li>
+</ul>
+<p>To check your own build, the official page lists the exact commands and tool versions, including how to inspect a library's segment alignment with the NDK's <code>llvm-readelf</code> or <code>llvm-objdump</code> tools and how to verify APK alignment with <code>zipalign</code>. Use those commands as written there; options have changed across tool releases, and I would rather point you to the source than quote flags from memory. Android Studio's APK Analyzer also flags alignment problems in recent versions when you open an APK.</p>
+
+<h2>Stripping and debug symbols</h2>
+<p>Release builds strip debug information from native libraries so the packaged <code>.so</code> files are small. That leaves crash reports with raw addresses. To keep them symbolicated, generate symbols into your bundle:</p>
+<pre><code class="lang-groovy">android {
+    buildTypes {
+        release {
+            ndk {
+                debugSymbolLevel 'SYMBOL_TABLE'   // or 'FULL'
+            }
+        }
+    }
+}</code></pre>
+<p><code>SYMBOL_TABLE</code> includes function names and gives readable stack traces at a modest size. <code>FULL</code> adds full debug information (file and line details), which makes a larger symbols file. The symbols are packaged in a separate file in the bundle; they do not ship to users' devices. Upload them to Play Console so that native crashes are readable in Android vitals, and keep your own copy for your crash reporting tool. Never strip your only copy of the unstripped libraries.</p>
+
+<h2>C++ STL: c++_shared vs c++_static</h2>
+<p>The CMake default is <code>c++_static</code>, which links the C++ runtime into each library:</p>
+<pre><code class="lang-groovy">android {
+    defaultConfig {
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_shared"
+            }
+        }
+    }
+}</code></pre>
+<ul>
+<li>With one native library, static is simplest and often smallest.</li>
+<li>With several libraries that talk to each other through C++ types, use <code>c++_shared</code>, so all of them share one runtime, and the app packages <code>libc++_shared.so</code> once. Mixing static runtimes across libraries that pass STL objects between them leads to subtle crashes and duplicate global state.</li>
+<li>If a third-party library requires <code>c++_shared</code>, your own libraries must use the same one, or you will see symbol and load errors. You may also hit "duplicate files" packaging errors when two dependencies bring their own <code>libc++_shared.so</code>; resolve it with a <code>pickFirsts</code> rule in <code>packaging</code>, after confirming both are compatible.</li>
+</ul>
+
+<h2>CMake flags: use with care</h2>
+<pre><code class="lang-bash">-Os                       # optimize for size (default for release is often -O2 or -O3 style)
+-ffunction-sections -fdata-sections
+-Wl,--gc-sections         # drop unreferenced sections at link time
+-flto                     # link-time optimization</code></pre>
+<p>Compiling with <code>-Os</code> instead of <code>-O2</code> trades speed for size; it is a good default for UI glue and a bad one for hot numerical loops. <code>-ffunction-sections</code> with <code>--gc-sections</code> lets the linker discard code nothing references, which helps most when you link a large static library. LTO can shrink and speed up code but lengthens builds and can expose latent bugs, so enable it per library and test. Always benchmark and measure the size after each change; none of these flags is guaranteed to help every project. Hide symbols you do not export (<code>-fvisibility=hidden</code>) so the linker has more to discard.</p>
+
+<h2>Pin the NDK version</h2>
+<pre><code class="lang-groovy">android {
+    ndkVersion "28.2.13676358"
+}</code></pre>
+<p>Without a pin, Gradle uses the default NDK for your AGP version, so two machines can compile with different toolchains. Pin a version that is installed (use SDK Manager &gt; SDK Tools &gt; NDK (Side by side), or the <a href="/android-sdk">sdkmanager route</a>) and set the same value in CI. The value above is a real r28c build number from the download page; choose the version that fits your project.</p>
+
+<h2>Inspecting what you ship</h2>
+<p>Use Android Studio's <strong>Build &gt; Analyze APK</strong> on your own build to see each <code>lib/&lt;abi&gt;/*.so</code> file and its download size. From the command line:</p>
+<pre><code class="lang-bash">unzip -lv app-release.apk 'lib/*'</code></pre>
+<p>This lists each library with its uncompressed size, compressed size, and compression ratio. For a library on disk, <code>llvm-size libfoo.so</code> from the NDK's <code>toolchains/llvm/prebuilt/&lt;host&gt;/bin</code> folder shows how much goes to code and data sections. Compare before and after each optimization. The wider build-speed side of native builds is in our <a href="/guides/gradle-build-optimization">Gradle optimization guide</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Which ABIs should I ship?</h3><p>At minimum <code>arm64-v8a</code> for real devices, and <code>x86_64</code> if you test on emulators on Intel or AMD hosts. Include <code>armeabi-v7a</code> if your analytics show 32-bit-only users. Check current Play policy.</p></div>
+<div class="faq-item"><h3>Do I need abiFilters if I publish an App Bundle?</h3><p>Usually not. Play serves the matching ABI from the bundle. Filters are mainly useful for faster local debug builds and for APK distribution.</p></div>
+<div class="faq-item"><h3>What is the 16 KB page size requirement?</h3><p>Native libraries must have ELF segments aligned for devices that use 16 KB memory pages. Rebuild with a recent NDK and check the official page-size guide for the commands and policy dates.</p></div>
+<div class="faq-item"><h3>Why do my crash stack traces show only addresses?</h3><p>Release libraries are stripped. Set <code>debugSymbolLevel</code> to <code>SYMBOL_TABLE</code> or <code>FULL</code> and upload the symbols file to Play Console.</p></div>
+<div class="faq-item"><h3>Should I use c++_shared or c++_static?</h3><p>Use <code>c++_static</code> for a single library and <code>c++_shared</code> when multiple libraries share C++ types, or when a dependency requires it.</p></div>

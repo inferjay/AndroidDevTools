@@ -1,0 +1,85 @@
+<h2>What Platform-Tools is</h2>
+<p>SDK Platform-Tools is a small package of command-line utilities for talking to Android devices and emulators. The two you will actually use every week are <strong>adb</strong> (Android Debug Bridge) and <strong>fastboot</strong>. adb installs apps, pulls logs, opens a shell, copies files and forwards ports while the device is booted. fastboot works while the device is in its bootloader and is used for flashing and unlocking on devices that allow it. The package also contains a few supporting helpers, but those two are the reason to download it.</p>
+<p>You do not need Android Studio for any of this. Many people download Platform-Tools alone to debug a phone, to run scripts on a build server, or to work with a device from a machine that has no IDE at all.</p>
+
+<h2>Versioned separately from Android Studio</h2>
+<p>Platform-Tools has its own release numbering, independent of Android Studio and of the Android platform versions. The version listed on this page is <strong>r37.0.4</strong>. Studio can install and update the same package through the SDK Manager, but the standalone zip is often the faster route to the latest adb, and it does not care which IDE version you have.</p>
+<p>The tools are backward-compatible with older devices. A current adb will talk to phones running much older Android releases, so there is rarely a reason to keep an old copy around. The common problem is the opposite: several different adb copies on one machine fighting over the same port. That is covered below.</p>
+
+<h2>Which download to pick</h2>
+<p>There is one zip per host operating system: Windows, macOS and Linux. Platform-Tools has no installer. You extract it to a folder and either add that folder to your PATH or call the binaries by full path. Pick a permanent location, because your PATH setting will point there. On Windows a path like <code>C:\Android\platform-tools</code> is easy to remember; on macOS and Linux a folder in your home directory works well.</p>
+<p>The file sizes and SHA-1 values in the table come from Google's SDK repository feed. SDK repository packages are listed with SHA-1, unlike Android Studio installers, which use SHA-256. After downloading, compare the value against your computed hash. The <a href="/guides/verify-sha256-checksums">checksum guide</a> explains the commands; swap in SHA-1 where the listing uses it.</p>
+
+{{DOWNLOADS}}
+
+<h2>Windows: adding adb to PATH</h2>
+<p>The graphical route is the one I recommend:</p>
+<ol>
+<li>Extract the zip so you have a <code>platform-tools</code> folder, for example <code>C:\Android\platform-tools</code>.</li>
+<li>Open Start, search for "environment variables" and choose Edit the system environment variables.</li>
+<li>Click Environment Variables, select <code>Path</code> under User variables, then Edit and New.</li>
+<li>Paste the folder path, and confirm every dialog with OK.</li>
+<li>Open a new terminal window. Existing windows keep the old PATH.</li>
+</ol>
+<p>The command-line alternative is PowerShell, which edits the user PATH directly:</p>
+<pre><code class="lang-powershell">$old = [Environment]::GetEnvironmentVariable("Path", "User")
+[Environment]::SetEnvironmentVariable("Path", "$old;C:\Android\platform-tools", "User")</code></pre>
+<p>This reads your current user PATH and writes it back with the new folder appended. You can also use <code>setx</code>, but be careful: <code>setx PATH "%PATH%;..."</code> expands the combined system and user PATH and may truncate it when it is long, and it also copies system entries into your user PATH. That can silently damage a working setup. Prefer the GUI or the PowerShell form above.</p>
+
+<h2>macOS: zsh</h2>
+<p>Modern macOS uses zsh by default. Add the folder to your PATH in <code>~/.zshrc</code>. If you installed through Android Studio, the folder is in the SDK:</p>
+<pre><code class="lang-bash">echo 'export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+<p>If you extracted the zip elsewhere, replace the path with that folder, for example <code>$HOME/tools/platform-tools</code>. The first line appends the export, and the second reloads the file in the current shell.</p>
+
+<h2>Linux: bash</h2>
+<p>For bash, use <code>~/.bashrc</code> (or <code>~/.profile</code> for login shells) with the same pattern:</p>
+<pre><code class="lang-bash">echo 'export PATH="$HOME/Android/Sdk/platform-tools:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre>
+<p>Use whatever folder you extracted to if you did not install through Studio.</p>
+
+<h2>Verify the installation</h2>
+<pre><code class="lang-bash">adb version</code></pre>
+<p>You should see a line starting with "Android Debug Bridge version" and a line with the installed version, which should match r37.0.4 if you used the zip on this page, plus the install path. If the command is not found, you opened the terminal before changing PATH or the folder is wrong.</p>
+
+<h2>Enable USB debugging</h2>
+<p>On the device, open Settings, About phone, and tap Build number seven times to unlock Developer options. The exact label and location vary by manufacturer. Then open Developer options and turn on USB debugging. Connect the cable and run:</p>
+<pre><code class="lang-bash">adb devices</code></pre>
+<p>The first time, the phone shows an "Allow USB debugging?" prompt containing the computer's RSA key fingerprint. Accept it, and tick the option to always allow only on computers you own. Until you do that, the device appears as <code>unauthorized</code>. Once accepted it shows as <code>device</code>.</p>
+
+<h2>Windows: OEM USB drivers</h2>
+<p>Windows may not recognize some phones as adb devices until the manufacturer's USB driver is installed. Many devices work with the generic driver that Windows loads; others need the vendor's driver package. If <code>adb devices</code> shows nothing and Device Manager lists an unknown device, find the driver from your phone maker's support site. Try a different cable and a different port as well; charge-only cables are a very common culprit.</p>
+
+<h2>Linux: udev rules</h2>
+<p>On Linux, a normal user often lacks permission to open the device node. The usual fix is a udev rule file such as <code>/etc/udev/rules.d/51-android.rules</code> that matches a vendor ID and grants group access. Find the vendor ID with <code>lsusb</code>; it is the first four hex digits after "ID". A generic example, with a placeholder you must replace:</p>
+<pre><code class="lang-bash">SUBSYSTEM=="usb", ATTR{idVendor}=="VENDOR_ID", MODE="0660", GROUP="plugdev"</code></pre>
+<p>Make sure your user is in the <code>plugdev</code> group, then reload the rules and replug the device:</p>
+<pre><code class="lang-bash">sudo usermod -aG plugdev $USER
+sudo udevadm control --reload-rules
+sudo udevadm trigger</code></pre>
+<p>Log out and back in for the group change to apply. Some distributions do not define a <code>plugdev</code> group or handle device access through other mechanisms, so adapt this to your system. Your distribution may also ship an adb udev package that already does this.</p>
+
+<h2>Wireless debugging</h2>
+<p>Pairing over Wi-Fi is possible without a cable on modern Android versions. The commands for pairing, connecting and troubleshooting are in the <a href="/guides/adb-fastboot-cheat-sheet">ADB and Fastboot cheat sheet</a>.</p>
+
+<h2>Updating Platform-Tools</h2>
+<p>The simplest update is to download the new zip, close any running adb server, and replace the old folder with the new one. Because your PATH points to the folder, nothing else needs to change. If Platform-Tools lives inside an SDK folder managed by the command-line tools, you can update it with <code>sdkmanager --update</code>; see the <a href="/android-sdk">Android SDK page</a> for setting that up. Android Studio users can update it from the SDK Manager's SDK Tools tab.</p>
+
+<h2>When several adb versions are installed</h2>
+<p>If an IDE, a phone manufacturer's tool and your own download each carry an adb, the one that starts the server wins, and a client of a different version will kill and restart it. That produces the classic "adb server version doesn't match this client" message and devices that vanish. Find out which copies the shell sees:</p>
+<pre><code class="lang-bash"># macOS / Linux
+which -a adb
+# Windows (cmd or PowerShell)
+where adb</code></pre>
+<p>The first result is the one that runs. Remove the older ones from PATH or reorder PATH, then restart the server:</p>
+<pre><code class="lang-bash">adb kill-server
+adb start-server
+adb devices</code></pre>
+<p>For the surrounding tooling, see the <a href="/android-studio">Android Studio page</a> and the <a href="/android-emulator">emulator page</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Do I need Android Studio to use adb and fastboot?</h3><p>No. Platform-Tools is a standalone zip. Extract it, add the folder to your PATH, and run <code>adb version</code> to confirm.</p></div>
+<div class="faq-item"><h3>Which Platform-Tools version is current here?</h3><p>This page lists r37.0.4. Platform-Tools is versioned separately from Android Studio, and it works with older devices.</p></div>
+<div class="faq-item"><h3>Why does adb devices show "unauthorized"?</h3><p>The phone has not accepted your computer's RSA key. Unlock the device, replug the cable and accept the USB debugging prompt. If no prompt appears, run <code>adb kill-server</code> and try again.</p></div>
+<div class="faq-item"><h3>Why are the checksums SHA-1 and not SHA-256?</h3><p>The SHA-1 values come from Google's SDK repository feed, which uses that algorithm for these packages. They are displayed as published.</p></div>
+<div class="faq-item"><h3>Why does adb keep restarting its server?</h3><p>Usually two different adb versions are on the machine. Use <code>where adb</code> or <code>which -a adb</code> to find them, keep one, then run <code>adb kill-server</code>.</p></div>

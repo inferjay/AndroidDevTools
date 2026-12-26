@@ -1,0 +1,64 @@
+<p>Running Stable alongside a Canary or Beta build is one of the most useful habits an Android developer can have. Stable keeps shipping your production app while the preview channel shows you what the next Android Gradle Plugin and the next IDE features will break. The trick is isolation: each install needs its own folder, its own settings, and a clear rule about which projects it may touch. Download links for every channel are on the <a href="/android-studio">Android Studio download page</a>.</p>
+
+<h2>Why isolate Stable from Canary and Beta</h2>
+<p>Preview builds change fast. They can change file formats, plugin APIs, and the Gradle and AGP versions they expect. If a preview opens a project and offers to upgrade it, the upgrade rewrites build files that your Stable install may no longer understand. Keeping the two builds separate lets you break one without losing the other, lets you compare behavior directly, and gives you a way back when a preview regresses. A reasonable split is: Stable for the app you release, Beta or Canary for a throwaway branch or a sample project you use to test compatibility.</p>
+
+<h2>Archive install vs installer</h2>
+<p>Android Studio ships as an installer on Windows and macOS, and as an archive on Linux. Windows also offers a <code>.zip</code>. For multiple versions, the archive is easier to reason about: you unpack it to a folder you choose, and deleting that folder removes the program. Installers also support side-by-side installs in most cases, but they register file associations and start menu entries that fight for the same slots. Whichever you pick, always install each version to <strong>its own folder</strong>. Never extract a new build over an old one; leftover files from the older build cause strange startup errors.</p>
+<pre><code class="lang-bash"># Linux example: one folder per build
+mkdir -p ~/apps/android-studio-stable ~/apps/android-studio-canary
+tar -xzf android-studio-stable.tar.gz -C ~/apps/android-studio-stable --strip-components=1
+tar -xzf android-studio-canary.tar.gz -C ~/apps/android-studio-canary --strip-components=1
+~/apps/android-studio-stable/bin/studio.sh</code></pre>
+<p>The <code>--strip-components=1</code> flag drops the top-level <code>android-studio</code> folder inside the archive so that <code>bin/studio.sh</code> lands directly in your chosen directory. Check the archive layout with <code>tar -tzf</code> first if the path differs. Verify the download beforehand with the steps in our <a href="/guides/verify-sha256-checksums">SHA-256 verification guide</a>.</p>
+<p>On Windows, unzip to something like <code>C:\Tools\AndroidStudio-Stable</code> and <code>C:\Tools\AndroidStudio-Canary</code>, and launch <code>bin\studio64.exe</code> from each. On macOS, drag each app to <code>/Applications</code> and rename it so the two do not collide, for example "Android Studio Canary.app".</p>
+
+<h2>How Studio separates configuration per version</h2>
+<p>Android Studio keeps four kinds of per-version data, and it names the folders after the product and its version so that two versions do not share them:</p>
+<ul>
+<li><strong>Config</strong>: settings, keymaps, code styles, and <code>studio.vmoptions</code>.</li>
+<li><strong>System</strong>: caches and indexes. This is the part that grows large.</li>
+<li><strong>Plugins</strong>: user-installed plugins.</li>
+<li><strong>Logs</strong>: <code>idea.log</code> and crash output.</li>
+</ul>
+<p>The folder names follow a pattern: a vendor directory (Google), then the product name followed by a version string. The parent locations differ by OS: your application-data and local-data folders on Windows, <code>~/Library/Application Support</code> and <code>~/Library/Logs</code> on macOS, and under <code>~/.config</code> and <code>~/.cache</code> on Linux. I will not list exact folder names for each release, because the version string changes with each major release and I do not want you deleting the wrong folder. Instead, open the one that matters directly: with that Studio running, choose <strong>Help &gt; Show Log in Explorer</strong> (Windows and Linux file manager) or <strong>Help &gt; Show Log in Finder</strong> (macOS). <strong>Help &gt; Show Log in Explorer/Finder</strong> opens the log folder; the config and system folders use the same version-named folder but live under different parent folders on each OS (see the locations above).</p>
+
+<h2>Custom locations with idea.properties</h2>
+<p>If you want those folders somewhere else, for example a larger drive for caches, use <code>idea.properties</code>. Open it via <strong>Help &gt; Edit Custom Properties</strong>, which creates the file in the right place if it does not exist. The relevant keys are:</p>
+<pre><code class="lang-properties">idea.config.path=D:/studio/canary/config
+idea.system.path=D:/studio/canary/system
+idea.plugins.path=D:/studio/canary/plugins
+idea.log.path=D:/studio/canary/log</code></pre>
+<p>Use forward slashes even on Windows. Restart Studio afterward. Give each version its own set of directories; pointing two versions at the same config or plugins directory defeats the purpose and can corrupt settings. Moving only <code>idea.system.path</code> to a bigger disk is the most common reason to do this, since indexes and caches are the largest piece.</p>
+
+<h2>Memory: studio.vmoptions</h2>
+<p>Studio's JVM options live in <code>studio.vmoptions</code> (use <strong>Help &gt; Edit Custom VM Options</strong>). The two lines people change are the maximum heap and the code cache:</p>
+<pre><code class="lang-properties">-Xmx4096m
+-XX:ReservedCodeCacheSize=512m</code></pre>
+<p>Realistic values: 2 to 4 GB of heap is enough for most single-module projects, 4 to 8 GB for very large multi-module ones, and a code cache of 512 MB. Bigger is not better. Garbage-collection pauses grow with the heap and, above all, <strong>never set the heap larger than the RAM you actually have free</strong> once the OS, the emulator, and the Gradle daemon take their share. Two Studio instances open at once need both budgets to fit in memory at the same time. If memory is tight, close the preview build when you are not using it. The Gradle daemon has separate settings, covered in our <a href="/guides/gradle-build-optimization">Gradle optimization guide</a>.</p>
+
+<h2>JetBrains Toolbox as an option</h2>
+<p>JetBrains Toolbox can install and update several IDE builds in separate folders, and it lists Android Studio among the products it manages. If you already use it for other JetBrains tools, it is a convenient way to keep Stable and a preview channel side by side with one-click updates. Availability of specific channels can change, so check what the Toolbox app currently offers; if the build you want is missing, fall back to the archive method above.</p>
+
+<h2>SDK sharing, Gradle caches and the upgrade trap</h2>
+<p>Sharing one Android SDK directory between both versions is fine and saves many gigabytes. Point both at the same <code>ANDROID_HOME</code> (or the SDK location in each Studio's settings). The <a href="/android-sdk">Android SDK page</a> explains the layout. Gradle caches in <code>~/.gradle</code> are also shared by default, which is mostly good: downloads are reused. Daemons are compatible only when their Gradle version and JVM settings match, so two Studios running different Gradle versions simply start different daemons and use more memory. Run <code>./gradlew --stop</code> if things feel crowded.</p>
+<div class="note"><strong>The real trap is project files, not the SDK.</strong> If you open a project in Canary and accept the AGP upgrade assistant, it rewrites your Gradle files and version catalog. Stable may then refuse to open the project, or fail to sync, because it does not support that plugin version. Use a separate branch or a copy of the project for preview testing, and decline upgrade prompts on anything you still need to open in Stable. See the <a href="/guides/agp-gradle-jdk-compatibility">AGP, Gradle and JDK compatibility guide</a> for how those versions must line up.</div>
+<p>Set the JDK at the project level (Gradle JDK in the settings, or a toolchain in the build files) rather than relying on each IDE's bundled runtime, so that both versions build with the same Java. Details are on the <a href="/gradle-jdk">Gradle and JDK page</a>.</p>
+
+<h2>Settings sync and import</h2>
+<p>On first launch, a new version offers to import settings from a previous one. Importing from Stable into a preview is convenient, but it also copies plugins that may be incompatible with the preview. If the preview behaves strangely after an import, start it fresh and re-add only the plugins you need. In general, do not import settings from a preview back into Stable. You can also use the IDE's settings sync feature if your account supports it, but treat it as a convenience and keep screenshots or exported keymaps of anything you care about.</p>
+
+<h2>Uninstalling cleanly</h2>
+<ol>
+<li>Close the IDE and run <code>./gradlew --stop</code> in any project you used with it.</li>
+<li>Note the config, system, plugins and log folders from <strong>Help &gt; Show Log in Explorer/Finder</strong> (and your <code>idea.properties</code> if you customized paths).</li>
+<li>Delete the install folder (or uninstall the app).</li>
+<li>Delete that version's config, system, plugins and log folders. Leave other versions' folders alone, and leave your SDK and <code>~/.gradle</code> unless you want to re-download everything.</li>
+</ol>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Can I run Stable and Canary at the same time?</h3><p>Yes, as long as each is installed to its own folder and uses its own config and system directories. Mind your RAM, because each instance has its own heap.</p></div>
+<div class="faq-item"><h3>Will Canary break my SDK installation?</h3><p>Usually not; a shared SDK is fine. The usual damage comes from upgrading a project's Gradle files with the AGP upgrade assistant, not from the SDK itself.</p></div>
+<div class="faq-item"><h3>Where is studio.vmoptions?</h3><p>Use <strong>Help &gt; Edit Custom VM Options</strong> in the running IDE. It opens the correct per-version file and creates it if needed.</p></div>
+<div class="faq-item"><h3>How do I move the caches to another drive?</h3><p>Set <code>idea.system.path</code> in <code>idea.properties</code> via <strong>Help &gt; Edit Custom Properties</strong>, then restart the IDE. Use a separate path for each version.</p></div>
+<div class="faq-item"><h3>Do I need a separate JDK for each version?</h3><p>Not necessarily. Pick one JDK that fits your project's Gradle and AGP versions and set it at the project level so both IDEs build identically.</p></div>

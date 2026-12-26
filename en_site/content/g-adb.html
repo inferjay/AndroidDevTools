@@ -1,0 +1,152 @@
+<h2>How to use this cheat sheet</h2>
+<p><code>adb</code> (Android Debug Bridge) talks to a running device or emulator, and <code>fastboot</code> talks to a device sitting in its bootloader. Both ship in the SDK Platform-Tools package, which you can download from the <a href="/sdk-platform-tools">SDK Platform-Tools page</a> without installing Android Studio. This page is organized by the problem you are trying to solve rather than alphabetically. Every command here is a standard command that exists in current Platform-Tools; when your device vendor customizes something, the vendor's behavior wins.</p>
+<p>Commands starting with <code>adb shell</code> run on the device inside its Linux shell. Everything else runs on your computer. Examples use <code>com.example.app</code> as a placeholder package name; substitute your own.</p>
+
+<h2>1. Verify the install</h2>
+<pre><code class="lang-bash">adb version
+adb devices</code></pre>
+<p><code>adb version</code> prints the client version and where the binary lives. If the shell says the command is not found, the Platform-Tools directory is not on your <code>PATH</code>. <code>adb devices</code> starts the background server if it is not running (you will see "daemon started successfully" the first time) and then lists attached devices. An empty list under "List of devices attached" means nothing is connected or authorized yet. Add <code>-l</code> for model and transport details:</p>
+<pre><code class="lang-bash">adb devices -l</code></pre>
+<p>A common cause of odd behavior is having several copies of adb on the machine: one from Android Studio's SDK, one from a package manager, one from an emulator tool. Check which one wins with <code>which adb</code> on macOS and Linux or <code>where adb</code> on Windows, and keep only one on your path.</p>
+
+<h2>2. Connect a device</h2>
+<h3>USB</h3>
+<p>Enable Developer options on the phone (tap the build number in About phone seven times), turn on USB debugging, plug in the cable and accept the RSA fingerprint prompt on the screen. Then run <code>adb devices</code>. Use a data cable; charge-only cables are a surprisingly common cause of "nothing shows up".</p>
+<h3>Wireless debugging (Android 11 and later)</h3>
+<p>Wireless debugging pairs once with a code and then connects over Wi-Fi without a cable. On the device, open Developer options, enable Wireless debugging, and choose pairing with a code. The device shows an IP, a pairing port and a six-digit code. On your computer:</p>
+<pre><code class="lang-bash">adb pair 192.168.1.50:37123
+# enter the six-digit code when prompted
+adb connect 192.168.1.50:41234
+adb devices</code></pre>
+<p>The pairing port and the connection port are different, and the connection port is the one shown on the main Wireless debugging screen, not the pairing dialog. The computer and phone must be on the same network, and some guest or corporate networks block device-to-device traffic. To drop the connection use <code>adb disconnect 192.168.1.50:41234</code>.</p>
+<h3>Older approach: tcpip</h3>
+<p>On devices without wireless debugging, connect once over USB, then switch the daemon to TCP:</p>
+<pre><code class="lang-bash">adb tcpip 5555
+adb connect 192.168.1.50:5555</code></pre>
+<p>You can then unplug the cable. This resets when the device reboots.</p>
+
+<h2>3. Work with more than one device</h2>
+<p>With two devices attached, plain <code>adb install</code> fails with "more than one device/emulator". Select a target with the serial from <code>adb devices</code>:</p>
+<pre><code class="lang-bash">adb -s emulator-5554 shell getprop ro.build.version.release
+adb -s R58N12345AB install app-debug.apk</code></pre>
+<p>Shortcuts: <code>-d</code> targets the only physical device, and <code>-e</code> targets the only emulator. For scripts, export <code>ANDROID_SERIAL</code> so you do not have to repeat <code>-s</code>:</p>
+<pre><code class="lang-bash">export ANDROID_SERIAL=R58N12345AB
+adb shell getprop ro.product.model</code></pre>
+
+<h2>4. Install, launch and reset apps</h2>
+<pre><code class="lang-bash">adb install app-debug.apk
+adb install -r app-debug.apk          # reinstall, keep data
+adb install -r -d app-debug.apk       # allow version downgrade (debuggable builds)
+adb install -t app-debug.apk          # allow test-only builds
+adb install-multiple base.apk split_config.arm64_v8a.apk
+adb uninstall com.example.app
+adb uninstall -k com.example.app      # remove app but keep data and cache</code></pre>
+<p>Install prints <code>Success</code> or a failure code such as <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code> (signature mismatch with the installed copy, so uninstall first) or <code>INSTALL_FAILED_VERSION_DOWNGRADE</code>. Use <code>install-multiple</code> for split APKs from your own bundle builds.</p>
+<p>To reset and restart during testing:</p>
+<pre><code class="lang-bash">adb shell pm clear com.example.app          # wipe app data, like a fresh install
+adb shell am force-stop com.example.app     # kill the process
+adb shell am start -n com.example.app/.MainActivity
+adb shell monkey -p com.example.app -c android.intent.category.LAUNCHER 1</code></pre>
+<p>The <code>-n</code> argument takes <code>package/activity</code>. The activity can be written with a leading dot when it is inside the package. The <code>monkey</code> line is a handy way to launch an app by its launcher entry when you do not know the activity name.</p>
+
+<h2>5. Inspect with pm, dumpsys and am</h2>
+<p>These three shell tools cover most inspection work. <code>pm</code> is the package manager, <code>am</code> the activity manager, and <code>dumpsys</code> prints the state of system services.</p>
+<pre><code class="lang-bash">adb shell pm list packages -3                  # third-party packages
+adb shell pm list packages | grep example
+adb shell pm path com.example.app              # location of the APK(s)
+adb shell pm grant com.example.app android.permission.CAMERA
+adb shell pm revoke com.example.app android.permission.CAMERA
+adb shell dumpsys package com.example.app      # version, permissions, signatures
+adb shell dumpsys activity activities | grep -i resumed
+adb shell dumpsys battery
+adb shell dumpsys meminfo com.example.app
+adb shell am start -a android.intent.action.VIEW -d "https://example.com"</code></pre>
+<p><code>pm grant</code> works for runtime permissions that your app declares. The <code>dumpsys</code> output is long, so pipe it through <code>grep</code>. The resumed-activity line tells you which screen is in the foreground. The last command fires an intent, which is also how you test deep links.</p>
+
+<h2>6. Read logs with logcat</h2>
+<pre><code class="lang-bash">adb logcat                           # stream everything
+adb logcat -c                        # clear the buffer
+adb logcat -d &gt; log.txt              # dump current buffer and exit
+adb logcat -v threadtime             # time, pid, tid, priority, tag
+adb logcat -s MyTag:D                # only tag MyTag at Debug and above
+adb logcat '*:E'                     # everything at Error and above
+adb logcat MyTag:V '*:S'             # MyTag verbose, silence all others
+adb logcat --pid=$(adb shell pidof -s com.example.app)
+adb logcat -b crash                  # the crash buffer only</code></pre>
+<p>Priorities from lowest to highest are V, D, I, W, E, F, and <code>S</code> means silent. Filtering by <code>--pid</code> is the most reliable way to see only your app, because tags are inconsistent. Note that the PID changes whenever the process restarts, so re-run the command after a crash. The <code>-b crash</code> buffer holds fatal exceptions only, which is handy for a quick "did it crash?" check. Other buffers include <code>main</code>, <code>system</code>, and <code>events</code>.</p>
+<p>On Windows PowerShell, replace <code>grep</code> with <code>Select-String</code>, and use <code>$(...)</code> carefully, since the syntax differs. A simple approach is to run the <code>pidof</code> command first and paste the number.</p>
+
+<h2>7. Move files</h2>
+<pre><code class="lang-bash">adb push local.txt /sdcard/Download/
+adb pull /sdcard/Download/report.pdf .
+adb pull /sdcard/DCIM/Camera ./camera-backup
+adb shell ls -l /sdcard/Download</code></pre>
+<p>Shared storage under <code>/sdcard</code> is accessible. An app's private directory under <code>/data/data/&lt;package&gt;</code> is not, unless the app is debuggable and you use <code>run-as</code>:</p>
+<pre><code class="lang-bash">adb shell run-as com.example.app ls files
+adb exec-out run-as com.example.app cat databases/app.db &gt; app.db</code></pre>
+<p>This only works on debuggable builds of your own app. It is the right way to pull a database from your debug build for inspection.</p>
+
+<h2>8. Screenshots and screen recording</h2>
+<pre><code class="lang-bash">adb exec-out screencap -p &gt; screen.png
+adb shell screenrecord /sdcard/demo.mp4
+adb pull /sdcard/demo.mp4
+adb shell screenrecord --time-limit 30 --size 1280x720 /sdcard/demo.mp4</code></pre>
+<p>The <code>exec-out</code> form streams the PNG straight to your computer without the line-ending corruption that older <code>adb shell screencap</code> redirects could cause on Windows. <code>screenrecord</code> stops when you press Ctrl+C or when the time limit is reached; the default maximum is three minutes. Wait a moment after stopping before pulling the file so the MP4 is finalized.</p>
+
+<h2>9. Port forwarding and reverse</h2>
+<pre><code class="lang-bash">adb forward tcp:8080 tcp:8080     # host port 8080 -&gt; device port 8080
+adb reverse tcp:3000 tcp:3000     # device port 3000 -&gt; host port 3000
+adb forward --list
+adb reverse --list
+adb forward --remove-all</code></pre>
+<p><code>reverse</code> is the one you use most: it lets the app on the device reach a dev server on your computer using <code>localhost:3000</code>, with no firewall or LAN IP hunting. <code>forward</code> goes the other direction, exposing a server running in the app to your computer. Both are cleared when adb restarts.</p>
+
+<h2>10. Input events</h2>
+<pre><code class="lang-bash">adb shell input tap 540 1200
+adb shell input swipe 540 1600 540 400 300
+adb shell input text "hello%sworld"
+adb shell input keyevent 4       # Back
+adb shell input keyevent 3       # Home
+adb shell input keyevent 26      # Power</code></pre>
+<p>Coordinates are pixels on the device screen. In <code>input text</code>, spaces must be written as <code>%s</code>. Key codes come from the <code>KeyEvent</code> constants, and you can also pass names such as <code>KEYCODE_BACK</code>. These commands are useful for smoke scripts, but for real UI tests use Espresso or UI Automator.</p>
+
+<h2>11. Bug reports</h2>
+<pre><code class="lang-bash">adb bugreport bugreport.zip</code></pre>
+<p>This collects logs, system state, traces and battery stats into one zip, and it takes a minute or two. Attach it to issues for hard-to-reproduce problems. The zip can contain personal information such as installed apps and account names, so review it before sharing publicly.</p>
+
+<h2>12. Fastboot basics</h2>
+<p>Fastboot works only when the device is in bootloader mode, and not all devices expose it the same way. Boot into it from a running device with:</p>
+<pre><code class="lang-bash">adb reboot bootloader
+fastboot devices
+fastboot getvar product
+fastboot getvar all
+fastboot reboot</code></pre>
+<p><code>fastboot devices</code> should list a serial; if not, the issue is usually a missing driver on Windows or a udev rule on Linux. <code>getvar all</code> prints bootloader variables such as lock state and slot info; it is read-only and safe.</p>
+<div class="note"><strong>Warning: unlocking and flashing.</strong> Unlocking the bootloader (<code>fastboot flashing unlock</code> on current devices, <code>fastboot oem unlock</code> on some older ones) <strong>erases all user data</strong> on the device and, on some devices or carriers, can void the warranty or disable features such as certain payment or banking apps. Some vendors require a separate unlock request, and some devices cannot be unlocked at all. Back up first. Only flash official factory images that match the exact model of <strong>your own device</strong>; flashing the wrong image can leave a device unbootable. This page does not cover bypassing locks or flashing devices you do not own.</div>
+<p>If you do flash an official image, use the vendor's instructions and verify the download checksum first; see <a href="/guides/verify-sha256-checksums">how to verify SHA-256 checksums</a>. After the work is done, relocking is a separate step with its own risks, so follow the vendor's documentation.</p>
+
+<h2>Troubleshooting</h2>
+<h3>unauthorized</h3>
+<p>The device is attached but has not accepted your computer's key. Unlock the phone and look for the "Allow USB debugging?" dialog. If it never appears, revoke USB debugging authorizations in Developer options, unplug, replug, and run <code>adb kill-server</code> followed by <code>adb devices</code>. Tick "Always allow from this computer" to stop being asked.</p>
+<h3>offline</h3>
+<p>The device is known but not responding. Reconnect the cable, try another port, or toggle USB debugging. Restart the server:</p>
+<pre><code class="lang-bash">adb kill-server
+adb start-server
+adb devices</code></pre>
+<p>For wireless connections, run <code>adb disconnect</code> and connect again, because the port changes when wireless debugging is toggled.</p>
+<h3>no permissions (Linux)</h3>
+<p>The message looks like "no permissions (user in plugdev group; are your udev rules wrong?)". Your user cannot open the USB device. Install the udev rules package for Android devices from your distribution, add yourself to <code>plugdev</code>, reload rules and replug. Running adb with sudo is a workaround that tends to cause a second root-owned server later, so avoid it.</p>
+<h3>Port 5037 is already in use</h3>
+<p>adb's server listens on TCP 5037. If another adb or another tool holds it, you get "cannot bind" errors. Find the owner with <code>lsof -i :5037</code> on macOS and Linux or <code>netstat -ano | findstr 5037</code> on Windows, stop that process, or kill all adb processes and start again.</p>
+<h3>adb server version doesn't match this client</h3>
+<p>The message reads like "adb server version (41) doesn't match this client (40); killing...". Two different adb builds are fighting over the server. Usually adb restarts itself and it resolves, but if it loops, find all copies with <code>which -a adb</code>, remove the extras, and make Studio and your terminal use the same Platform-Tools. Update them from the <a href="/sdk-platform-tools">Platform-Tools page</a>.</p>
+<h3>Emulator not listed</h3>
+<p>Start the emulator first, then run <code>adb devices</code>. If it still does not appear, see the <a href="/android-emulator">Android Emulator</a> page and the <a href="/guides/android-emulator-performance">emulator performance guide</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Do I need Android Studio to use adb?</h3><p>No. adb and fastboot are part of the standalone SDK Platform-Tools package. Download it, unzip, and add the folder to your <code>PATH</code>.</p></div>
+<div class="faq-item"><h3>How do I see only my app's logs?</h3><p>Use <code>adb logcat --pid=$(adb shell pidof -s com.example.app)</code>. It filters by process, which is more reliable than guessing tag names. Restart the command after the app restarts because the PID changes.</p></div>
+<div class="faq-item"><h3>What is the difference between adb forward and adb reverse?</h3><p><code>forward</code> maps a port on your computer to a port on the device, so the computer can reach a server on the device. <code>reverse</code> does the opposite, letting the device reach a server on your computer.</p></div>
+<div class="faq-item"><h3>Why does adb say my device is unauthorized?</h3><p>The phone has not accepted your computer's RSA key. Unlock the screen and accept the USB debugging prompt, or revoke USB debugging authorizations and reconnect.</p></div>
+<div class="faq-item"><h3>Will unlocking the bootloader erase my phone?</h3><p>Yes. Unlocking wipes user data, and on some devices it can affect the warranty or certain apps. Back up first and use only official images for your own device.</p></div>
+<div class="faq-item"><h3>Can adb work wirelessly without ever plugging in a cable?</h3><p>On Android 11 and later, yes: use Wireless debugging with <code>adb pair</code> and <code>adb connect</code>. On older versions you need a USB connection once to run <code>adb tcpip 5555</code>.</p></div>

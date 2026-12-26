@@ -1,0 +1,70 @@
+<h2>What the standalone emulator package is</h2>
+<p>The Android Emulator is the program that runs virtual Android devices on your computer. Normally it arrives through Android Studio's SDK Manager and updates with it. The zips on this page are the same emulator distributed as a plain archive, so you can place a particular build in your SDK without going through the IDE. It contains the <code>emulator</code> executable and its supporting libraries. System images, which hold the Android OS itself, are separate packages.</p>
+
+<h2>Why download it manually?</h2>
+<ul>
+<li><strong>Pin a version.</strong> A newer emulator occasionally changes behavior in graphics, snapshots or networking. If a team needs identical test results, keeping the same build on every machine and CI runner removes one variable.</li>
+<li><strong>Work offline.</strong> On a machine without access to Google's servers, you can carry the zip over and install it by hand.</li>
+<li><strong>Test a Canary build.</strong> A Canary emulator lets you try a fix or feature early and report problems before they reach Stable.</li>
+<li><strong>Roll back.</strong> If an update broke something, installing the previous archive is quick.</li>
+</ul>
+
+<h2>Stable and Canary</h2>
+<p>As with Android Studio itself, there are release channels. Stable is what you should use for regular work. The build listed in the table is a Canary, offered for Linux, macOS (Intel), macOS (Apple Silicon) and Windows 64-bit. Canary builds are previews and may contain regressions; keep a known-good emulator available, and do not roll one out to a whole team without trying it first. The SHA-256 values shown with each emulator build come from Google's listing. Compute the hash of your download and compare, following the <a href="/guides/verify-sha256-checksums">checksum verification guide</a>.</p>
+<div class="note">An emulator is only useful if hardware acceleration works. Before anything else, read <a href="/guides/android-emulator-performance">making the Android Emulator fast</a> to check virtualization, graphics and image architecture choices.</div>
+
+{{DOWNLOADS}}
+
+<h2>Manual update procedure</h2>
+<ol>
+<li>Close every running emulator and the AVD Manager in Android Studio. Quit the IDE if it is simpler.</li>
+<li>Back up the current <code>$ANDROID_HOME/emulator</code> folder by renaming it, for example to <code>emulator.bak</code>, or copy it elsewhere.</li>
+<li>Extract the new zip into <code>$ANDROID_HOME</code>. The archive contains a top-level <code>emulator</code> folder, so the result is a fresh <code>$ANDROID_HOME/emulator</code>.</li>
+<li>Check the result with the version command below.</li>
+</ol>
+<pre><code class="lang-bash">mv "$ANDROID_HOME/emulator" "$ANDROID_HOME/emulator.bak"
+unzip emulator-linux_x64-*.zip -d "$ANDROID_HOME"
+"$ANDROID_HOME/emulator/emulator" -version</code></pre>
+<p>Adjust the archive file name to match your platform. The last command prints the emulator version and build information. Check it on purpose, because there is a subtlety: the SDK Manager decides what revision is installed by reading a <code>package.xml</code> file in the package folder. If you replace the files by hand, that metadata may be old or missing, and the SDK Manager can keep showing the previous revision, or offer an update that overwrites your pinned build. Treat <code>emulator -version</code> as the truth, and if you must prevent the SDK Manager from replacing a pinned build, do not click Update for that package.</p>
+
+<h2>Useful flags</h2>
+<p>Run <code>emulator -list-avds</code> first to see the names of your virtual devices, then start one with <code>emulator -avd NAME</code>. Common options:</p>
+<ul>
+<li><code>-avd NAME</code> starts the named virtual device.</li>
+<li><code>-list-avds</code> prints available AVD names and exits.</li>
+<li><code>-gpu MODE</code> chooses the graphics path; <code>host</code> uses your GPU, and software modes such as <code>software</code> or <code>swiftshader</code> help on machines where drivers misbehave.</li>
+<li><code>-no-snapshot-load</code> boots cold instead of restoring the saved state, but still saves on exit; <code>-no-snapshot</code> disables snapshots entirely.</li>
+<li><code>-wipe-data</code> resets user data to a factory state.</li>
+<li><code>-dns-server 8.8.8.8</code> overrides the DNS servers the guest uses, useful when networking inside the emulator is flaky.</li>
+<li><code>-no-window</code> and <code>-no-audio</code> run without a display and without sound, typical for CI.</li>
+<li><code>-memory MB</code> overrides guest RAM for that launch; CPU cores are set with <code>hw.cpu.ncore</code> in <code>config.ini</code>.</li>
+<li><code>-writable-system</code> makes the system partition writable. Use it with caution and only on images that allow it; it is meant for system-level experiments and it can leave an AVD in a state you must wipe.</li>
+<li><code>-verbose</code> prints detailed startup output, which is the first thing to capture for a bug report.</li>
+</ul>
+<pre><code class="lang-bash">emulator -avd pixel_api_35 -no-snapshot-load -gpu host -verbose</code></pre>
+<p>That boots the AVD cold, uses the host GPU and prints diagnostics.</p>
+
+<h2>Creating AVDs with avdmanager</h2>
+<p>If you have the <a href="/android-sdk">command-line tools</a>, you can create a device without the IDE. First install a system image with <code>sdkmanager</code>, then:</p>
+<pre><code class="lang-bash">avdmanager list device
+avdmanager create avd -n pixel_api_35 -k "system-images;android-35;google_apis;x86_64" -d pixel_6</code></pre>
+<p>The first command lists device profiles; the second creates an AVD with that name, system image and profile. The image ID must match one you installed, so confirm it with <code>sdkmanager --list_installed</code>. On Apple Silicon, use an <code>arm64-v8a</code> image.</p>
+<p>AVD definitions live in <code>~/.android/avd</code> (on Windows, in <code>.android\avd</code> under your user folder). Each AVD has an <code>.ini</code> file and a <code>.avd</code> folder containing its disk images and config. Deleting that folder deletes the device and its data.</p>
+
+<h2>Apple Silicon</h2>
+<p>On Macs with an M-series chip, use the Apple Silicon emulator build and ARM system images. They run through Apple's hypervisor framework and perform well. x86 images do not run natively there, so choose <code>arm64-v8a</code> variants when you list images.</p>
+
+<h2>Common errors</h2>
+<ul>
+<li><strong>"x86 emulation currently requires hardware acceleration"</strong> (the message may say x86_64). The emulator cannot find a working hypervisor. On Linux, KVM must be available; check that <code>/dev/kvm</code> exists, that virtualization is enabled in firmware, and that your user belongs to the group that owns it (often <code>kvm</code>). <code>emulator -accel-check</code> reports what it finds. On Windows, enable the Windows Hypervisor Platform (WHPX) in Turn Windows features on or off. Intel HAXM and the Android Emulator hypervisor driver (AEHD) are both deprecated in favour of WHPX. On Intel Macs the emulator relies on the system hypervisor.</li>
+<li><strong>Missing system image.</strong> The AVD points at an image you have not installed, or the SDK path changed. Install the matching package with <code>sdkmanager</code> or recreate the AVD.</li>
+<li><strong>Emulator does not start after a manual update.</strong> Confirm you extracted into the correct place (<code>$ANDROID_HOME/emulator</code>, not a nested folder) and restore the backup if necessary.</li>
+</ul>
+<p>More on tuning is in <a href="/guides/android-emulator-performance">the emulator performance guide</a>, and Studio users can compare with the <a href="/android-studio">Android Studio page</a> and <a href="/sdk-platform-tools">Platform-Tools</a> for adb access to the emulator.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Is the standalone emulator different from the one in Android Studio?</h3><p>No. It is the same emulator, distributed as a zip so you can install a specific build without the IDE's SDK Manager.</p></div>
+<div class="faq-item"><h3>How do I confirm which emulator version is installed?</h3><p>Run <code>emulator -version</code>. After a manual replacement, the SDK Manager may display a stale revision, so trust the command output.</p></div>
+<div class="faq-item"><h3>Should I use the Canary emulator for daily work?</h3><p>Generally no. Canary builds are previews. Use Stable day to day and try Canary on the side when you want to test an upcoming fix.</p></div>
+<div class="faq-item"><h3>Where are my virtual devices stored?</h3><p>In <code>~/.android/avd</code> on macOS and Linux, and in the <code>.android\avd</code> folder of your user profile on Windows.</p></div>
+<div class="faq-item"><h3>Why does the emulator say it needs hardware acceleration?</h3><p>No working hypervisor was found. Enable KVM on Linux, or Windows Hypervisor Platform on Windows, and check that virtualization is turned on in your firmware settings.</p></div>

@@ -1,0 +1,130 @@
+<p>Every Android project eventually collects a small toolbox: something to watch network traffic, something to look inside a database on a device, something to tell you why the APK grew by 3 MB. This page lists the tools we reach for most often, grouped by the job they do. For each one you get what it is for, when to pick it over the alternatives, and one honest caveat. It is deliberately short. If a tool is not here, it usually means we have not used it enough to vouch for it.</p>
+<p>Before adding anything, make sure the basics are in place: a current <a href="/android-studio">Android Studio</a>, working <a href="/sdk-platform-tools">adb</a>, and a build that is not unnecessarily slow (see the <a href="/guides/gradle-build-optimization">Gradle build optimization guide</a>). Most of the tools below assume those foundations.</p>
+
+<h2>Network and API debugging</h2>
+<p>Almost every app talks to a backend, and most bugs that look like "the app is broken" turn out to be "the server returned something unexpected". Seeing the actual requests and responses is the fastest way to tell which side is wrong.</p>
+
+<h3>Android Studio Network Inspector</h3>
+<p>Part of <a href="https://developer.android.com/studio/debug/network-profiler">App Inspection in Android Studio</a>. It shows requests made by your running debuggable app, with timing, headers and bodies, and requires no proxy setup. <strong>Pick it when</strong> you are debugging your own app on a device or emulator and just want to see what went over the wire. <strong>Caveat:</strong> it only sees traffic from the common HTTP stacks it can hook into, so custom sockets, some native networking and non-debuggable builds will not show up.</p>
+
+<h3>Wireshark</h3>
+<p><a href="https://www.wireshark.org/">Wireshark</a> is the standard packet analyzer. It captures at the network layer, so it sees everything, including DNS, QUIC and non-HTTP protocols. <strong>Pick it when</strong> the problem is below HTTP: connection resets, TLS handshake failures, odd DNS behavior or a custom protocol. <strong>Caveat:</strong> encrypted traffic stays encrypted. You will see that a TLS session exists, not what is inside it, unless you can supply session keys, and the learning curve is real.</p>
+
+<h3>Charles Proxy</h3>
+<p><a href="https://www.charlesproxy.com/">Charles</a> is a long-established desktop HTTP/HTTPS debugging proxy with breakpoints, request rewriting, throttling and map-local or map-remote rules. <strong>Pick it when</strong> you need to modify responses on the fly to test error handling and slow networks. <strong>Caveat:</strong> it is commercial software with a trial, and its interface feels dated compared with newer tools.</p>
+
+<h3>Proxyman</h3>
+<p><a href="https://proxyman.com/">Proxyman</a> is a native macOS proxy (with Windows and Linux versions) that covers similar ground to Charles with a more modern interface. <strong>Pick it when</strong> you are mostly on a Mac and want a polished client with good filtering. <strong>Caveat:</strong> some features sit behind a paid plan, so check what the free tier includes before you plan a team workflow around it.</p>
+
+<h3>Reqable</h3>
+<p><a href="https://reqable.com/">Reqable</a> combines an HTTP capture proxy with an API client in one desktop app and runs on all major desktop systems. <strong>Pick it when</strong> you want capture and request-composing in a single tool. <strong>Caveat:</strong> it is a newer product, so check the current feature list and licensing terms yourself and do not assume parity with older tools.</p>
+
+<h3>mitmproxy</h3>
+<p><a href="https://mitmproxy.org/">mitmproxy</a> is an open-source interactive proxy with a terminal UI, a web UI (<code>mitmweb</code>) and a Python scripting API. <strong>Pick it when</strong> you want to script traffic modification or run a proxy in CI or on a remote machine. <strong>Caveat:</strong> scripting is powerful but you are writing code, so it is slower for a quick one-off look than a GUI tool.</p>
+
+<h3>Why HTTPS interception fails on Android 7 and later</h3>
+<p>This is the single most common stumbling block with every proxy above. Since Android 7.0 (API level 24), apps that target API 24 or higher trust only the system certificate store by default and ignore certificates the user installs. So you can install your proxy's CA certificate on the device, see the proxy working for the browser, and still get nothing readable from your own app.</p>
+<p>For your own debuggable builds the fix is a network security configuration that trusts user-installed certificates, and only in debug. Create <code>res/xml/network_security_config.xml</code> with this content:</p>
+<pre><code class="lang-xml">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;network-security-config&gt;
+    &lt;debug-overrides&gt;
+        &lt;trust-anchors&gt;
+            &lt;certificates src="user" /&gt;
+            &lt;certificates src="system" /&gt;
+        &lt;/trust-anchors&gt;
+    &lt;/debug-overrides&gt;
+&lt;/network-security-config&gt;</code></pre>
+<p>Then reference it from the manifest: <code>android:networkSecurityConfig="@xml/network_security_config"</code>. The <code>debug-overrides</code> element applies only when the app is built with <code>android:debuggable="true"</code>, so release builds keep the normal trust rules. That is the whole point: you get inspection during development without shipping a weaker configuration. Install the proxy certificate on the device, point the Wi-Fi proxy settings to your computer's IP and the proxy's port, and traffic from your debug build should appear decrypted.</p>
+<div class="note">Only intercept traffic from apps and services you own or are explicitly authorized to test. If an app uses certificate pinning, that is a deliberate protection; for your own app, disable pinning in debug builds through your own configuration rather than working around it in a release build.</div>
+
+<h2>Data and app inspection</h2>
+
+<h3>Database Inspector</h3>
+<p>Built into Android Studio under App Inspection. It lets you browse and query the SQLite or Room databases of your running debuggable app and even edit rows live. <strong>Pick it when</strong> you want to check what your app actually stored, or to run a quick query against live data. <strong>Caveat:</strong> it needs a debuggable app on a device or emulator running a supported API level, and it does not help with data you cannot reach through the app's own process.</p>
+
+<h3>App Inspection and Layout Inspector</h3>
+<p>App Inspection is the umbrella for the Network, Database and Background Task inspectors. The <a href="https://developer.android.com/studio/debug/layout-inspector">Layout Inspector</a> shows the live view or Compose hierarchy, with recomposition counts for Compose. <strong>Pick it when</strong> a screen looks wrong and you want to see the real hierarchy, sizes and modifiers instead of guessing. <strong>Caveat:</strong> inspecting a complex screen adds overhead and can feel sluggish on a slow emulator; see our <a href="/guides/android-emulator-performance">emulator performance guide</a> if that is your situation.</p>
+
+<h3>TablePlus and DB Browser for SQLite</h3>
+<p><a href="https://tableplus.com/">TablePlus</a> is a polished multi-database GUI; <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> is a free, open-source, SQLite-only editor. <strong>Pick them when</strong> you have pulled a database file off a device you own with <code>adb</code> and want a comfortable desktop environment for exploring it. <strong>Caveat:</strong> TablePlus has a paid license beyond its free limits, and with either tool you should work on a copy, never on the only copy of a file.</p>
+<pre><code class="lang-bash"># Copy a debug app's database to your computer (debuggable builds only)
+adb exec-out run-as com.example.myapp cat databases/app.db &gt; app.db</code></pre>
+<p>This streams the file through <code>run-as</code>, which works only for debuggable apps. If the file opens as an empty database, the app may be using write-ahead logging, so also copy the <code>-wal</code> and <code>-shm</code> files next to it.</p>
+
+<h2>Build and your-own-APK analysis</h2>
+<p>The tools in this section are for analyzing artifacts that you build and ship yourself: finding out why they are large, checking what a release contains, and reviewing your own app's security posture with authorization.</p>
+
+<h3>Android Studio APK Analyzer</h3>
+<p>Open any APK or AAB via <em>Build &gt; Analyze APK</em>. It breaks down the download and install size by file type, shows the DEX structure and lets you compare two builds. <strong>Pick it when</strong> your release got heavier and you need to know which resources, native libraries or DEX files are responsible. <strong>Caveat:</strong> it shows the size of what is in the file, not how the Play delivery pipeline will split it for a user's device.</p>
+
+<h3>Build Analyzer</h3>
+<p>Also in Android Studio, Build Analyzer reports which tasks and plugins consumed time in the last build and flags known inefficiencies. <strong>Pick it when</strong> builds feel slow and you want to find the biggest offender before changing anything. <strong>Caveat:</strong> it reports one build at a time, so confirm findings across clean and incremental runs.</p>
+
+<h3>bundletool</h3>
+<p><a href="https://github.com/google/bundletool">bundletool</a> is the command-line tool that builds and inspects app bundles. You can generate device-specific APK sets from your own <code>.aab</code>, test splits locally and measure the size of what each device configuration would download. <strong>Pick it when</strong> you need to test the bundle-to-APK path outside of the Play Console, for example in CI. <strong>Caveat:</strong> it needs a suitable JDK (see <a href="/gradle-jdk">our JDK page</a>), and you must sign test outputs with your own keystore.</p>
+<pre><code class="lang-bash">java -jar bundletool.jar get-size total --apks=app.apks</code></pre>
+<p>That prints min and max estimated download sizes for the APK set you generated earlier with <code>build-apks</code>. Treat the numbers as estimates.</p>
+
+<h3>Diffuse</h3>
+<p><a href="https://github.com/JakeWharton/diffuse">Diffuse</a> compares two APKs, AABs, AARs or JARs and prints what changed: size by category, dependencies, DEX methods and resources. <strong>Pick it when</strong> you want a size report attached to every pull request. <strong>Caveat:</strong> it tells you what changed, not why; you still have to trace the cause in your dependency graph.</p>
+<p>If you use R8 or ProGuard, keep the <code>mapping.txt</code> that is produced with each release. De-obfuscating your own crash reports and reading your own shrunk output (for example with a decompiler such as jadx, strictly on your own builds and mapping files, or for legitimate interoperability work within the law) both depend on it. Do not point these tools at other people's applications.</p>
+
+<h2>Quality</h2>
+
+<h3>Android Lint</h3>
+<p>Ships with the Android Gradle Plugin (<code>./gradlew lint</code>). It catches API misuse, missing translations, accessibility problems and many correctness issues. <strong>Pick it always;</strong> it is free and already installed. <strong>Caveat:</strong> a large legacy project can produce hundreds of warnings on first run, so generate a baseline and fail only on new issues.</p>
+
+<h3>Detekt and ktlint</h3>
+<p><a href="https://detekt.dev/">Detekt</a> is a static analyzer for Kotlin code smells and complexity. <a href="https://github.com/ktlint/ktlint">ktlint</a> enforces formatting. <strong>Pick them when</strong> a team needs consistent style and some automated review. <strong>Caveat:</strong> default rule sets are opinionated; agree on a configuration early or people will argue in every review.</p>
+
+<h3>LeakCanary</h3>
+<p><a href="https://square.github.io/leakcanary/">LeakCanary</a> watches for leaked activities, fragments and view models in debug builds and shows a trace to the retaining reference. <strong>Pick it when</strong> memory climbs after repeated navigation. <strong>Caveat:</strong> add it only as a <code>debugImplementation</code> dependency, and expect brief pauses when it dumps the heap.</p>
+
+<h3>Maestro</h3>
+<p><a href="https://maestro.dev/">Maestro</a> runs UI flows described in simple YAML files against an emulator or device. <strong>Pick it when</strong> you want end-to-end smoke tests that non-specialists can read and edit. <strong>Caveat:</strong> it is a black-box tool, so it is less suited to precise assertions on internal state than Espresso.</p>
+
+<h3>Espresso</h3>
+<p><a href="https://developer.android.com/training/testing/espresso">Espresso</a> is the standard in-process UI testing framework for View-based screens (Compose has its own test APIs). <strong>Pick it when</strong> you want fast, synchronized and deterministic UI tests inside the instrumentation process. <strong>Caveat:</strong> tests are only as stable as your handling of idling resources, and flaky tests usually point to missing synchronization.</p>
+
+<h3>Macrobenchmark</h3>
+<p><a href="https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview">Macrobenchmark</a> measures startup, scrolling and other user-visible performance on a real device and can generate Baseline Profiles. <strong>Pick it when</strong> you need numbers rather than impressions. <strong>Caveat:</strong> results are noisy on emulators and thermally throttled phones; run on a physical, idle device and compare several runs.</p>
+
+<h2>Version control and productivity</h2>
+
+<h3>Git</h3>
+<p><a href="https://git-scm.com/">Git</a> needs no introduction, but two Android-specific habits are worth stating. Keep <code>local.properties</code>, keystores and <code>build/</code> out of the repository, and commit the Gradle wrapper files so that everyone builds with the same Gradle version. <strong>Caveat:</strong> binary assets such as large design files bloat history quickly, so consider Git LFS for them.</p>
+
+<h3>scrcpy</h3>
+<p><a href="https://github.com/Genymobile/scrcpy">scrcpy</a> mirrors and controls your own Android device on your computer over USB or Wi-Fi, with no app to install on the phone. <strong>Pick it when</strong> you are demoing, recording or testing on a physical device you own. <strong>Caveat:</strong> it relies on <code>adb</code>, so if the device is not listed in <code>adb devices</code>, fix that first with the <a href="/guides/adb-fastboot-cheat-sheet">adb cheat sheet</a>.</p>
+
+<h3>Gradle build scan</h3>
+<p>Running <code>./gradlew build --scan</code> uploads a report to <a href="https://develocity.ai/scans/gradle/">develocity.ai/scans/gradle</a> after you accept its terms, with timelines, dependency resolution and cache behavior that you can share with your team. <strong>Pick it when</strong> a build is slow or fails on CI and you need to compare runs. <strong>Caveat:</strong> a scan on the public service is shared by link, so read what it contains before posting it, since it can include project names and environment details.</p>
+
+<h2>UI and design</h2>
+
+<h3>Figma</h3>
+<p><a href="https://www.figma.com/">Figma</a> is the browser-based design tool most teams hand off from. <strong>Pick it when</strong> designers and developers need one shared source for layouts, spacing and assets. <strong>Caveat:</strong> a design file is not a spec for edge cases; agree on empty, error and loading states explicitly.</p>
+
+<h3>Material Theme Builder</h3>
+<p>From the Material Design team, <a href="https://m3.material.io/">Material 3</a> documents the design system and links to the Material Theme Builder, which generates a color scheme from a seed color for Compose and Views. <strong>Pick it when</strong> you are starting a Material 3 theme. <strong>Caveat:</strong> generated palettes are a starting point; check contrast on your real screens.</p>
+
+<h3>Material Symbols</h3>
+<p><a href="https://fonts.google.com/icons">Material Symbols</a> is the icon set with adjustable weight, fill and grade. <strong>Pick it when</strong> you need consistent system-style icons. <strong>Caveat:</strong> import only the icons you use, because shipping a whole icon library inflates the app.</p>
+
+<h3>Lottie</h3>
+<p><a href="https://lottie.airbnb.tech/">Lottie</a> plays vector animations exported from After Effects as JSON, on Android through the <code>lottie-android</code> library. <strong>Pick it when</strong> you need a designer-authored animation that would be tedious to build in code. <strong>Caveat:</strong> complex animations are CPU-heavy, so test on low-end devices.</p>
+
+<h3>Compose Preview in Android Studio</h3>
+<p>The <a href="https://developer.android.com/develop/ui/compose/tooling/previews">Compose Preview</a> lets you render <code>@Preview</code> functions beside the code, in several configurations at once, such as dark mode, large fonts and different locales. <strong>Pick it when</strong> you build screens iteratively. <strong>Caveat:</strong> previews cannot render everything that depends on runtime state, so keep the previewed composables stateless where you can.</p>
+
+<h3>Shape and asset tools</h3>
+<p>For vector shapes and icons, Android Studio ships Vector Asset Studio (<em>New &gt; Vector Asset</em>), which converts SVG and Material icons into <code>VectorDrawable</code> files, and Image Asset Studio for launcher icons. <strong>Pick them when</strong> you want resolution-independent graphics. <strong>Caveat:</strong> not every SVG feature converts; simplify gradients, filters and masks before import and verify the result visually.</p>
+
+<h2>How we choose</h2>
+<p>This page is editorially independent. Nobody paid to be listed here, and we do not accept payment to change the wording or ranking. Every link goes to the tool's official site or its primary project page, as a plain link with no referral codes or tracking parameters. Prices and features change, so confirm the current terms on each tool's site. If you represent a vendor and want to take part in the clearly labelled sponsored placements described on our <a href="/sponsor">sponsor page</a>, those are always marked as such and kept separate from this list. You can read more about how we work on the <a href="/about">about page</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Why can't my proxy see HTTPS traffic from my app on Android 7 or later?</h3><p>Apps targeting API 24 or higher do not trust user-installed CA certificates by default. Add a <code>debug-overrides</code> block to your network security configuration so that debuggable builds trust user certificates, then install the proxy's CA on the device.</p></div>
+<div class="faq-item"><h3>Is it safe to trust user certificates in a release build?</h3><p>No. Keep the user-certificate trust anchor inside <code>debug-overrides</code> so that it applies only to debuggable builds. A release build that trusts user CAs makes interception easier for anyone who can install a certificate on the device.</p></div>
+<div class="faq-item"><h3>Which tool should I use to find out why my APK got bigger?</h3><p>Start with the Android Studio APK Analyzer to see which files grew, then use Diffuse to compare the two builds and see the dependency and DEX differences. Both are intended for your own builds.</p></div>
+<div class="faq-item"><h3>Do you earn money when I click a link on this page?</h3><p>No. Links here are plain links to official sites with no referral codes. The site itself is funded by advertising and occasional labelled sponsorships, which never change what we list on this page.</p></div>

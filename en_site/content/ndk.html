@@ -1,0 +1,80 @@
+<h2>What the NDK is</h2>
+<p>The Native Development Kit is the toolchain for building C and C++ code that runs on Android. It bundles a Clang-based compiler, a linker, the system headers and libraries for each Android API level, and build-system glue for CMake and <code>ndk-build</code>. You need it when your app contains native code of its own, such as a game engine, an audio or video pipeline, a cryptography or image library, or a Rust or C++ core with a JNI bridge. If your project is pure Kotlin or Java and pulls in only prebuilt libraries, you do not need to install the NDK.</p>
+
+<h2>Versions install side by side</h2>
+<p>NDK releases are not upgrades of each other. Each version lives in its own folder, so a machine can hold several at once, and a project asks for the one it wants. That is the key to avoiding surprises: the NDK version should be a decision your project makes, not an accident of what happens to be installed.</p>
+
+<h2>Which version to pick</h2>
+<ul>
+<li><strong>Match what your project expects.</strong> Each Android Gradle Plugin release has a default NDK version it assumes when you do not specify one. If an existing project builds today, keep using whatever it uses until you have a reason to move.</li>
+<li><strong>When in doubt, pin it.</strong> Setting <code>ndkVersion</code> explicitly means every developer machine and CI runner builds with the same compiler. Unpinned builds silently change when someone installs a new NDK or when you upgrade the plugin.</li>
+<li><strong>New projects:</strong> start with the newest stable release listed in the table below, unless a third-party native dependency documents a limit.</li>
+<li><strong>Legacy projects:</strong> r26d and r25c are listed here for codebases that have not been migrated. Moving a large native codebase between majors can expose new compiler warnings turned errors, and changed C++ library behavior, so budget time for it and change one thing at a time.</li>
+</ul>
+<p>The table lists the latest stable build of each recent major version, with file sizes and the SHA-1 values taken directly from Google's SDK repository feed. Hashes in that feed are SHA-1 rather than SHA-256, so use <code>sha1sum</code> (or <code>shasum</code> on macOS) when you compare; the idea is the same as in the <a href="/guides/verify-sha256-checksums">checksum verification guide</a>.</p>
+<div class="note">Not sure which pairing of Gradle, plugin and JDK fits the NDK you chose? Those versions interact with each other, and <a href="/guides/agp-gradle-jdk-compatibility">the compatibility guide</a> explains how to read the rules.</div>
+
+{{DOWNLOADS}}
+
+<h2>Installing: manual download or sdkmanager</h2>
+<p>You can install by downloading the zip for your host OS and extracting it into your SDK, or you can let <code>sdkmanager</code> do it. The second is easier and verifies the download for you. The package ID has the form <code>ndk;VERSION</code>, using the full version string from the list above:</p>
+<pre><code class="lang-bash">sdkmanager "ndk;30.0.16248370"
+sdkmanager "ndk;27.3.13750724"</code></pre>
+<p>Each command installs one side-by-side NDK. If you do not yet have the tool, see the <a href="/android-sdk">Android SDK page</a>. Inside Android Studio, the same list appears in SDK Manager, SDK Tools, with "Show Package Details" ticked.</p>
+<p>Wherever it comes from, an NDK ends up at:</p>
+<pre><code class="lang-bash">$ANDROID_HOME/ndk/30.0.16248370</code></pre>
+<p>For a manual install, extract the zip so that the versioned folder sits in <code>$ANDROID_HOME/ndk/</code>, and rename the extracted folder (which usually carries an <code>android-ndk-r&lt;NN&gt;</code>-style name) to the full version string, so Gradle can find it by <code>ndkVersion</code>. Look inside for a <code>source.properties</code> file to confirm the version.</p>
+
+<h2>Pinning with ndkVersion</h2>
+<p>In a module's build file, set the version in the <code>android</code> block. Kotlin DSL:</p>
+<pre><code class="lang-kotlin">android {
+    ndkVersion = "30.0.16248370"
+}</code></pre>
+<p>Groovy DSL:</p>
+<pre><code class="lang-groovy">android {
+    ndkVersion "30.0.16248370"
+}</code></pre>
+<p>If that exact version is not installed, the Android Gradle Plugin can try to download it when licences have been accepted; if it is not available or cannot be downloaded, the build fails with a message that names the version it wanted.</p>
+
+<h2>CMake integration</h2>
+<p>The usual way to build native code is through CMake. Point Gradle at your <code>CMakeLists.txt</code>:</p>
+<pre><code class="lang-kotlin">android {
+    ndkVersion = "30.0.16248370"
+    externalNativeBuild {
+        cmake {
+            path("src/main/cpp/CMakeLists.txt")
+        }
+    }
+}</code></pre>
+<p>Gradle then runs CMake once per ABI with the NDK's toolchain file and packages the resulting <code>.so</code> files into your app. CMake itself is a separate SDK package. Android Studio can install it for you, or you can run <code>sdkmanager "cmake;3.22.1"</code>, which is a widely used version ID. If you need a specific CMake version in the project, request it with <code>version = "3.22.1"</code> inside the <code>cmake</code> block, and confirm what is available through <code>sdkmanager --list</code>.</p>
+
+<h2>Using the toolchain directly</h2>
+<p>You can invoke the compiler without Gradle. Inside the NDK, the LLVM toolchain is under <code>toolchains/llvm/prebuilt/&lt;host&gt;/bin</code>, where the host folder is named for your OS and architecture (list the directory to see the exact name on your machine). It contains Clang wrappers named for the target and minimum API level, for example:</p>
+<pre><code class="lang-bash">NDK="$ANDROID_HOME/ndk/30.0.16248370"
+BIN=$(echo "$NDK"/toolchains/llvm/prebuilt/*/bin)
+"$BIN/aarch64-linux-android21-clang" hello.c -o hello</code></pre>
+<p>The wrapper <code>aarch64-linux-android21-clang</code> targets 64-bit ARM with a minimum API level of 21. The first two lines locate the toolchain, and the last compiles a small C file into an executable you can push with <code>adb push</code> (see <a href="/sdk-platform-tools">Platform-Tools</a>) and run from <code>adb shell</code>. On Windows, the wrappers are <code>.cmd</code> files.</p>
+
+<h2>ndk-build basics</h2>
+<p>Older projects use <code>ndk-build</code> with <code>Android.mk</code> and <code>Application.mk</code> files instead of CMake. From the project directory, run the script that sits in the NDK root:</p>
+<pre><code class="lang-bash">"$NDK/ndk-build" NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./jni/Android.mk</code></pre>
+<p>It builds the modules defined in <code>Android.mk</code> for the ABIs in <code>Application.mk</code> and places the libraries under <code>libs/</code>. Gradle can also drive it through <code>externalNativeBuild { ndkBuild { path("...") } }</code>.</p>
+
+<h2>ABIs and 16 KB pages</h2>
+<p>Which ABIs you ship (arm64-v8a, armeabi-v7a, x86_64 and so on) affects APK size and device coverage; <a href="/guides/ndk-abi-splits">the NDK ABI and splits guide</a> walks through the choices. Another point to know about is memory page size: Android now supports devices with 16 KB pages, and native libraries must be built with matching alignment. NDK r28 and later align libraries for this by default, whereas r27 needs an opt-in flag and older releases need linker options. Read Google's official guide at <a href="https://developer.android.com/guide/practices/page-sizes">developer.android.com/guide/practices/page-sizes</a> for the current requirements and checks, and review the <a href="/android-studio">Android Studio page</a> for an IDE recent enough to help you inspect your libraries.</p>
+
+<h2>Common errors</h2>
+<ul>
+<li><strong>A message such as "NDK not configured".</strong> The build needs native tools but the SDK has no NDK. Install one with <code>sdkmanager</code> and set <code>ndkVersion</code>, or check that <code>local.properties</code> and <code>ANDROID_HOME</code> point at the SDK you expect.</li>
+<li><strong>A message such as "No version of NDK matched the requested version ...".</strong> Your <code>ndkVersion</code> string does not match any folder in <code>$ANDROID_HOME/ndk</code>. Compare it character by character with the folder name, and check for a folder renamed by hand.</li>
+<li><strong>CMake not found.</strong> Install the CMake package through the SDK Manager or <code>sdkmanager</code>, and make sure the version requested in Gradle exists.</li>
+<li><strong>Licence not accepted.</strong> Run <code>sdkmanager --licenses</code> and accept everything, then rebuild.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Do I need the NDK for a normal Kotlin or Java app?</h3><p>No. You only need it if your project compiles C or C++ code. Prebuilt native libraries inside dependencies work without it.</p></div>
+<div class="faq-item"><h3>Which NDK version should I choose?</h3><p>Use the version your project and its Android Gradle Plugin expect, and pin it with <code>ndkVersion</code>. For a new project, start with the newest stable release unless a native dependency says otherwise.</p></div>
+<div class="faq-item"><h3>Can I install several NDK versions at once?</h3><p>Yes. Each lives in its own folder under <code>$ANDROID_HOME/ndk</code>, and each project selects one with <code>ndkVersion</code>.</p></div>
+<div class="faq-item"><h3>Why are the NDK checksums SHA-1?</h3><p>They come from Google's SDK repository feed, which publishes SHA-1 values for these packages. This site displays them unchanged.</p></div>
+<div class="faq-item"><h3>How do I install an NDK from the command line?</h3><p>Run <code>sdkmanager "ndk;30.0.16248370"</code>, substituting any version string from the table. It installs into <code>$ANDROID_HOME/ndk/&lt;version&gt;</code>.</p></div>
+<div class="faq-item"><h3>Does my NDK need to support 16 KB page sizes?</h3><p>Native libraries need compatible alignment for devices with 16 KB pages. NDK r28 and later handle this by default; for older versions, follow the official page-size guide.</p></div>

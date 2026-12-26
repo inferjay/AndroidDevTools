@@ -1,0 +1,96 @@
+<p>Every serious download page publishes a checksum next to the file, and most people skip it. The check takes ten seconds and catches truncated downloads, flaky mirrors, and corrupted proxies. This guide shows the exact commands on Windows, macOS and Linux, then turns them into scripts you can drop into a CI job. The files you will most often verify are on our <a href="/android-studio">Android Studio</a>, <a href="/sdk-platform-tools">Platform-Tools</a>, <a href="/android-sdk">Android SDK</a>, <a href="/android-emulator">Emulator</a> and <a href="/ndk">NDK</a> pages.</p>
+
+<h2>What a checksum proves, and what it does not</h2>
+<p>A SHA-256 checksum is a fixed-length fingerprint of a file's bytes. If one bit changes, the fingerprint changes completely. So when your computed value matches the published one, you know your copy is byte-for-byte identical to whatever the publisher hashed. That is <strong>integrity</strong>: the download was not damaged in transit.</p>
+<p>It does not, on its own, prove <strong>authenticity</strong>: that the file came from who you think it did. If an attacker can replace the file on a server and also edit the checksum shown on the same page, the two will still match. The fix is simple in principle: get the checksum through a different channel than the file. A checksum published on the vendor's official site, checked against a file you fetched from the vendor's download host, is meaningful. A checksum copied from a forum post sitting beside a file from a random mirror is not.</p>
+<div class="note">A matching checksum means "this is the file the publisher hashed." It does not mean "this file is safe." Always download from the official host, and treat the checksum as the last step, not the only one.</div>
+
+<h2>Windows: PowerShell and certutil</h2>
+<p>PowerShell has a built-in cmdlet:</p>
+<pre><code class="lang-powershell">Get-FileHash -Algorithm SHA256 .\android-studio.zip</code></pre>
+<p>It prints a table with the algorithm, the hash in uppercase hexadecimal, and the path. Use <code>| Format-List</code> if a long path wraps awkwardly. The older command prompt route is <code>certutil</code>:</p>
+<pre><code class="lang-bash">certutil -hashfile android-studio.zip SHA256</code></pre>
+<p>This prints a line saying which algorithm was used, then the hash as lowercase hex (some versions group it with spaces), then a "completed successfully" line. Both tools hash the whole file, so large archives take a few seconds.</p>
+
+<h2>macOS and Linux</h2>
+<pre><code class="lang-bash"># macOS
+shasum -a 256 android-studio.dmg
+
+# Linux
+sha256sum android-studio.tar.gz</code></pre>
+<p>Each prints the lowercase hash, then the filename. Both tools can also check a list. If you create a file called <code>checksums.txt</code> in the format <code>HASH  FILENAME</code> (two spaces between them), you can run:</p>
+<pre><code class="lang-bash">sha256sum -c checksums.txt        # Linux
+shasum -a 256 -c checksums.txt    # macOS</code></pre>
+<p>The output is <code>FILENAME: OK</code> on a match and <code>FILENAME: FAILED</code> on a mismatch, with a non-zero exit code. To check a single file without creating a list, pipe one in:</p>
+<pre><code class="lang-bash">echo "PASTE_HASH_HERE  android-studio.tar.gz" | sha256sum -c -</code></pre>
+
+<h2>Comparing hashes by eye</h2>
+<p>Hex is case-insensitive. <code>3A9F</code> and <code>3a9f</code> are the same number, which is why PowerShell shows uppercase and Linux shows lowercase for the same file. Do not treat a case difference as a mismatch. Do check the full length (64 hex characters for SHA-256) rather than the first and last few, since near-matches are easy to engineer in theory and easy to miss by eye. When you can, let a tool compare instead of your eyes, as in the scripts below.</p>
+
+<h2>A PowerShell function that fails loudly</h2>
+<pre><code class="lang-powershell">function Assert-Sha256 {
+    param(
+        [Parameter(Mandatory)][string]$Path,
+        [Parameter(Mandatory)][string]$Expected
+    )
+    $actual = (Get-FileHash -Algorithm SHA256 -Path $Path).Hash
+    if ($actual -ne $Expected.Trim()) {
+        throw "SHA-256 mismatch for $Path`nexpected: $Expected`nactual:   $actual"
+    }
+    Write-Host "OK: $Path"
+}
+
+Assert-Sha256 -Path .\android-studio.zip -Expected "PASTE_HASH_HERE"</code></pre>
+<p>PowerShell's <code>-ne</code> operator compares strings case-insensitively by default, which is exactly what we want for hex. The <code>throw</code> stops the script with a non-zero exit when run under <code>powershell -File</code>, so a CI step goes red.</p>
+
+<h2>A bash script that fails loudly</h2>
+<pre><code class="lang-bash">#!/usr/bin/env bash
+set -euo pipefail
+
+file="$1"
+expected="$(echo "$2" | tr 'A-F' 'a-f' | tr -d '[:space:]')"
+actual="$(sha256sum "$file" | cut -d' ' -f1)"
+
+if [ "$actual" != "$expected" ]; then
+  echo "SHA-256 MISMATCH for $file" &gt;&amp;2
+  echo "expected: $expected" &gt;&amp;2
+  echo "actual:   $actual" &gt;&amp;2
+  exit 1
+fi
+echo "OK: $file"</code></pre>
+<p>Save it as <code>verify.sh</code>, run <code>chmod +x verify.sh</code>, then call <code>./verify.sh file HASH</code>. It lowercases the expected value so the comparison is case-insensitive. On macOS, replace <code>sha256sum "$file"</code> with <code>shasum -a 256 "$file"</code>.</p>
+
+<h2>Using it in CI: download, verify, extract</h2>
+<p>Order matters. Never extract or execute before verifying. A minimal job step looks like this:</p>
+<pre><code class="lang-bash">set -euo pipefail
+curl -fsSL -o tools.zip "$TOOLS_URL"
+echo "$TOOLS_SHA256  tools.zip" | sha256sum -c -
+unzip -q tools.zip -d "$HOME/tools"</code></pre>
+<p>Keep the expected hash in your repository or pipeline variables, next to the URL, so that changing the version means changing both on purpose. With <code>set -e</code>, a failed check aborts before <code>unzip</code> runs. Pinning the hash also protects you from a file silently changing under the same URL. The <a href="/guides/ci-cd-headless-android-sdk">headless Android SDK CI guide</a> shows where this fits in a complete pipeline.</p>
+
+<h2>SHA-1 vs SHA-256: why both appear</h2>
+<p>You will see two algorithms on Android downloads. Android Studio and Android Emulator download pages list SHA-256 checksums. Google's SDK repository feed, which describes packages such as platform-tools, cmdline-tools, build-tools and the NDK, lists SHA-1 only. Use the algorithm that the publisher gave you; a SHA-256 value will never equal a SHA-1 value. SHA-1 is weaker against deliberate collisions, so for an integrity check against corruption it is perfectly fine, but it is another reason to download only from the official host.</p>
+<pre><code class="lang-powershell">Get-FileHash -Algorithm SHA1 .\platform-tools.zip</code></pre>
+<pre><code class="lang-bash">shasum -a 1 platform-tools.zip   # macOS
+sha1sum platform-tools.zip       # Linux
+certutil -hashfile platform-tools.zip SHA1   # Windows cmd</code></pre>
+<p>SHA-1 hashes are 40 hex characters long; SHA-256 hashes are 64. Counting the characters tells you instantly which one you are looking at.</p>
+
+<h2>If the checksum does not match</h2>
+<ol>
+<li><strong>Do not run or install the file.</strong> Delete it.</li>
+<li>Re-download. Interrupted or partial downloads are the most common cause. Compare the file size to the listed size first; a download that is a few kilobytes short or suspiciously tiny is probably an HTML error page.</li>
+<li>Try a different network (mobile hotspot, no proxy or VPN). Corporate proxies and captive portals sometimes rewrite or truncate responses.</li>
+<li>Confirm you copied the right hash for the right file and version and the right platform. Mixing up the Intel and Apple Silicon macOS builds is easy.</li>
+<li>If it fails repeatedly from the official host, report it to the publisher, and report problems with this site at <a href="https://github.com/inferjay/AndroidDevTools/issues">GitHub Issues</a>.</li>
+</ol>
+
+<h2>Size sanity checks</h2>
+<p>Before hashing a multi-gigabyte file, compare sizes. <code>ls -l</code> or <code>(Get-Item file).Length</code> gives bytes. A wrong size always means a wrong hash, and it is a faster signal. A zero-byte file, or one only a few kilobytes in size, almost always means the request was blocked or redirected.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Is a matching SHA-256 enough to trust a file?</h3><p>It proves the file matches what the publisher hashed, provided you got the hash from a trustworthy channel separate from the file. It does not prove the software is harmless. Download from the official source and keep normal security hygiene.</p></div>
+<div class="faq-item"><h3>Why is my hash uppercase and the published one lowercase?</h3><p>Hexadecimal is case-insensitive. PowerShell prints uppercase while <code>sha256sum</code> prints lowercase. If the characters are otherwise identical, the hashes match.</p></div>
+<div class="faq-item"><h3>Why does the NDK page show SHA-1, not SHA-256?</h3><p>Google's SDK repository XML records SHA-1 for packages such as the NDK, platform-tools and cmdline-tools. Compute SHA-1 with <code>Get-FileHash -Algorithm SHA1</code>, <code>shasum -a 1</code> or <code>sha1sum</code> and compare against that.</p></div>
+<div class="faq-item"><h3>My download is the right size but the hash differs. Why?</h3><p>Corruption can keep the size intact, and proxies can rewrite content. Re-download over another network. If it persists, do not use the file.</p></div>
+<div class="faq-item"><h3>Can I verify a hash without installing anything?</h3><p>Yes. <code>Get-FileHash</code> and <code>certutil</code> ship with Windows, <code>shasum</code> ships with macOS, and <code>sha256sum</code> is part of GNU coreutils on Linux.</p></div>

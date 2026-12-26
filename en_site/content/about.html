@@ -1,0 +1,38 @@
+<p>AndroidDevTools is an independent project for Android developers. It started as a curated list of tools and has grown into a documentation-style website with verified official downloads, checksums and practical guides. This page explains where the project came from, how the data on it is produced, and the rules we hold ourselves to.</p>
+
+<h2>Where the project comes from</h2>
+<p>The project began as a simple, hand-maintained list of Android development tools, kept for years on GitHub at <a href="https://github.com/inferjay/AndroidDevTools">github.com/inferjay/AndroidDevTools</a>. People used it as a bookmark page: where to get the SDK, the IDE, the emulator, the build tools. Over time the list turned into a site that tries to answer the questions that come right after the download: which version, which checksum, how to put it on PATH, why the build fails with this JDK.</p>
+<p>A Chinese-language edition continues at <a href="https://www.androiddevtools.cn/">androiddevtools.cn</a>. This English site is edited separately, and the two do not always carry the same pages.</p>
+
+<h2>How download data is sourced</h2>
+<p>We do not host or mirror any files. Every download link on this site goes directly to Google's own servers. The data behind those links comes from two official sources: Google's Android Studio release listing, which gives us the release channels, installers and SHA-256 checksums for the IDE, and the Android SDK repository XML feeds, which describe Platform-Tools, Command-line Tools, Build-Tools, the NDK and the emulator, including file names and checksums.</p>
+<p>A script reads those sources and generates the download tables, so the tables are not typed by hand and cannot quietly drift from the upstream data. Nothing is rewritten, repackaged or re-signed along the way. If an upstream file disappears or moves, the link follows the official listing instead of pointing to a copy of ours.</p>
+
+<h2>How checksums are shown</h2>
+<p>Next to each file we show the checksum the publisher lists, together with the algorithm. Android Studio and emulator downloads are listed with SHA-256; SDK repository packages such as Platform-Tools, Command-line Tools, Build-Tools and the NDK are listed with SHA-1 in the official feeds. We show what the publisher publishes and say which algorithm it is. Our <a href="/guides/verify-sha256-checksums">checksum verification guide</a> shows how to compare a hash on Windows, macOS and Linux.</p>
+
+<h2>Update cadence</h2>
+<p>The upstream sources are checked automatically every day. When something changes, the generated tables are updated and the changes are reviewed by a person before they go live, because a scripted pipeline can still misread a changed format. Each page shows the date it was last updated. Guides are reviewed when the tool they describe changes in a way that affects the instructions, not just when a version number increments.</p>
+
+<h2>Editorial standards</h2>
+<ul>
+<li><strong>Original writing.</strong> Guides are written from hands-on experience, not copied or lightly reworded from vendor documentation. Where the official documentation is the best source, we link to it.</li>
+<li><strong>Tested where possible.</strong> Commands are run before they are published. If we cannot verify something, we say so and point to the official release notes instead of guessing.</li>
+<li><strong>No invented numbers.</strong> We do not publish benchmarks or statistics we have not measured ourselves.</li>
+<li><strong>Official sources.</strong> We link to publishers' own sites. We do not link to cracked software, mirrors or repackaged installers.</li>
+<li><strong>Corrections are welcome.</strong> If something is wrong, outdated or unclear, we want to know.</li>
+</ul>
+
+<h2>Independence and non-affiliation</h2>
+<p>AndroidDevTools is not a Google project. The following disclaimer applies to the whole site:</p>
+<blockquote>AndroidDevTools is an independent developer resource and is not affiliated with, endorsed by, or sponsored by Google LLC. Android, Android Studio, and Google Play are trademarks of Google LLC. All downloads link directly to official upstream servers.</blockquote>
+<p>More detail on trademarks and use of the site is in our <a href="/terms">terms of use</a>.</p>
+
+<h2>Reporting errors</h2>
+<p>Found a broken link, a wrong checksum, an outdated instruction or a typo? Please open an issue at <a href="https://github.com/inferjay/AndroidDevTools/issues">github.com/inferjay/AndroidDevTools/issues</a>. Include the page address and, if you can, what you expected to see. We do not publish an email address; GitHub Issues is the channel for corrections, removal requests and general questions, and it keeps the discussion public so the next reader benefits too.</p>
+
+<h2>How the site is funded</h2>
+<p>Running the site costs time and some money. It is funded by advertising served through Google AdSense and by occasional sponsorships. Ads are separated from the content and are not part of any listing. Sponsorships are always labelled as sponsored, and sponsors never influence which tools or downloads we list, what we write about them, or the checksums we display. The details for companies are on the <a href="/sponsor">sponsor page</a>, and the data handling that comes with advertising is described in the <a href="/privacy">privacy policy</a>.</p>
+
+<h2>Where to start</h2>
+<p>If you are new here, the quickest entry points are the <a href="/android-studio">Android Studio downloads</a>, the <a href="/sdk-platform-tools">Platform-Tools page</a> for adb and fastboot, and our <a href="/tools/dev-and-design">list of dev and design tools</a>.</p>

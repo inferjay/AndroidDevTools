@@ -1,0 +1,64 @@
+<h2>The pieces of the Android SDK</h2>
+<p>"The Android SDK" is not one download. It is a folder that several separate packages populate, and the names are easy to confuse. Knowing which package does what saves a lot of guessing when a build says something is missing.</p>
+<ul>
+<li><strong>Command-line Tools</strong> are the package this page is mostly about. They give you <code>sdkmanager</code> (installs and updates every other package) and <code>avdmanager</code> (creates virtual devices), plus a few other utilities. Think of them as the package manager for the SDK.</li>
+<li><strong>Platform-Tools</strong> contains adb and fastboot, the tools that talk to devices. It has its own page: <a href="/sdk-platform-tools">SDK Platform-Tools</a>.</li>
+<li><strong>Build-Tools</strong> are the compilation helpers Gradle calls during a build, such as the resource packager, the dex tooling and the APK signer. They come in many versions side by side.</li>
+<li><strong>Platforms</strong> (<code>platforms;android-NN</code>) contain the <code>android.jar</code> and resources for each API level. This is what your <code>compileSdk</code> points at.</li>
+</ul>
+<p>Android Studio installs all of these for you. The command-line tools matter when you want the SDK without the IDE.</p>
+
+<h2>When you only need the command-line tools</h2>
+<p>There are three common situations. First, <strong>CI runners and build servers</strong>, where an IDE is dead weight and you want a scripted, repeatable install. Second, <strong>minimal or remote setups</strong>, such as a container image, a headless Linux box or a development VM. Third, <strong>pinning exact versions</strong>, where you want to install only the platform and Build-Tools versions your project needs rather than everything a wizard suggests. If you already use Android Studio on your own machine, you probably do not need to download anything here; the IDE's SDK Manager does the same thing.</p>
+<p>The version listed on this page is <strong>24.0</strong>, with separate downloads for Windows, macOS (Apple Silicon and Intel) and Linux. The file sizes and SHA-1 values in the tables come from Google's SDK repository feed. Compare them with the hash you compute locally; the <a href="/guides/verify-sha256-checksums">checksum guide</a> shows the commands, and you use <code>sha1sum</code> or the equivalent here instead of SHA-256.</p>
+<p>The Build-Tools releases in the second table are the stable ones that are recent at the time of writing. You normally do not need to download them manually; <code>sdkmanager</code> will fetch the version your build wants. The zips are there for offline use and for pinning.</p>
+
+{{DOWNLOADS}}
+
+<h2>Directory layout: why the folder is called latest</h2>
+<p>This is where most first attempts go wrong. The zip contains a top-level folder named <code>cmdline-tools</code>. If you extract it straight into your SDK root and run it, <code>sdkmanager</code> complains that it could not determine the SDK root. The tools expect to live at:</p>
+<pre><code class="lang-bash">$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager</code></pre>
+<p>The reason is that the SDK supports multiple command-line tool versions living next to each other, each in a directory named for its version. The name <code>latest</code> is the conventional slot for the newest one. So extract the zip, then rename the inner folder:</p>
+<pre><code class="lang-bash">mkdir -p "$HOME/Android/Sdk/cmdline-tools"
+unzip commandlinetools-linux-*_latest.zip -d "$HOME/Android/Sdk/cmdline-tools"
+mv "$HOME/Android/Sdk/cmdline-tools/cmdline-tools" "$HOME/Android/Sdk/cmdline-tools/latest"</code></pre>
+<p>The first line creates the parent folder, the second extracts into it (which creates a nested <code>cmdline-tools</code> folder), and the third renames that nested folder to <code>latest</code>. Adjust the file name to the one you downloaded. On Windows, use Explorer or <code>Rename-Item</code> in PowerShell for the same step.</p>
+
+<h2>Set ANDROID_HOME</h2>
+<p>Gradle and the tools look for the SDK through <code>ANDROID_HOME</code> (the older <code>ANDROID_SDK_ROOT</code> still shows up in some tooling, but <code>ANDROID_HOME</code> is the one to set). Put the variable and the tools on your PATH:</p>
+<pre><code class="lang-bash"># macOS / Linux, in ~/.zshrc or ~/.bashrc
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"</code></pre>
+<p>On macOS the Studio default is <code>$HOME/Library/Android/sdk</code>. On Windows, add a user environment variable named <code>ANDROID_HOME</code> (for example <code>C:\Android\Sdk</code>) through the Environment Variables dialog, then add <code>%ANDROID_HOME%\cmdline-tools\latest\bin</code> to the user Path. Open a new terminal afterwards.</p>
+
+<h2>A JDK is required</h2>
+<p>sdkmanager is a Java program, so it needs a JDK. A supported modern JDK such as 17 or newer is the safe choice, and Google's release notes for the command-line tools state the minimum for each version, so check them if the tool refuses to start with a Java version error. Run <code>java -version</code> to see which JDK the terminal uses. Choosing and configuring JDKs for Gradle itself is covered in <a href="/gradle-jdk">Gradle and JDK</a>.</p>
+
+<h2>Everyday sdkmanager commands</h2>
+<pre><code class="lang-bash">sdkmanager --list</code></pre>
+<p>Prints installed packages and the available ones, including their IDs. Pipe through <code>grep</code> to find one. Now install what a typical app needs:</p>
+<pre><code class="lang-bash">sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.1"
+sdkmanager "emulator" "system-images;android-35;google_apis;x86_64"</code></pre>
+<p>The first line installs adb and fastboot, an API 35 platform and a specific Build-Tools release (35.0.1 is one of the stable versions listed above). The second adds the emulator package and a system image. Use an <code>arm64-v8a</code> image on Apple Silicon. Run <code>sdkmanager --list</code> to see the exact IDs your version offers, because available API levels and image variants change over time.</p>
+<p>Accept licences once per SDK folder, otherwise installs and builds stop with a licence error:</p>
+<pre><code class="lang-bash">sdkmanager --licenses</code></pre>
+<p>The tool shows each licence and asks you to type <code>y</code>. To refresh everything already installed:</p>
+<pre><code class="lang-bash">sdkmanager --update</code></pre>
+
+<h2>Behind a proxy</h2>
+<p>If the machine reaches the internet only through a proxy, pass the proxy details on the command line:</p>
+<pre><code class="lang-bash">sdkmanager --proxy=http --proxy_host=proxy.example.com --proxy_port=8080 --list</code></pre>
+<p>Replace the host and port with your own. The <code>--proxy</code> value is the type, <code>http</code> or <code>socks</code>.</p>
+
+<h2>Which Build-Tools version?</h2>
+<p>Do not pin a Build-Tools version just because you can. The Android Gradle Plugin has a default <code>buildToolsVersion</code> for each release, and it downloads that version automatically if the licences are accepted. Leaving <code>buildToolsVersion</code> unset in your module is usually correct. Set it explicitly only when you need a specific tool fix, or when CI must be fully reproducible. Make sure the version relates sensibly to your <code>compileSdk</code>: Build-Tools older than the platform you compile against can work, but a newer one is the safer direction. When in doubt, use what the plugin picks, and see the <a href="/guides/agp-gradle-jdk-compatibility">AGP compatibility guide</a> for the rest of the version rules.</p>
+
+<h2>Using it in CI</h2>
+<p>A reliable pipeline downloads the zip, verifies the hash, lays out the folder as above, runs <code>yes | sdkmanager --licenses</code> and installs a fixed list of packages. Cache the SDK folder between runs. The full recipe, including Docker, is in <a href="/guides/ci-cd-headless-android-sdk">headless Android SDK for CI/CD</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Why does sdkmanager say it cannot find the SDK root?</h3><p>The zip must be extracted so the tools sit in <code>cmdline-tools/latest</code> under your SDK folder. Rename the extracted <code>cmdline-tools</code> folder to <code>latest</code> and run it again.</p></div>
+<div class="faq-item"><h3>What is the difference between Platform-Tools and Build-Tools?</h3><p>Platform-Tools holds adb and fastboot for working with devices. Build-Tools holds the helpers Gradle uses to compile and package an app. They are versioned separately.</p></div>
+<div class="faq-item"><h3>Which JDK does sdkmanager need?</h3><p>A modern JDK, with 17 or newer being the safe choice. Check the release notes for the command-line tools version you use for the exact minimum.</p></div>
+<div class="faq-item"><h3>Do I need to download Build-Tools manually?</h3><p>Usually not. Gradle and sdkmanager fetch the version your project uses. Manual downloads are for offline machines and exact pinning.</p></div>
+<div class="faq-item"><h3>Where do the checksums come from?</h3><p>The SHA-1 values listed with each file come from Google's SDK repository feed, not from this site.</p></div>

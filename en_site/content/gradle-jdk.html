@@ -1,0 +1,88 @@
+<h2>Use the wrapper, not a global install</h2>
+<p>Every Android Studio project is created with a Gradle <strong>wrapper</strong>: the scripts <code>gradlew</code> and <code>gradlew.bat</code> in the project root, plus <code>gradle/wrapper/gradle-wrapper.jar</code> and <code>gradle/wrapper/gradle-wrapper.properties</code>. When you run <code>./gradlew assembleDebug</code>, the script reads the properties file, downloads the exact Gradle version the project asks for (once, into <code>~/.gradle/wrapper/dists</code>), and runs it. Nobody has to install Gradle by hand, and the whole team plus CI uses the same version because it is committed with the code.</p>
+<p>The line that decides the version is <code>distributionUrl</code>:</p>
+<pre><code class="lang-properties">distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.x-bin.zip
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists</code></pre>
+<p>The <code>8.x</code> here stands for whatever version your project uses. Note the escaped colon (<code>https\:</code>), which is correct in a properties file. The wrapper is the right default because it removes "works on my machine" from the build tool itself. This page covers where the official downloads live, which JDK to choose, how to point your tools at it, and how to upgrade safely.</p>
+
+<h2>Where the official Gradle downloads live</h2>
+<p>Gradle is published by Gradle Inc. Releases and release notes are at <a href="https://gradle.org/releases/">gradle.org/releases</a>, and the distribution archives are served from <code>services.gradle.org/distributions</code>, which is the host the wrapper itself uses. Prefer those official sources. Gradle archives that are re-hosted elsewhere give you no benefit and no assurance that they were not modified.</p>
+<p>Each release comes in two flavors. The <code>bin</code> distribution contains only the runtime and is what builds need. The <code>all</code> distribution adds documentation and sources. Choose <code>bin</code> unless you have a specific reason for the other.</p>
+
+<h2>When a global Gradle install is useful</h2>
+<p>Rarely. Cases where it makes sense: you are creating a brand-new build from scratch with <code>gradle init</code> before a wrapper exists; you maintain scripts that run Gradle outside any project directory; or you want to generate a wrapper for a project that lacks one. For all of these a one-time install is fine, but the project you generate should immediately contain a wrapper, and from then on you should call <code>./gradlew</code>. If you install Gradle through a package manager, note that package repositories can lag the official releases noticeably, and a stale global Gradle is a frequent source of version confusion. Running <code>gradle</code> in an existing Android project instead of <code>./gradlew</code> is a mistake that bypasses the version the project pinned.</p>
+
+<h2>Choosing a JDK</h2>
+<p>Gradle needs a JDK (not just a JRE) to run, and Android builds need one that suits your Android Gradle Plugin line. The compatibility details change with each release, so read the <a href="/guides/agp-gradle-jdk-compatibility">AGP, Gradle and JDK compatibility guide</a> and the official AGP release notes before picking. Current AGP lines need JDK 17 or newer to run, which is the baseline most teams standardize on. Your realistic options:</p>
+<ul>
+<li><strong>JetBrains Runtime (bundled with Android Studio).</strong> Studio ships its own JDK build, and new projects use it for Gradle by default. If you only build from the IDE, you do not need to install anything else. It is not a separate download you manage; it updates with Studio. Get Studio from the <a href="/android-studio">Android Studio download page</a>.</li>
+<li><strong>Eclipse Temurin.</strong> A widely used, free OpenJDK build from the Eclipse Adoptium project, available for Windows, macOS and Linux at <a href="https://adoptium.net">adoptium.net</a>. A good choice for the command line and for CI because it is predictable and well documented.</li>
+<li><strong>Other OpenJDK distributions.</strong> Builds from vendors such as Amazon, Microsoft, Azul and your Linux distribution's own packages generally work. Pick one, use it consistently across machines, and prefer long-term support releases.</li>
+</ul>
+<p>Whatever you choose, use the same major version in the IDE, in the shell and on CI. Mismatches between those three places account for most "it builds here but not there" reports.</p>
+
+<h2>Installing and verifying a JDK</h2>
+<h3>Windows</h3>
+<p>Download the MSI installer from <a href="https://adoptium.net">adoptium.net</a>. During installation, enable the options that set <code>JAVA_HOME</code> and add Java to <code>PATH</code>. Open a new terminal, because existing terminals do not see environment changes, and run:</p>
+<pre><code class="lang-powershell">java -version
+echo $env:JAVA_HOME</code></pre>
+<h3>macOS</h3>
+<p>Use the official installer package, or Homebrew if you already use it. macOS can hold several JDKs side by side, and <code>/usr/libexec/java_home</code> is the tool that finds them:</p>
+<pre><code class="lang-bash">/usr/libexec/java_home -V
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+java -version</code></pre>
+<p>The first command lists every installed JDK with its version and path. The second selects the newest installed 17.x for the current shell.</p>
+<h3>Linux</h3>
+<p>Install from your package manager or unpack an archive from Adoptium. On Debian and Ubuntu, several JDKs can coexist and <code>update-alternatives</code> picks the default:</p>
+<pre><code class="lang-bash">sudo update-alternatives --config java
+java -version
+readlink -f "$(which java)"</code></pre>
+<p>The last line shows the real path, from which you can derive <code>JAVA_HOME</code> by removing <code>/bin/java</code>.</p>
+<p>In all cases a correct install prints a version string containing the major version you wanted. If it prints a different version than expected, another JDK is earlier on your <code>PATH</code>.</p>
+
+<h2>Setting JAVA_HOME persistently</h2>
+<p><code>JAVA_HOME</code> should point at the JDK directory, the one that contains <code>bin</code> and <code>lib</code>, not at the <code>bin</code> folder.</p>
+<pre><code class="lang-bash"># macOS or Linux, in ~/.zshrc or ~/.bashrc
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)          # macOS
+# export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64      # Linux example path
+export PATH="$JAVA_HOME/bin:$PATH"</code></pre>
+<pre><code class="lang-powershell"># Windows, persists for your user account
+[Environment]::SetEnvironmentVariable("JAVA_HOME", "C:\Program Files\Eclipse Adoptium\jdk-17", "User")</code></pre>
+<p>The Windows path above is an example; use the folder the installer actually created. Open a new terminal afterwards. If you ever see Gradle using an old Java you thought you had removed, a stale <code>JAVA_HOME</code> in your profile files or in the Windows environment dialog is the usual cause.</p>
+
+<h2>Pointing Gradle at a JDK per project or per machine</h2>
+<p>Besides <code>JAVA_HOME</code>, Gradle honors the <code>org.gradle.java.home</code> property:</p>
+<pre><code class="lang-properties">org.gradle.java.home=/path/to/jdk-17</code></pre>
+<p>Put it in <code>~/.gradle/gradle.properties</code> for a per-machine setting, which keeps absolute paths out of your repository. Putting it in the project's <code>gradle.properties</code> breaks the build for every teammate whose JDK lives elsewhere. A related but different feature is the Java toolchain, which controls which JDK <em>compiles</em> your code; it is covered in the compatibility guide linked above.</p>
+
+<h2>Android Studio's Gradle JDK setting</h2>
+<p>By default new projects use the bundled JDK, not <code>JAVA_HOME</code>. Open <strong>Settings (Preferences on macOS) &gt; Build, Execution, Deployment &gt; Build Tools &gt; Gradle</strong> and look at <strong>Gradle JDK</strong>. The dropdown includes the bundled JetBrains Runtime and other JDKs Studio found, and it lets you add one from a folder. The value is saved per project in <code>.idea/gradle.xml</code>. After changing it, use <strong>Sync Project with Gradle Files</strong>. If a teammate's Studio shows a different Gradle JDK than yours, compare that file. For running several Studio installations side by side, see <a href="/guides/multiple-android-studio-versions">running multiple Android Studio versions</a>.</p>
+
+<h2>Upgrading the wrapper safely</h2>
+<p>Do not edit <code>distributionUrl</code> by hand. Use the wrapper task, which updates the properties file and the wrapper scripts and jar consistently:</p>
+<pre><code class="lang-bash">./gradlew wrapper --gradle-version &lt;x&gt; --distribution-type bin
+./gradlew --version</code></pre>
+<p>Replace <code>&lt;x&gt;</code> with a version that your AGP supports; the AGP release notes list the supported Gradle range. Running the task a second time ensures the scripts come from the new version. After <code>./gradlew --version</code> shows the new number, run a normal build, then commit all four wrapper files together: <code>gradlew</code>, <code>gradlew.bat</code>, <code>gradle/wrapper/gradle-wrapper.jar</code> and <code>gradle/wrapper/gradle-wrapper.properties</code>. Committing only some of them leaves the repository in a state that behaves differently depending on which files a teammate has.</p>
+<p>Upgrade Gradle in a branch, on its own, before changing AGP or Kotlin. A small diff that contains only the wrapper change is easy to review and easy to revert.</p>
+
+<h2>Pinning the download with a checksum</h2>
+<p>You can make the wrapper verify what it downloads by adding <code>distributionSha256Sum</code> to the properties file:</p>
+<pre><code class="lang-properties">distributionSha256Sum=&lt;sha256 of the distribution zip&gt;</code></pre>
+<p>Gradle publishes checksums for each release on its releases page. The value must match the exact distribution type and version in <code>distributionUrl</code> (a <code>bin</code> checksum does not match an <code>all</code> zip). The wrapper task can also write it for you with the <code>--gradle-distribution-sha256-sum</code> option. With the checksum in place, a corrupted or tampered download fails loudly instead of running. If you are not sure how to compute or compare a SHA-256 value, see <a href="/guides/verify-sha256-checksums">how to verify SHA-256 checksums</a>.</p>
+
+<h2>Quick diagnosis</h2>
+<pre><code class="lang-bash">./gradlew --version      # Gradle version and the JVM Gradle actually uses
+java -version            # the first java on your PATH
+echo $JAVA_HOME          # what the wrapper script prefers</code></pre>
+<p>If <code>./gradlew --version</code> and Studio disagree about the JVM, fix the Studio Gradle JDK setting. If the terminal and CI disagree, pin the JDK in the CI workflow. Once builds work, the <a href="/guides/gradle-build-optimization">Gradle build optimization guide</a> explains how to make them faster, and the <a href="/guides/agp-gradle-jdk-compatibility">compatibility guide</a> explains how to upgrade AGP, Gradle and the JDK in the right order.</p>
+
+<h2>FAQ</h2>
+<div class="faq-item"><h3>Do I need to install Gradle to build an Android project?</h3><p>No. The project's wrapper downloads the right version automatically the first time you run <code>./gradlew</code>. A global install is only needed to create a new build or to add a wrapper to a project that has none.</p></div>
+<div class="faq-item"><h3>Which JDK should I install for Android development?</h3><p>If you build only from Android Studio, the bundled JetBrains Runtime is enough. For the command line and CI, install a distribution such as Eclipse Temurin at the major version your AGP requires, which is currently 17 or newer for modern AGP lines. Confirm in the official release notes.</p></div>
+<div class="faq-item"><h3>Why does Gradle use a different Java than <code>java -version</code> shows?</h3><p>Gradle prefers <code>JAVA_HOME</code> and may be configured with <code>org.gradle.java.home</code>, and Android Studio uses its own Gradle JDK setting. Run <code>./gradlew --version</code> to see the JVM Gradle really uses.</p></div>
+<div class="faq-item"><h3>Is it safe to commit gradle-wrapper.jar?</h3><p>Yes, committing it is the standard practice and it is what makes the wrapper work without extra setup. You can verify the jar against the official published checksums if you want extra assurance.</p></div>
+<div class="faq-item"><h3>What does distributionSha256Sum protect against?</h3><p>It makes the wrapper refuse a Gradle zip whose SHA-256 hash differs from the one you recorded, which guards against corrupted or modified downloads.</p></div>
+<div class="faq-item"><h3>Should I put org.gradle.java.home in the project gradle.properties?</h3><p>Generally no. Absolute JDK paths differ between machines, so keep it in <code>~/.gradle/gradle.properties</code> or rely on <code>JAVA_HOME</code> and the IDE setting.</p></div>
