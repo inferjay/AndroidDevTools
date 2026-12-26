@@ -2,6 +2,12 @@ name: Update Android downloads
 
 on:
   workflow_dispatch:
+    inputs:
+      force_en_sync:
+        description: "Force rebuild and sync of the English site (gh-pages-en)"
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Best-effort checks at 08:20, 10:20 and 12:20 Asia/Shanghai (UTC+8).
     # Keep 00:20 UTC; add two narrow catch-up opportunities after persistent
@@ -152,6 +158,98 @@ jobs:
           --pr-number "$PR_NUMBER"
           --head-sha "$HEAD_SHA"
           --base-sha "$BASE_SHA"
+
+      - name: Check out English site (gh-pages-en)
+        if: >-
+          github.ref == 'refs/heads/master' && (
+            (steps.merge_pr.outcome == 'success' && steps.download_pr.outputs.changed_files != '') ||
+            (github.event_name == 'workflow_dispatch' && inputs.force_en_sync == true)
+          )
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: gh-pages-en
+          path: site-en
+          fetch-depth: 1
+
+      - name: Rebuild, validate and push the English site
+        id: sync_en
+        if: >-
+          github.ref == 'refs/heads/master' && (
+            (steps.merge_pr.outcome == 'success' && steps.download_pr.outputs.changed_files != '') ||
+            (github.event_name == 'workflow_dispatch' && inputs.force_en_sync == true)
+          )
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 automation/scripts/build_en_site.py --site-dir site --out site-en
+          python3 - <<'PY'
+          from pathlib import Path
+
+          out = Path("site-en")
+          htmls = list(out.rglob("*.html"))
+          assert len(htmls) >= 20, f"only {len(htmls)} html files"
+          for name in ["index.html", "android-studio.html", "android-emulator.html", "sdk-platform-tools.html",
+                       "android-sdk.html", "ndk.html", "ads.txt", "robots.txt", "sitemap.xml", "_headers"]:
+              assert (out / name).is_file(), f"missing {name}"
+          assert "pub-5517858206486320" in (out / "ads.txt").read_text()
+          index = (out / "index.html").read_text()
+          assert "ca-pub-5517858206486320" in index and "G-1HK2EG3JJR" in index
+          assert "adsterra" not in index.lower() and "bauval.org" not in index.lower()
+          studio = (out / "android-studio.html").read_text()
+          assert "<!-- android-downloads:auto:studio:start -->" in studio and "edgedl.me.gvt1.com" in studio
+          emulator = (out / "android-emulator.html").read_text()
+          assert "<!-- android-downloads:auto:emulator:start -->" in emulator and "redirector.gvt1.com" in emulator
+          print("English site sanity checks passed")
+          PY
+          cd site-en
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No English site changes detected."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "androiddevtools-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: sync English Android downloads"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin HEAD:gh-pages-en
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Notify IndexNow of updated English pages
+        if: github.ref == 'refs/heads/master' && steps.sync_en.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          CHANGED_FILES: ${{ steps.download_pr.outputs.changed_files }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          meta = json.loads(Path("automation/en_site/pages.json").read_text(encoding="utf-8"))
+          key = meta["site"]["indexnow_key"]
+          assert Path("site-en", f"{key}.txt").is_file(), "IndexNow key file missing"
+          host = "androiddevtools.com"
+          url_map = {
+              "index.html": f"https://{host}/",
+              "android-studio.html": f"https://{host}/android-studio",
+              "android-emulator.html": f"https://{host}/android-emulator",
+          }
+          changed = [f.strip() for f in os.environ.get("CHANGED_FILES", "").split(",") if f.strip()]
+          url_list = [url_map[f] for f in changed if f in url_map] or list(url_map.values())
+          payload = {"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": url_list}
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print(f"IndexNow HTTP {resp.status}: {url_list}")
+          PY
 
       - name: Notify IndexNow of updated pages
         if: github.ref == 'refs/heads/master' && steps.merge_pr.outcome == 'success' && steps.download_pr.outputs.changed_files != ''

@@ -166,6 +166,17 @@ class EnSiteTest(unittest.TestCase):
         after = {p.name: p.read_bytes() for p in self.out.glob("*.html")}
         self.assertEqual(before, after)
 
+    def test_workflow_includes_en_sync(self):
+        wf = (ROOT / ".github" / "workflows" / "update-android-downloads.yml").read_text(encoding="utf-8")
+        for needle in ("force_en_sync", "ref: gh-pages-en", "build_en_site.py", "HEAD:gh-pages-en",
+                       "api.indexnow.org", "androiddevtools.com", "steps.sync_en.outputs.pushed"):
+            self.assertIn(needle, wf)
+        # every step line must be indented consistently (cheap structural sanity without a YAML parser)
+        steps = [l for l in wf.splitlines() if l.startswith("      - name:")]
+        self.assertGreaterEqual(len(steps), 10)
+        self.assertEqual(len(steps), len(set(steps)))
+        self.assertNotIn("\t", wf)
+
 
 if __name__ == "__main__":
     unittest.main()
