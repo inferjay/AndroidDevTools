@@ -596,6 +596,9 @@ HEADERS = """/*
 
 /favicon.*
   Cache-Control: public, max-age=604800
+
+https://androiddevtools-com.pages.dev/*
+  X-Robots-Tag: noindex
 """
 
 
