@@ -1,0 +1,33 @@
+# AndroidDevTools
+
+> Independent English reference for official Android developer tool downloads (Android Studio, SDK Platform-Tools, Command-line Tools, Emulator, NDK) with checksums, plus original guides on Gradle, JDK, ADB, CI and debugging. All download links point to Google's official servers. Not affiliated with Google LLC.
+
+## Downloads
+- [Android Studio download archive](https://androiddevtools.com/android-studio): Official Android Studio installers for Windows, macOS (Apple Silicon and Intel), Linux and ChromeOS, with file sizes and SHA-256 checksums, plus install and verification guidance.
+- [SDK Platform-Tools (ADB & Fastboot)](https://androiddevtools.com/sdk-platform-tools): Official SDK Platform-Tools r37.0.4 direct download links for Windows, macOS and Linux with checksums, plus PATH setup for adb and fastboot on every OS.
+- [Android SDK: Command-line Tools & Build-Tools](https://androiddevtools.com/android-sdk): Official Android SDK Command-line Tools 24.0 and recent stable Build-Tools direct downloads with checksums, plus sdkmanager setup, ANDROID_HOME and licence acceptance.
+- [Android Emulator downloads](https://androiddevtools.com/android-emulator): Official standalone Android Emulator builds for Windows, macOS (Apple Silicon and Intel) and Linux with checksums, manual update steps and useful command-line flags.
+- [Android NDK downloads](https://androiddevtools.com/ndk): Official Android NDK stable releases (r30, r29, r28c, r27d, r26d, r25c) for Windows, macOS and Linux with SHA-1 checksums, ndkVersion pinning and CMake notes.
+- [Gradle and JDK for Android builds](https://androiddevtools.com/gradle-jdk): Where to get Gradle and a JDK for Android builds, how the Gradle wrapper works, how to upgrade it safely, and how to point Android Studio and the command line at the right JDK.
+
+## Guides
+- [AGP, Gradle and JDK compatibility](https://androiddevtools.com/guides/agp-gradle-jdk-compatibility): How the Android Gradle Plugin, Gradle and JDK versions fit together, how to read compatibility errors, how to upgrade in the right order, and how to use Java toolchains.
+- [ADB and Fastboot cheat sheet](https://androiddevtools.com/guides/adb-fastboot-cheat-sheet): A task-oriented ADB and Fastboot reference: connect over USB or Wi-Fi, install and inspect apps, read logcat, move files, capture the screen and fix unauthorized or offline devices.
+- [Headless Android SDK for CI/CD](https://androiddevtools.com/guides/ci-cd-headless-android-sdk): Set up the Android SDK without Android Studio on CI: command-line tools layout, sdkmanager automation, GitHub Actions caching, Docker images, KVM for emulator tests and common failures.
+- [Android Emulator performance tuning](https://androiddevtools.com/guides/android-emulator-performance): Diagnose and speed up the Android Emulator: hardware acceleration on Windows, Linux and macOS, system image choice, GPU modes, snapshots, RAM and storage settings.
+- [Verify SHA-256 checksums of your downloads](https://androiddevtools.com/guides/verify-sha256-checksums): Why and how to verify a download checksum on Windows PowerShell, Command Prompt, macOS and Linux, how to script the check in CI and what to do when the hash does not match.
+- [Running multiple Android Studio versions](https://androiddevtools.com/guides/multiple-android-studio-versions): Keep Stable and Canary builds of Android Studio on one machine: archive installs, separate config and system paths, studio.vmoptions memory tuning and shared Gradle caveats.
+- [Gradle build speed and memory optimization](https://androiddevtools.com/guides/gradle-build-optimization): Practical Gradle tuning for Android: gradle.properties settings, build and configuration cache, KSP vs KAPT, fixing OutOfMemory and daemon errors, and profiling with build scans.
+- [NDK, ABI splits and smaller native libraries](https://androiddevtools.com/guides/ndk-abi-splits): Reduce native library size and stay compatible: abiFilters versus App Bundle ABI splits, 16 KB page size alignment, stripping symbols, STL choice and inspecting .so files.
+
+## Tools
+- [Dev and design tools worth your time](https://androiddevtools.com/tools/dev-and-design): A curated, opinionated list of tools for Android developers: network and API debugging, database inspection, APK size analysis of your own builds, linting, testing and UI design.
+
+## About
+- [About AndroidDevTools](https://androiddevtools.com/about): Who runs AndroidDevTools, how download data is gathered from official Google sources, our editorial standards and our independence from Google LLC.
+- [Privacy Policy](https://androiddevtools.com/privacy): How AndroidDevTools handles data: Google AdSense advertising and cookies, Google Analytics, Cloudflare logs, your choices and rights under GDPR and CCPA.
+- [Terms of Use and Disclaimer](https://androiddevtools.com/terms): Terms of use for AndroidDevTools, trademark notices for Android and Google products, no-warranty disclaimer, external link policy and how to report a problem.
+- [Sponsor AndroidDevTools](https://androiddevtools.com/sponsor): Sponsorship options on AndroidDevTools for developer tools, CI/CD, crash reporting, device cloud and IDE plugin companies, with audience details and how to get in touch.
+
+## Chinese edition
+- [AndroidDevTools 中文站](https://www.androiddevtools.cn/)
