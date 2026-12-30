@@ -6,6 +6,7 @@ these tests need no network and no checkout of the published site.
 from __future__ import annotations
 
 import json
+import copy
 import re
 import subprocess
 import sys
@@ -15,6 +16,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_en_site as builder  # noqa: E402
 FIXTURES = ROOT / "tests" / "fixtures" / "en_site"
 META = json.loads((ROOT / "en_site" / "pages.json").read_text(encoding="utf-8"))
 PAGES = META["pages"]
@@ -160,11 +163,48 @@ class EnSiteTest(unittest.TestCase):
             self.assertNotIn("bootstrap", doc.lower())
 
     def test_rebuild_is_idempotent(self):
-        before = {p.name: p.read_bytes() for p in self.out.glob("*.html")}
+        def snapshot():
+            return {p.relative_to(self.out): p.read_bytes() for p in self.out.rglob("*") if p.is_file()}
+        before = snapshot()
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build_en_site.py"), "--site-dir", str(FIXTURES),
-                        "--out", str(self.out), "--date", "2026-12-26"], check=True, capture_output=True)
-        after = {p.name: p.read_bytes() for p in self.out.glob("*.html")}
-        self.assertEqual(before, after)
+                        "--out", str(self.out), "--date", "2026-12-27"], check=True, capture_output=True)
+        self.assertEqual(before, snapshot(), "a new build date alone must not rewrite pages or sitemap")
+
+    def test_homepage_matches_latest_stable_and_preview_from_archive(self):
+        data = builder.load_data(FIXTURES)
+        page = next(p for p in PAGES if p["kind"] == "home")
+        for product, key in (("Studio", "studio"), ("Emulator", "emulator")):
+            stable = next(r for r in data[key] if builder.channel(r["id"]) == "Stable")
+            preview = copy.deepcopy(next(r for r in data[key] if builder.channel(r["id"]) != "Stable"))
+            older = copy.deepcopy(preview)
+            preview["id"], older["id"] = key + "-99-canary-2", key + "-99-canary-1"
+            preview["title"], older["title"] = f"Android {product} 99.0 Canary 2", f"Android {product} 99.0 Canary 1"
+            data[key] = [preview, older, stable, *[r for r in data[key] if r is not stable]]
+            labels = builder.home_release_labels(data[key], product)
+            self.assertEqual(2, len(labels))
+            self.assertTrue(labels[0].startswith("Stable:"))
+            self.assertIn("99.0 Canary 2", labels[1])
+            self.assertNotIn("Canary 1", " ".join(labels))
+            self.assertEqual((labels[1],), builder.home_release_labels([preview], product))
+            self.assertEqual((labels[0],), builder.home_release_labels([stable], product))
+            self.assertEqual((), builder.home_release_labels([], product))
+            doc = builder.render_home(SITE, page, data, "fixed", SITE["ga4_id"])
+            href = "/android-" + key
+            card = re.search(r'<a class="card" href="' + href + r'">(.*?)</a>', doc, re.S).group(1)
+            self.assertIn(builder.esc(labels[0]), card)
+            self.assertIn(builder.esc(labels[1]), card)
+            self.assertNotIn("Canary 1", card)
+            details = builder.render_release_block(data[key], key, 2)
+            self.assertIn(builder.esc(preview["title"]), details)
+            self.assertIn(builder.esc(stable["title"].removesuffix(" Stable")), details)
+
+    def test_release_badge_does_not_repeat_terminal_channel(self):
+        data = builder.load_data(FIXTURES)
+        emulator = copy.deepcopy(data["emulator"][0])
+        emulator["id"], emulator["title"] = "emulator-99-0-canary", "Android Emulator (99.0) Canary"
+        rendered = builder.render_release(emulator, False)
+        self.assertIn('Android Emulator (99.0)<span class="badge can">Canary</span>', rendered)
+        self.assertNotIn('Canary<span', rendered)
 
     def test_workflow_includes_en_sync(self):
         wf = (ROOT / ".github" / "workflows" / "update-android-downloads.yml").read_text(encoding="utf-8")
@@ -176,6 +216,22 @@ class EnSiteTest(unittest.TestCase):
         self.assertGreaterEqual(len(steps), 10)
         self.assertEqual(len(steps), len(set(steps)))
         self.assertNotIn("\t", wf)
+        update, sync = wf.split("  sync_english:", 1)
+        self.assertIn("inputs.force_en_sync != true", update)
+        self.assertIn("pull_request_target:\n    types: [closed]\n    branches: [gh-pages]", update)
+        self.assertIn("github.event.pull_request.merged == true", sync)
+        self.assertIn("github.base_ref == 'gh-pages'", sync)
+        self.assertNotIn("github.event.pull_request.head", sync)
+        self.assertIn("permissions:\n      contents: write", sync)
+        self.assertIn("needs: update", sync)
+        self.assertIn("!cancelled()", sync)
+        self.assertNotIn("steps.merge_pr", sync)
+        self.assertNotIn("steps.download_pr", sync)
+        self.assertIn("ref: gh-pages\n          path: published", sync)
+        self.assertIn("--site-dir published", sync)
+        self.assertIn("git -C published ls-remote origin refs/heads/gh-pages", sync)
+        self.assertIn("steps.sync_en.outputs.changed_files", sync)
+        self.assertIn("No indexable English pages changed; skipping IndexNow.", sync)
 
 
 if __name__ == "__main__":

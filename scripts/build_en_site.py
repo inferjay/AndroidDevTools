@@ -20,6 +20,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from update_android_downloads import select_stable_and_preview
+
 ROOT = Path(__file__).resolve().parents[1]
 EN_DIR = ROOT / "en_site"
 
@@ -221,7 +223,8 @@ def render_release(rel: dict, opened: bool) -> str:
         if len(sections) > 1:
             inner.append(f"<h4>{esc(name)}</h4>")
         inner.append(render_table(rows, "SHA-256"))
-    return (f'<details class="release"{" open" if opened else ""}><summary>{esc(rel["title"])}{badge(ch)}'
+    title = re.sub(rf"\s+{re.escape(ch)}$", "", rel["title"], flags=re.I)
+    return (f'<details class="release"{" open" if opened else ""}><summary>{esc(title)}{badge(ch)}'
             f'<span class="date">{esc(rel["date"])}</span></summary><div class="inner">{"".join(inner)}</div></details>')
 
 
@@ -418,7 +421,7 @@ def breadcrumb_ld(site: dict, page: dict) -> str:
     return jsonld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
 
 
-def render_content_page(site: dict, page: dict, data: dict, css_v: str, ga4: str, today: str) -> str:
+def render_content_page(site: dict, page: dict, data: dict, css_v: str, ga4: str) -> str:
     frag_path = EN_DIR / "content" / f"{page['key']}.html"
     if not frag_path.exists():
         raise SystemExit(f"missing content fragment: {frag_path}")
@@ -455,7 +458,7 @@ def render_content_page(site: dict, page: dict, data: dict, css_v: str, ga4: str
         crumb = f'<div class="crumb"><a href="/">Home</a> &rsaquo; {esc(page.get("crumb", page["h1"]))}</div>'
     main = f'{crumb}<h1>{esc(page["h1"])}</h1><p class="lead">{esc(page["lead"])}</p>'
     if page["kind"] == "download":
-        main += f'<p class="date" style="margin:0 0 14px">Download data checked against Google\'s official feeds on {esc(today)}.</p>'
+        main += '<p class="date" style="margin:0 0 14px">Download versions are drawn from the published AndroidDevTools archive.</p>'
     main += toc_html + body
     ld = [breadcrumb_ld(site, page)]
     if faq:
@@ -463,35 +466,51 @@ def render_content_page(site: dict, page: dict, data: dict, css_v: str, ga4: str
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}))
     if page["kind"] in ("article", "download") and page.get("group") in ("guides", "tools", "downloads"):
         ld.append(jsonld({"@context": "https://schema.org", "@type": "TechArticle", "headline": page["h1"],
-                          "description": page["description"], "dateModified": today, "datePublished": "2026-12-26",
+                          "description": page["description"], "datePublished": "2026-12-26",
                           "author": {"@type": "Organization", "name": "AndroidDevTools"},
                           "publisher": {"@type": "Organization", "name": "AndroidDevTools", "url": site["origin"] + "/"},
                           "mainEntityOfPage": site["origin"] + page["path"]}))
     return page_shell(site, page, main, css_v, ga4, ld)
 
 
+def home_release_labels(releases: list[dict], product: str) -> tuple[str, ...]:
+    """Match the Chinese homepage's two selected releases, shown Stable first."""
+    selected = select_stable_and_preview(releases, lambda r: channel(r["id"]) == "Stable")
+    selected.sort(key=lambda r: channel(r["id"]) != "Stable")
+    labels = []
+    for release in selected:
+        ch = channel(release["id"])
+        title = release["title"].removeprefix(f"Android {product} ")
+        if ch == "Stable":
+            title = re.sub(r"\s+Stable$", "", title, flags=re.I)
+            if product == "Emulator":
+                title = title.strip("()")
+        elif product == "Emulator":
+            title = re.sub(r"^\(([\d.]+)\)", r"\1", title)
+        labels.append(f"{'Stable' if ch == 'Stable' else 'Preview' if ch != 'Other' else 'Other'}: {title}")
+    return tuple(labels)
+
+
 def latest_labels(data: dict) -> dict:
-    st = next(r for r in data["studio"] if channel(r["id"]) == "Stable")
-    em = next((r for r in data["emulator"] if channel(r["id"]) == "Stable"), data["emulator"][0])
     pt = re.search(r"r\d+\.\d+\.\d+", data["platform_tools"][0]["heading"])
     cl = re.search(r"(\d+\.\d+)", data["sdk"][0]["heading"])
     nd = re.search(r"r\d+[a-z]?", data["ndk"][0]["heading"])
     return {
-        "studio": st["title"].replace("Android Studio ", ""),
+        "studio": home_release_labels(data["studio"], "Studio"),
         "pt": pt.group(0) if pt else "latest",
         "cl": cl.group(1) if cl else "latest",
-        "emu": (re.search(r"\(([\d.]+)\)", em["title"]) or re.search(r"([\d.]+)", em["title"])).group(1),
+        "emu": home_release_labels(data["emulator"], "Emulator"),
         "ndk": nd.group(0) if nd else "latest",
     }
 
 
-def render_home(site: dict, page: dict, data: dict, css_v: str, ga4: str, today: str) -> str:
+def render_home(site: dict, page: dict, data: dict, css_v: str, ga4: str) -> str:
     lab = latest_labels(data)
     cards = [
-        ("/android-studio", "Android Studio", "Installers for Windows, macOS, Linux and ChromeOS with SHA-256 checksums.", f"Stable: {lab['studio']}"),
+        ("/android-studio", "Android Studio", "Installers for Windows, macOS, Linux and ChromeOS with SHA-256 checksums.", lab["studio"]),
         ("/sdk-platform-tools", "SDK Platform-Tools", "adb and fastboot, plus PATH setup for every operating system.", f"Latest: {lab['pt']}"),
         ("/android-sdk", "Android SDK & Build-Tools", "Command-line Tools and Build-Tools for IDE-free and CI setups.", f"Command-line Tools {lab['cl']}"),
-        ("/android-emulator", "Android Emulator", "Standalone emulator builds, update steps and launch flags.", f"Stable: {lab['emu']}"),
+        ("/android-emulator", "Android Emulator", "Standalone emulator builds, update steps and launch flags.", lab["emu"]),
         ("/ndk", "Android NDK", "Latest stable build of each recent NDK major version.", f"Newest: {lab['ndk']}"),
         ("/gradle-jdk", "Gradle & JDK", "Where to get them and how to wire them into Android builds.", "Setup guide"),
     ]
@@ -505,7 +524,10 @@ def render_home(site: dict, page: dict, data: dict, css_v: str, ga4: str, today:
         ("/guides/gradle-build-optimization", "Gradle build optimization", "Memory, caching and diagnostics that actually help."),
         ("/guides/ndk-abi-splits", "NDK & ABI splits", "Smaller native libraries and 16 KB page size alignment."),
     ]
-    c1 = "".join(f'<a class="card" href="{h}"><h3>{esc(t)}</h3><p>{esc(d)}</p><span class="ver">{esc(v)}</span></a>' for h, t, d, v in cards)
+    def versions(value: str | tuple[str, ...]) -> str:
+        labels = value if isinstance(value, tuple) else (value,)
+        return '<div class="versions">' + '<br>'.join(f'<span class="ver">{esc(label)}</span>' for label in labels) + '</div>'
+    c1 = "".join(f'<a class="card" href="{h}"><h3>{esc(t)}</h3><p>{esc(d)}</p>{versions(v)}</a>' for h, t, d, v in cards)
     c2 = "".join(f'<a class="card" href="{h}"><h3>{esc(t)}</h3><p>{esc(d)}</p></a>' for h, t, d in guides)
     main = (
         f'<section class="hero"><h1>{esc(page["h1"])}</h1><p class="lead">{esc(page["lead"])}</p>'
@@ -513,7 +535,7 @@ def render_home(site: dict, page: dict, data: dict, css_v: str, ga4: str, today:
         '<a class="btn alt" href="/sdk-platform-tools">Get ADB &amp; Fastboot</a>'
         '<a class="btn alt" href="/guides/agp-gradle-jdk-compatibility">Fix a Gradle / JDK error</a></div>'
         '<div class="trust"><span>Links go straight to Google&#39;s servers</span><span>Checksums shown with every file</span>'
-        f'<span>Data checked {esc(today)}</span><span>Independent, not affiliated with Google</span></div></section>'
+        '<span>Versions from the published archive</span><span>Independent, not affiliated with Google</span></div></section>'
         f"<h2>Official downloads</h2><div class=\"grid\">{c1}</div>"
         "<h2>Start with the problem you have</h2>"
         "<p><strong>Setting up a new machine.</strong> Install <a href=\"/android-studio\">Android Studio</a>, confirm the JDK and Gradle story in "
@@ -634,7 +656,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--site-dir", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--date", help="Deprecated compatibility option; build dates do not imply content changes.")
     ap.add_argument("--ga4-id", default=None)
     args = ap.parse_args()
 
@@ -658,10 +680,10 @@ def main() -> None:
 
     for page in pages:
         if page["kind"] == "home":
-            doc = render_home(site, page, data, css_v, ga4, args.date)
+            doc = render_home(site, page, data, css_v, ga4)
             target = out / "index.html"
         else:
-            doc = render_content_page(site, page, data, css_v, ga4, args.date)
+            doc = render_content_page(site, page, data, css_v, ga4)
             rel = page["path"].strip("/")
             target = out / f"{rel}.html"
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -671,7 +693,7 @@ def main() -> None:
     (out / "ads.txt").write_text(f"google.com, {site['adsense_client'].replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site['origin']}/sitemap.xml\n", encoding="utf-8")
     urls = "".join(
-        f"<url><loc>{site['origin']}{p['path']}</loc><lastmod>{args.date}</lastmod></url>" for p in pages)
+        f"<url><loc>{site['origin']}{p['path']}</loc></url>" for p in pages)
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n", encoding="utf-8")
     (out / "llms.txt").write_text(render_llms(site, pages), encoding="utf-8")

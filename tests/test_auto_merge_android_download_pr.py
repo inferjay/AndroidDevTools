@@ -33,7 +33,7 @@ SUCCESSFUL_CHECKS = {
     "total_count": 1,
     "check_runs": [
         {
-            "name": "Cloudflare Pages",
+            "name": "Cloudflare Pages: androiddevtools",
             "app": {"slug": "cloudflare-workers-and-pages"},
             "status": "completed",
             "conclusion": "success",
@@ -111,6 +111,18 @@ class AutoMergeAndroidDownloadPrTests(unittest.TestCase):
         failed["check_runs"][0]["conclusion"] = "failure"
         with self.assertRaisesRegex(self.merger.MergeBlocked, "check"):
             self.run_gate(checks=failed)
+
+    def test_successful_check_for_another_pages_project_is_not_enough(self) -> None:
+        wrong_project = copy.deepcopy(SUCCESSFUL_CHECKS)
+        wrong_project["check_runs"][0]["name"] = "Cloudflare Pages: androiddevtools-com"
+        with self.assertRaisesRegex(self.merger.MergeBlocked, "Cloudflare Pages"):
+            self.run_gate(checks=wrong_project)
+
+    def test_matching_name_from_wrong_app_is_not_enough(self) -> None:
+        wrong_app = copy.deepcopy(SUCCESSFUL_CHECKS)
+        wrong_app["check_runs"][0]["app"]["slug"] = "other"
+        with self.assertRaisesRegex(self.merger.MergeBlocked, "Cloudflare Pages"):
+            self.run_gate(checks=wrong_app)
 
     def test_missing_cloudflare_check_times_out(self) -> None:
         missing = {"total_count": 0, "check_runs": []}
