@@ -1,0 +1,28 @@
+name: Android downloads PR CI
+
+on:
+  pull_request:
+    branches: [master]
+
+# Fork PRs run untrusted source only with a read-only token and no persisted
+# checkout credentials. This workflow never publishes or opens PRs.
+permissions:
+  contents: read
+
+concurrency:
+  group: android-downloads-pr-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Android downloads regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out proposed merge
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run offline regression tests
+        run: python3 -m unittest discover -s tests -v
