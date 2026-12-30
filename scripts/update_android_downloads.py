@@ -22,7 +22,7 @@ import urllib.request
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Iterable, Mapping, Sequence
+from typing import Callable, Iterable, Mapping, Sequence, TypeVar
 from xml.etree import ElementTree as ET
 
 
@@ -426,17 +426,24 @@ def render_release(product: str, release: Release) -> str:
     return "\n".join(lines)
 
 
-def select_homepage_releases(releases: Sequence[Release]) -> list[Release]:
-    """Keep the latest Stable and preview in the existing archive order.
+T = TypeVar("T")
 
-    Studio uses the official archive order; Emulator is already sorted by
-    numeric revision. If only one class exists, keep the first two entries.
+
+def select_stable_and_preview(releases: Sequence[T], is_stable: Callable[[T], bool]) -> list[T]:
+    """Keep the latest Stable and preview in existing validated archive order.
+
+    Both editions use this selector. If only one class exists, keep the first
+    two entries without inventing a missing channel.
     """
-    stable_index = next((i for i, release in enumerate(releases) if release.channel == "stable"), None)
-    preview_index = next((i for i, release in enumerate(releases) if release.channel != "stable"), None)
+    stable_index = next((i for i, release in enumerate(releases) if is_stable(release)), None)
+    preview_index = next((i for i, release in enumerate(releases) if not is_stable(release)), None)
     if stable_index is None or preview_index is None:
         return list(releases[:2])
     return [releases[i] for i in sorted((stable_index, preview_index))]
+
+
+def select_homepage_releases(releases: Sequence[Release]) -> list[Release]:
+    return select_stable_and_preview(releases, lambda release: release.channel == "stable")
 
 
 def render_releases(product: str, releases: Sequence[Release]) -> str:
