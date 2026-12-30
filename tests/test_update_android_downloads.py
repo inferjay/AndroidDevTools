@@ -143,9 +143,12 @@ class UpdateAndroidDownloadsTests(unittest.TestCase):
                 again = updater.run_update(site, "write", True, ROOT / "scripts" / "update_android_downloads.py")
             self.assertEqual("Android Emulator (37.3.3) Canary", report["emulator"]["latest"])
             self.assertFalse(again["changed"])
-            for name in ("index.html", "android-emulator.html"):
-                page = snapshot[name].decode()
-                self.assertLess(page.index("37.3.3"), page.index("37.3.1"))
+            archive = snapshot["android-emulator.html"].decode()
+            self.assertLess(archive.index("37.3.3"), archive.index("37.3.1"))
+            summary = updater._marked_body(snapshot["index.html"].decode(), "emulator-summary")
+            self.assertIn("37.3.3", summary)
+            self.assertIn("37.1.11", summary)
+            self.assertNotIn("37.3.1)", summary)
             low = updater.parse_releases(frame, "Android Emulator")[0][1]
             rollback_frame = updater.render_releases("emulator", [low]).replace('<devsite-expandable ', '<devsite-expandable class="expandable" ')
             with patch.object(updater, "load_sources", return_value=(sources[0], rollback_frame + sources[1], sources[2], sources[3])):
@@ -381,6 +384,25 @@ class UpdateAndroidDownloadsTests(unittest.TestCase):
         with self.assertRaises(updater.UpdateError):
             updater._replace_marker(f"{original}\n{start}", "studio", "new")
 
+    def test_homepage_summary_preserves_first_stable_and_preview_in_archive_order(self) -> None:
+        releases, _ = updater.parse_releases(self.studio_frame, "Android Studio")
+        stable, canary, rc = releases[:3]
+        old_stable = next(r for r in releases[1:] if r.channel == "stable")
+        old_canary = next(r for r in releases[2:] if r.channel == "canary")
+        beta = replace(canary, channel="beta")
+        for supplied, expected in (
+            ([canary, old_canary, stable, old_stable], [canary, stable]),
+            ([stable, old_stable, rc, canary], [stable, rc]),
+            ([rc, canary, stable], [rc, stable]),
+            ([beta, canary, stable], [beta, stable]),
+            ([stable, old_stable], [stable, old_stable]),
+            ([canary, rc, old_canary], [canary, rc]),
+            ([stable], [stable]),
+            ([], []),
+        ):
+            with self.subTest(supplied=[r.name for r in supplied]):
+                self.assertEqual(expected, updater.select_homepage_releases(supplied))
+
     def test_bootstrap_then_write_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_dir:
             site_dir = Path(temporary_dir)
@@ -404,33 +426,53 @@ class UpdateAndroidDownloadsTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            first = updater.run_update(
-                site_dir=site_dir,
-                mode="bootstrap",
-                offline_fixtures=True,
-                script_path=ROOT / "scripts" / "update_android_downloads.py",
+            sources = updater.load_sources(True, ROOT / "scripts" / "update_android_downloads.py")
+            studio, _ = updater.parse_releases(sources[0], "Android Studio")
+            stable, preview, older_preview = studio[:3]
+            # Reproduce two previews above Stable (as in PR #142), preserving every archive entry.
+            studio = [preview, older_preview, stable, *studio[3:]]
+            studio_frame = updater.render_releases("studio", studio).replace(
+                '<devsite-expandable ', '<devsite-expandable class="expandable" ',
             )
+            sources = (studio_frame, *sources[1:])
+            with patch.object(updater, "load_sources", return_value=sources):
+                first = updater.run_update(site_dir, "bootstrap", True, ROOT / "scripts" / "update_android_downloads.py")
+
+            # Both summaries must have the latest of each class, with unchanged full archives.
+            emulator, _ = updater.parse_releases(sources[1], "Android Emulator")
+            for product, releases, expected in (
+                ("studio", studio, [preview, stable]),
+                ("emulator", emulator, [emulator[0], next(r for r in emulator if r.channel == "stable")]),
+            ):
+                summary = updater._marked_body((site_dir / "index.html").read_text(), product + "-summary")
+                archive = updater._marked_body((site_dir / ("android-" + product + ".html")).read_text(), product)
+                self.assertEqual(updater.render_releases(product, expected).strip(), summary.strip())
+                self.assertEqual(updater.render_releases(product, releases).strip(), archive.strip())
+
             snapshot = {name: (site_dir / name).read_bytes() for name in updater.TARGET_FILES}
-            second = updater.run_update(
-                site_dir=site_dir,
-                mode="write",
-                offline_fixtures=True,
-                script_path=ROOT / "scripts" / "update_android_downloads.py",
-            )
-            third = updater.run_update(
-                site_dir=site_dir,
-                mode="check",
-                offline_fixtures=True,
-                script_path=ROOT / "scripts" / "update_android_downloads.py",
-            )
+            with patch.object(updater, "load_sources", return_value=sources):
+                second = updater.run_update(site_dir, "write", True, ROOT / "scripts" / "update_android_downloads.py")
+                third = updater.run_update(site_dir, "check", True, ROOT / "scripts" / "update_android_downloads.py")
 
             self.assertEqual(list(updater.TARGET_FILES), first["changed_files"])
             self.assertFalse(second["changed"])
             self.assertFalse(third["changed"])
             self.assertEqual(snapshot, {name: (site_dir / name).read_bytes() for name in updater.TARGET_FILES})
 
+            # Simulate existing marked pages made by the old generator (top two previews).
+            old_index = snapshot["index.html"].decode()
+            for product, releases in (("studio", studio), ("emulator", emulator)):
+                old_index = updater._replace_marker(
+                    old_index, product + "-summary", updater.render_releases(product, releases[:2])
+                )
+            (site_dir / "index.html").write_text(old_index, encoding="utf-8")
+            with patch.object(updater, "load_sources", return_value=sources):
+                self.assertEqual(["index.html"], updater.run_update(site_dir, "check", True, ROOT / "scripts" / "update_android_downloads.py")["changed_files"])
+                self.assertEqual(old_index, (site_dir / "index.html").read_text())
+                self.assertEqual(["index.html"], updater.run_update(site_dir, "write", True, ROOT / "scripts" / "update_android_downloads.py")["changed_files"])
+            self.assertEqual(snapshot, {name: (site_dir / name).read_bytes() for name in updater.TARGET_FILES})
+
             # A stale warning must survive a no-change write without touching pages.
-            sources = updater.load_sources(True, ROOT / "scripts" / "update_android_downloads.py")
             newer_xml = sources[2].replace("<micro>10</micro>", "<micro>11</micro>")
             validate = updater.validate_emulator_repository
             with patch.object(updater, "load_sources", return_value=(sources[0], sources[1], newer_xml, sources[3])), patch.object(

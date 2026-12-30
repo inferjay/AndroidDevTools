@@ -426,6 +426,19 @@ def render_release(product: str, release: Release) -> str:
     return "\n".join(lines)
 
 
+def select_homepage_releases(releases: Sequence[Release]) -> list[Release]:
+    """Keep the latest Stable and preview in the existing archive order.
+
+    Studio uses the official archive order; Emulator is already sorted by
+    numeric revision. If only one class exists, keep the first two entries.
+    """
+    stable_index = next((i for i, release in enumerate(releases) if release.channel == "stable"), None)
+    preview_index = next((i for i, release in enumerate(releases) if release.channel != "stable"), None)
+    if stable_index is None or preview_index is None:
+        return list(releases[:2])
+    return [releases[i] for i in sorted((stable_index, preview_index))]
+
+
 def render_releases(product: str, releases: Sequence[Release]) -> str:
     return "\n\n".join(render_release(product, release) for release in releases)
 
@@ -492,7 +505,7 @@ def _replace_index_section(page: str, section_id: str, marker_name: str, product
     if call_to_action < 0:
         raise UpdateError(f"首页 {section_id} 缺少版本页链接")
     marker_start, marker_end = MARKERS[marker_name]
-    body = render_releases(product, list(releases)[:2])
+    body = render_releases(product, select_homepage_releases(releases))
     replacement = f"\n                    {marker_start}\n{body}\n                    {marker_end}\n                    <br>\n"
     new_section = section[: first_expandable.start()] + replacement + "                    " + section[call_to_action:]
     return page[: opening.end()] + new_section + page[closing_start:]
@@ -824,10 +837,10 @@ def run_update(
         updated_pages["android-emulator.html"], "emulator", render_releases("emulator", emulator)
     )
     updated_pages["index.html"] = _replace_marker(
-        updated_pages["index.html"], "studio-summary", render_releases("studio", studio[:2])
+        updated_pages["index.html"], "studio-summary", render_releases("studio", select_homepage_releases(studio))
     )
     updated_pages["index.html"] = _replace_marker(
-        updated_pages["index.html"], "emulator-summary", render_releases("emulator", emulator[:2])
+        updated_pages["index.html"], "emulator-summary", render_releases("emulator", select_homepage_releases(emulator))
     )
     changed_files = [name for name in TARGET_FILES if updated_pages[name] != original_pages[name]]
     if mode == "write":
