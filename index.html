@@ -49,35 +49,6 @@
             position: sticky;
         }
 
-        .adsterra-leaderboard {
-            margin: 36px auto;
-            min-height: 118px;
-            text-align: center;
-        }
-
-        .adsterra-leaderboard .ad-slot-label {
-            font-size: 12px;
-            line-height: 1.4;
-            color: #8c8c8c;
-            margin-bottom: 8px;
-            letter-spacing: 0.04em;
-        }
-
-        .adsterra-leaderboard .ad-slot-frame {
-            width: 728px;
-            height: 90px;
-            margin: 0 auto;
-            overflow: hidden;
-        }
-
-        .adsterra-leaderboard iframe {
-            display: block;
-            width: 728px;
-            height: 90px;
-            border: 0;
-            margin: 0 auto;
-        }
-
         .partner-strip {
             margin: 16px auto 0;
             padding: 14px 20px;
@@ -473,36 +444,6 @@
                     <center><a class="btn btn-large btn-action" href="/android-emulator">👉去下载其他版本👈</a></center>
                     <br>
                 </div>
-                <aside class="adsterra-leaderboard d-none d-lg-block" id="adsterra-slot" aria-label="赞助广告">
-                    <div class="ad-slot-label">赞助广告 · Advertisement</div>
-                    <div class="ad-slot-frame">
-                        <div id="atContainer-65933cde32910d63fada938266cccf51"></div>
-                    </div>
-                </aside>
-                <script data-cfasync="false">
-                    (function () {
-                        var host = window.location.hostname;
-                        var isAllowedHost = host === 'www.androiddevtools.cn' || host === 'androiddevtools.cn' || host === 'localhost' || host === '127.0.0.1';
-                        if (!isAllowedHost || !window.matchMedia('(min-width: 992px)').matches) return;
-                        var container = document.getElementById('atContainer-65933cde32910d63fada938266cccf51');
-                        if (!container || container.dataset.adLoaded === '1') return;
-                        container.dataset.adLoaded = '1';
-                        if (typeof window.atAsyncOptions !== 'object') window.atAsyncOptions = [];
-                        window.atAsyncOptions.push({
-                            'key': '65933cde32910d63fada938266cccf51',
-                            'format': 'js',
-                            'async': true,
-                            'container': 'atContainer-65933cde32910d63fada938266cccf51',
-                            'params': {}
-                        });
-                        var script = document.createElement('script');
-                        script.type = 'text/javascript';
-                        script.async = true;
-                        script.src = 'https://bauval.org/22/65933cde32910d63fada938266cccf51';
-                        script.setAttribute('data-cfasync', 'false');
-                        (document.head || document.getElementsByTagName('head')[0]).appendChild(script);
-                    })();
-                </script>
                 <section class="adt-companions" data-dev-companions aria-label="推荐开发工具">
                   <div class="adt-companions__header"><h2 class="adt-companions__title">Android 开发者常用的效率工具</h2><span class="adt-companions__disclosure">含联盟推广链接，购买不会增加你的费用</span></div>
                   <div class="adt-companions__tabs"><button type="button" class="adt-companions__tab" data-os="windows" aria-pressed="true">Windows / 跨平台</button><button type="button" class="adt-companions__tab" data-os="macos" aria-pressed="false">macOS</button></div>
